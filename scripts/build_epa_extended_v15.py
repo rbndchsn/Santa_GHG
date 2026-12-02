@@ -2,7 +2,7 @@
 
 Edits the .xlsm package at the XML level so EPA macros, ActiveX controls and
 data validation lists are preserved byte for byte. Usage:
-    python3 build_epa_extended_v14.py <source.xlsm> <target.xlsm> <EPA CO2e factors CSV> <registers folder> <country data folder>
+    python3 build_epa_extended_v15.py <source.xlsm> <target.xlsm> <EPA CO2e factors CSV> <registers folder> <country data folder>
 
 Decisions are read from the registers folder:
   SCE_MSI_Register_Inputs_v1.csv         every input value, status and note of the SCE sheets
@@ -147,7 +147,7 @@ P, A, C = "Placeholder", "Agreed", "Calculated"
 # ---------- SCE Activity Data ----------
 # (parameter, value, style, unit, status, data quality, note)
 ad = [
- ("Gifts per year", 8.3e9, "in_n", "gifts", A, "Published statistic", "One gift per human (agreed 2026-12-01). UN World Population Prospects 2024, medium variant, mid 2026"),
+ ("Gifts per year", 8.23e9, "in_n", "gifts", A, "Published statistic", "One gift per human (agreed 2026-12-01). UN World Population Prospects 2024, medium variant, mid 2025"),
  ("Gifts per elf hour", 1, "in_d", "gifts/elf hour", A, "Specification", "Agreed 2026-12-02: handcrafted with coal powered machinery"),
  ("Working hours per elf per year", 2000, "in_n", "hours", A, "Specification", "Agreed 2026-12-02"),
  ("Elves", "=B5/(B6*B7)", "c_n", "elves", C, "", "Gifts / (rate x hours)"),
@@ -169,7 +169,7 @@ ad = [
  ("Coal energy", "=B23*3.412142", "c_n", "mmBtu", C, "", "1 MWh = 3.412142 mmBtu. Sum of B31 and B32"),
  ("Bituminous coal heat content", "='Heat Content'!D15", "c_g", "short ton/mmBtu", A, "Published default", "EPA Heat Content sheet, cell D15"),
  ("Coal burned", "=B24*B25", "c_n", "short tons", C, "", "Coal energy x heat content"),
- ("Change in coal stockpile", 0, "in_n", "short tons", A, "Specification", "Agreed 2026-12-02: no stockpile change in 2026"),
+ ("Change in coal stockpile", 0, "in_n", "short tons", A, "Specification", "Agreed 2026-12-02: no stockpile change in 2025"),
  ("Coal leaving the group", 0, "in_n", "short tons", A, "Specification", ""),
  ("Coal mined but not burned in group operations", "=B27+B28", "c_n", "short tons", C, "", "Stockpile change"),
  ("Total coal mined", "=B26+B29", "c_n", "short tons", C, "", "Mass balance: coal burned + stockpile change (no coal ever leaves the group). Feeds SCE Coal Mine Methane"),
@@ -208,7 +208,7 @@ cm = [
  ("CH4 density", 0.00067, "in_g", "t/m3", A, "Published default", "IPCC conversion factor at 20 C and 1 atm"),
  ("CH4 from mining", "=B6*B7*B9", "c_n", "t CH4", C, "", ""),
  ("CH4 from post mining", "=B6*B8*B9", "c_n", "t CH4", C, "", ""),
- ("Total CH4", "=B10+B11", "c_n", "t CH4", C, "", "No recovery, flaring or utilization in 2026 (agreed 2026-12-02). Santa intends to capture mine methane when conditions allow"),
+ ("Total CH4", "=B10+B11", "c_n", "t CH4", C, "", "No recovery, flaring or utilization in 2025 (agreed 2026-12-02). Santa intends to capture mine methane when conditions allow"),
  ("GWP CH4", "=CH4_GWP", "c_g", "", A, "Published default", "EPA workbook named range CH4_GWP (AR5)"),
  ("Coal mine methane", "=B12*B13", "tot", "t CO2e", C, "", "Scope 1 fugitive. Feeds SCE Consolidated Summary"),
 ]
@@ -283,6 +283,14 @@ rows = [(1, [(1, "SCE Fleet", "title")]),
 rows += table(4, hdr7, rows7(fl))
 sh_fl = (rows, [44, 18, 16, 13, 18, 70])
 
+# ---------- CPI-U of the reporting year, from the register ----------
+def _cpi_reg():
+    for r in REG_IN:
+        if r["sheet"] == "SCE EEIO Factors" and r["parameter"] == "CPI-U reporting year average":
+            _used.add((r["sheet"], r["parameter"]))
+            return float(r["value"])
+    raise KeyError("CPI-U reporting year average missing from the input register")
+
 # ---------- SCE EEIO Factors ----------
 import csv as _csv
 EF_CSV = sys.argv[3]
@@ -293,8 +301,8 @@ EFS = "'SCE EEIO Factors'"
 rows = [(1, [(1, "SCE EEIO Factors", "title")]),
         (2, [(1, "US EPA Supply Chain GHG Emission Factors v1.3 by NAICS-6 (DOI 10.23719/1531143), kg CO2e per 2022 USD, purchaser price. Copied unchanged from emission_factor_V1 (SHA-256 6025a14c...c002f).", "note")]),
         (4, [(1, "CPI-U 2022 annual average", "text"), (2, 292.655, "c_d"), (3, "BLS", "text")]),
-        (5, [(1, "CPI-U 2026 average (January to October)", "text"), (2, 332.769, "in_d"), (3, "BLS. Update with full 2026 average in January 2027", "text")]),
-        (6, [(1, "Deflator, 2026 USD to 2022 USD", "bold"), (2, "=B4/B5", "c_g"), (3, "Applied to every ledger line", "text")])]
+        (5, [(1, "CPI-U 2025 annual average (reporting year)", "text"), (2, _cpi_reg(), "in_d"), (3, "BLS, published January 2026 (register: SCE EEIO Factors, CPI-U reporting year average)", "text")]),
+        (6, [(1, "Deflator, 2025 USD to 2022 USD", "bold"), (2, "=B4/B5", "c_g"), (3, "Applied to every ledger line", "text")])]
 hdr = ["2017 NAICS Code", "2017 NAICS Title", "GHG", "Unit", "Factor without margins", "Margins", "Factor with margins", "USEEIO code"]
 rows.append((EF_FIRST - 1, [(i + 1, h, "hdr") for i, h in enumerate(hdr)]))
 for k, r in enumerate(ef_rows):
@@ -455,7 +463,7 @@ sh_pr = (rows, [48, 40, 9, 10, 22, 10, 18, 14, 18, 18, 18, 11, 9])
 
 # ---------- SCE Countries ----------
 CD = sys.argv[5]
-pg = list(_csv.DictReader(open(_ros.path.join(CD, "SCE_MSI_Data_CountryPopGrid_v1.csv"), encoding="utf-8")))
+pg = list(_csv.DictReader(open(_ros.path.join(CD, "SCE_MSI_Data_CountryPopGrid_v2.csv"), encoding="utf-8")))
 wr = list(_csv.DictReader(open(_ros.path.join(CD, "SCE_MSI_Data_CountryWaste_v1.csv"), encoding="utf-8")))
 wd = {r["iso3"]: r for r in wr[1:]}
 WCOLS = ["open_dump", "controlled_landfill", "sanitary_landfill", "unspecified_landfill", "anaerobic_digestion", "composting", "recycling", "incineration", "mbt", "rdf", "other", "uncollected", "unaccounted"]
@@ -470,8 +478,8 @@ cin = [
  ("World waste mix, landfill and other (gap fill)", "=SUM(%s)/SUMPRODUCT(%s,%s)" % (CR("AF"), CR("C"), CR("Y")), "c_p", "fraction", C, "", "Population weighted over countries with World Bank data"),
  ("World waste mix, combustion (gap fill)", "=SUM(%s)/SUMPRODUCT(%s,%s)" % (CR("AG"), CR("C"), CR("Y")), "c_p", "fraction", C, "", ""),
  ("World waste mix, recycling (gap fill)", "=SUM(%s)/SUMPRODUCT(%s,%s)" % (CR("AH"), CR("C"), CR("Y")), "c_p", "fraction", C, "", ""),
- ("Gifts delivered", "=SUM(%s)" % CR("D"), "c_n", "gifts", C, "", "One gift per human, allocated by 2026 population"),
- ("Category 11, use of powered gifts", "=SUM(%s)" % CR("AC"), "tot", "t CO2e", C, "", "Lifetime use phase electricity of powered gifts delivered in 2026. Feeds SCE Scope 3 Supplement"),
+ ("Gifts delivered", "=SUM(%s)" % CR("D"), "c_n", "gifts", C, "", "One gift per human, allocated by 2025 population"),
+ ("Category 11, use of powered gifts", "=SUM(%s)" % CR("AC"), "tot", "t CO2e", C, "", "Lifetime use phase electricity of powered gifts delivered in 2025. Feeds SCE Scope 3 Supplement"),
  ("Category 12, end of life", "=SUM(%s)" % CR("AD"), "tot", "t CO2e", C, "", "Gifts, packaging and wrapping. Feeds SCE Scope 3 Supplement"),
  ("Check: gifts = SCE Activity Data B5", '=IF(ABS(B12-%s!B5)<1,"OK","CHECK")' % AD, "bold", "", C, "", ""),
 ]
@@ -501,7 +509,7 @@ for (m, kg, er, nm) in MAT:
 rows += table(17, ["Material in each gift", "kg per gift", "EPA material", "Recycled (t CO2e/short ton)", "Landfilled", "Combusted"], data)
 rows.append((27, [(1, "kg CO2e per gift, by pathway", "bold"), (4, "=SUMPRODUCT($B$18:$B$26,D18:D26)/0.90718474", "c_g"), (5, "=SUMPRODUCT($B$18:$B$26,E18:E26)/0.90718474", "c_g"), (6, "=SUMPRODUCT($B$18:$B$26,F18:F26)/0.90718474", "c_g")]))
 rows.append((28, [(1, "Check: material mass = gift mass", "bold"), (2, '=IF(ABS(SUM(B18:B26)-%s!B35)<0.0001,"OK","CHECK")' % AD, "bold"), (3, "Pathways without an EPA factor (NA) use the landfilled factor. Composting and digestion shares use the landfilled factor.", "note")]))
-hdrc = ["ISO3", "Country", "Population 2026", "Gifts", "Grid (Ember, g CO2e/kWh)", "Grid used", "Grid source"] + ["WB " + w for w in WCOLS] + ["Landfill and other", "Combustion", "Recycling", "Total reported", "Waste data", "Share landfill and other", "Share combustion", "Share recycling", "Category 11 t CO2e", "Category 12 t CO2e", "EPR (any)", "Weighted landfill", "Weighted combustion", "Weighted recycling", "Product (t)", "Packaging (t)", "Wrapping (t)", "Plastics in products (t)", "Electrical, excluding batteries (t)", "Batteries (t)", "EPR packaging", "EPR electrical (WEEE)", "EPR batteries"]
+hdrc = ["ISO3", "Country", "Population 2025", "Gifts", "Grid (Ember, g CO2e/kWh)", "Grid used", "Grid source"] + ["WB " + w for w in WCOLS] + ["Landfill and other", "Combustion", "Recycling", "Total reported", "Waste data", "Share landfill and other", "Share combustion", "Share recycling", "Category 11 t CO2e", "Category 12 t CO2e", "EPR (any)", "Weighted landfill", "Weighted combustion", "Weighted recycling", "Product (t)", "Packaging (t)", "Wrapping (t)", "Plastics in products (t)", "Electrical, excluding batteries (t)", "Batteries (t)", "EPR packaging", "EPR electrical (WEEE)", "EPR batteries"]
 data = []
 def _f(x):
     try:
@@ -514,7 +522,7 @@ for k, r in enumerate(pg):
     grid = _f(r["grid_gco2e_per_kwh"])
     if grid == 0:
         grid = None   # D-2.9-07: a lifecycle intensity of zero is not valid; treated as missing
-    rec = [(r["iso3"], "text"), (r["country"], "text"), (int(float(r["population_2026"])), "in_n"), ("=C%d*%s!$B$5/SUM(%s)" % (rn, AD, CR("C")), "c_n"),
+    rec = [(r["iso3"], "text"), (r["country"], "text"), (int(float(r["population_2025"])), "in_n"), ("=C%d*%s!$B$5/SUM(%s)" % (rn, AD, CR("C")), "c_n"),
            (grid, "in_d"), ('=IF(E%d="",$B$8,E%d)' % (rn, rn), "c_d"), (("Ember lifecycle " + r["grid_year"]) if grid is not None else ("World average (source value 0 rejected)" if r["grid_gco2e_per_kwh"] in ("0", "0.0") else "World average (gap fill)"), "text")]
     rec += [(_f(w.get(c)), "in_g") for c in WCOLS]
     rec += [("=SUM(H{0}:M{0})+P{0}+SUM(R{0}:T{0})".format(rn), "c_g"), ("=O{0}+Q{0}".format(rn), "c_g"), ("=N%d" % rn, "c_g"), ("=U{0}+V{0}+W{0}".format(rn), "c_g"),
@@ -575,27 +583,27 @@ for k, e in enumerate(ent):
 sh_en = (rows, [26, 42, 12, 30, 14, 14, 14, 14, 14, 14, 60])
 
 # ---------- SCE AP Ledger (fictional) ----------
-quarter_dates = ["2026-03-31", "2026-06-30", "2026-09-30", "2026-12-15"]
-half_dates = ["2026-05-15", "2026-11-15"]
+quarter_dates = ["2025-03-31", "2025-06-30", "2025-09-30", "2025-12-15"]
+half_dates = ["2025-05-15", "2025-11-15"]
 L_FIRST = 6
 lrows = []
 n = 0
 for (key, desc, naics, cat, recv, unit, xq, q, pname, sups, ninv) in LINES:
     price = pv("Price: " + pname) if pname else 1.0
-    dates = quarter_dates if ninv == 4 else (half_dates if ninv == 2 else ["2026-10-01"])
+    dates = quarter_dates if ninv == 4 else (half_dates if ninv == 2 else ["2025-10-01"])
     per = q / len(sups) / ninv
     for (sname, ctry) in sups:
         for dt in dates:
             n += 1
             qty = None if unit == "USD" else (round(per) if unit in ("uniforms", "servers") else round(per, 1))
             amt = round(per, 2) if unit == "USD" else round(qty * price, 2)
-            lrows.append(("NP5-2026-%04d" % n, dt, recv, sname, ctry, desc, qty, "" if unit == "USD" else unit, amt, "USD", 1.0, naics, cat, key))
+            lrows.append(("NP5-2025-%04d" % n, dt, recv, sname, ctry, desc, qty, "" if unit == "USD" else unit, amt, "USD", 1.0, naics, cat, key))
 L_LAST = L_FIRST + len(lrows) - 1
 LG = "'SCE AP Ledger'"
 rows = [(1, [(1, "SCE AP Ledger", "title")]),
-        (2, [(1, "FICTIONAL accounts payable ledger of North_Pole_5 LLC (Polar Procurement) for 2026, invoiced in USD. Suppliers and invoices are invented; quantities follow the agreed activity data and reconcile to SCE Procurement (key in column T). Spend based method: USD x deflator x EPA factor with margins.", "note")]),
-        (3, [(1, "Deflator (2026 USD to 2022 USD)", "bold"), (2, "=%s!B6" % EFS, "c_g")])]
-hdr = ["Invoice ID", "Date", "Receiving entity", "Supplier (fictional)", "Country", "Description", "Quantity", "Unit", "Amount (invoice currency)", "Currency", "FX to USD", "Amount USD 2026", "NAICS", "Scope 3 category", "Method", "Factor kg CO2e/2022 USD", "t CO2e", "Status", "Data quality", "Procurement key"]
+        (2, [(1, "FICTIONAL accounts payable ledger of North_Pole_5 LLC (Polar Procurement) for 2025, invoiced in USD. Suppliers and invoices are invented; quantities follow the agreed activity data and reconcile to SCE Procurement (key in column T). Spend based method: USD x deflator x EPA factor with margins.", "note")]),
+        (3, [(1, "Deflator (2025 USD to 2022 USD)", "bold"), (2, "=%s!B6" % EFS, "c_g")])]
+hdr = ["Invoice ID", "Date", "Receiving entity", "Supplier (fictional)", "Country", "Description", "Quantity", "Unit", "Amount (invoice currency)", "Currency", "FX to USD", "Amount USD 2025", "NAICS", "Scope 3 category", "Method", "Factor kg CO2e/2022 USD", "t CO2e", "Status", "Data quality", "Procurement key"]
 rows.append((L_FIRST - 1, [(i + 1, h, "hdr") for i, h in enumerate(hdr)]))
 for k, r in enumerate(lrows):
     rn = L_FIRST + k
@@ -615,7 +623,7 @@ LR = "%s!$R$%d:$R$%d" % (LG, L_FIRST, L_LAST)
 
 # ---------- SCE Scope 3 Supplement ----------
 def led(cat, name):
-    return ("Category %d" % cat, name, "=SUMIFS(%s,%s,%d)" % (LL, LN, cat), "c_n", "USD 2026", "ledger", "text", "", "=SUMIFS(%s,%s,%d)" % (LQ, LN, cat), "Reported", D_, "Spend based (EEIO), fictional receipts", "SCE AP Ledger, category %d" % cat)
+    return ("Category %d" % cat, name, "=SUMIFS(%s,%s,%d)" % (LL, LN, cat), "c_n", "USD 2025", "ledger", "text", "", "=SUMIFS(%s,%s,%d)" % (LQ, LN, cat), "Reported", D_, "Spend based (EEIO), fictional receipts", "SCE AP Ledger, category %d" % cat)
 s3 = [
  led(1, "Purchased goods and services"),
  led(2, "Capital goods"),
@@ -658,7 +666,7 @@ cs = [
  ("Scope 3", "Total Scope 3", "=C12+C13", "tot", ""),
  ("Total", "Gross total (Scope 1 + Scope 2 location based + Scope 3)", "=C9+C10+C14", "tot", "Gross. Offsets are never netted"),
  ("Memo", "Biogenic CO2 (wood fireplaces)", "=Summary!G80+Summary!G81", "c_n", "Reported separately, outside the scopes"),
- ("Memo", "Disclosed only (outside the total)", "='SCE Scope 3 Supplement'!I17", "c_n", "None in 2026"),
+ ("Memo", "Disclosed only (outside the total)", "='SCE Scope 3 Supplement'!I17", "c_n", "None in 2025"),
  ("Memo", "Purchased offsets", "=Offsets!D27+Offsets!D28+SUM(Offsets!D30:D33)", "c_n", "Shown for transparency only; not deducted"),
  ("Check", "Placeholders remaining in reported input rows", "=" + PH, "tot", "Must be 0 before launch"),
  ("Check", "Ledger lines still placeholder", "=COUNTIF(%s,\"Placeholder\")" % LR, "tot", "Must be 0 before launch"),
@@ -668,7 +676,7 @@ cs = [
  ("Check", "Inventory status", "=IF(C19+C20+C21+C22+C57>0,\"NOT FINAL: placeholders or failed checks\",\"Complete: no placeholders, all checks pass\")", "bold", "Launch gate"),
 ]
 rows = [(1, [(1, "SCE Consolidated Summary", "title")]),
-        (2, [(1, "Santa Claus Enterprises group, calendar year 2026 (base year), operational control. Metric tons CO2e, gross, AR5 GWPs.", "note")])]
+        (2, [(1, "Santa Claus Enterprises group, calendar year 2025 (base year), operational control. Metric tons CO2e, gross, AR5 GWPs.", "note")])]
 rows += table(4, ["Scope", "Line", "t CO2e", "Source cell or note"], [[(r[0], "text"), (r[1], "text"), (r[2], r[3]), (r[4], "text")] for r in cs])
 eq = [
  ("Entity", "North_Pole_2 Scope 1 (power station, CO2 fire system, SF6)", "=%s!B31*%s!B33/1000+%s!B22+%s!B27" % (AD, AD, FS, FS), "c_n", "t CO2e"),
@@ -792,7 +800,7 @@ inten = [
  ("Intensity", "Naughty or Nice check per person", "=%s!B13*%s!B19*%s!B34*1000" % (AD, AD, AD), "c_g", "g CO2e per person per check"),
  ("Intensity", "Fleet emissions per tonne of freight to the Pole", "=Summary!G33/%s!B12*1000" % FL, "c_g", "kg CO2e per tonne"),
  ("Intensity", "Fleet emissions per tonne km", "=Summary!G33*1000000/(%s!B15*%s!B16+%s!B14*%s!B17)" % (FL, FL, FL, FL), "c_g", "g CO2e per tonne km"),
- ("Intensity", "Categories 1 to 6 per USD spent", "=SUM('SCE Scope 3 Supplement'!I5:I10)/SUM('SCE Scope 3 Supplement'!C5:C10)*1000", "c_g", "kg CO2e per USD 2026"),
+ ("Intensity", "Categories 1 to 6 per USD spent", "=SUM('SCE Scope 3 Supplement'!I5:I10)/SUM('SCE Scope 3 Supplement'!C5:C10)*1000", "c_g", "kg CO2e per USD 2025"),
 ]
 cs_rows.append((46, [(1, "Intensity metrics", "bold")]))
 cs_rows += table(47, ["Type", "Metric", "Value", "Unit"], [[(r[0], "text"), (r[1], "text"), (r[2], r[3]), (r[4], "text")] for r in inten])
@@ -813,7 +821,7 @@ log = [
  ["M09", DATE, "Sheet structure", "All SCE input sheets", "v2: Status column (Placeholder, Agreed, Revised, Calculated) and Data quality column on every input row; data center PUE added (Activity Data B16); row references shifted accordingly", "EPA tool has no input status or data quality tracking", "Practice adapted from inventory management tools; joint accounting sessions in planning_v3.md", "", "SCE Consolidated Summary C18 and C19", "Transparency and accuracy principles", "Done"],
  ["M11", DATE, "New sheet", "SCE Entities", "Group structure: holding plus North_Pole_1 to North_Pole_8 LLC, ownership, partners, control, inclusion % under equity share, financial control and operational control; selected approach in B4", "EPA tool has no consolidation features", "GHG Protocol Corporate Standard, Chapter 3", "Ownership and control", "Consolidation and web page comparison (Session 2.10)", "Operational control selected; equity share shown as comparison", "Done"],
  ["M12", DATE, "New sheet", "SCE EEIO Factors", "Full EPA Supply Chain GHG Emission Factors v1.3 CO2e table (1,016 rows) plus CPI-U deflator", "EPA calculator has no spend based factors", "US EPA v1.3, DOI 10.23719/1531143; BLS CPI-U", "emission_factor_V1 CSV", "SCE AP Ledger", "Spend based method, Scope 3 Technical Guidance", "Done"],
- ["M13", DATE, "New sheet", "SCE AP Ledger", "FICTIONAL 2026 accounts payable ledger of North_Pole_5 LLC (Polar Procurement): invoices, fictional suppliers, amounts, FX, NAICS mapping, Scope 3 category, emissions", "Spend based Scope 3 needs purchase records", "Spend x deflator x EPA factor with margins; materials mapped to material NAICS codes, never toy manufacturing", "Invoice lines", "SCE Scope 3 Supplement categories 1 to 6", "All values placeholders until Session 2.8", "Done; placeholders"],
+ ["M13", DATE, "New sheet", "SCE AP Ledger", "FICTIONAL 2025 accounts payable ledger of North_Pole_5 LLC (Polar Procurement): invoices, fictional suppliers, amounts, FX, NAICS mapping, Scope 3 category, emissions", "Spend based Scope 3 needs purchase records", "Spend x deflator x EPA factor with margins; materials mapped to material NAICS codes, never toy manufacturing", "Invoice lines", "SCE Scope 3 Supplement categories 1 to 6", "All values placeholders until Session 2.8", "Done; placeholders"],
  ["M14", DATE, "Sheet change", "SCE Scope 3 Supplement and SCE Consolidated Summary", "Categories 1 to 6 now summed from the ledger; per gift placeholders removed; category 14 row added; ledger placeholder check added", "", "", "", "", "", "Done"],
  ["M15", DATE, "Data entry", "EPA Boundary Questions E17 to E43", "13 answers (Y or N) entered in the EPA validation cells; no formula, validation or format changed", "Session 2.1 boundary decisions", "EPA calculator workflow, step 1 (Define)", "", "Determines which EPA sheets are used", "Operational boundary per GHG Protocol Corporate Standard, Chapter 4", "Done"],
  ["M16", DATE, "New sheet", "SCE Boundary", "Reasons for each EPA boundary answer and the screening of all 15 Scope 3 categories", "EPA sheet has no field for reasons or Scope 3 screening", "GHG Protocol Scope 3 Standard, Chapter 6", "", "Inventory v3 and web page", "Exclusions justified", "Done"],
@@ -835,10 +843,11 @@ log = [
  ["M32", "2026-12-02", "Data rule", "SCE Countries column E", "A grid intensity of zero in the source data (Central African Republic, 2023) is treated as missing and gap filled with the world average", "A lifecycle intensity of zero is not physically possible", "D-2.9-07", "Country data file", "SCE Countries category 11", "Accuracy principle", "Done"],
  ["M33", "2026-12-02", "New sheets and sheet change", "SCE Gas Breakdown; SCE Entity View; SCE Uncertainty; SCE Consolidated Summary rows 38 to 57; SCE Countries columns AI to AQ", "Scope 1 by gas and source (seven gases); inventory by legal entity; uncertainty by line combined by error propagation (from registers/SCE_MSI_Register_Uncertainty_v1.csv); financial control comparison; intensity metrics; Extended Producer Responsibility quantities by country", "GHG Protocol Corporate Standard requires emissions by gas; completeness of the consolidation comparison; transparency", "EPA calculator source cells (Stationary rows 104 and 131, Mobile rows 275, 277, 288, 300); IPCC Approach 1", "Registers", "Inventory report, IMP, web site", "Corporate Standard chapters 3 and 9", "Done"],
  ["M34", "2026-12-02", "Sheet change", "SCE Activity Data row 28; SCE Scope 3 Supplement row 14", "Row 28 is Coal leaving the group, zero: every tonne mined is burned in group operations (D-2.3-R1); Scope 3 Supplement row 14 cleared", "Revision by the inventory lead", "", "", "SCE Coal Mine Methane", "", "Done"],
+ ["M35", "2026-12-02", "Reporting year change", "EPA Summary E20, F21, H21; SCE EEIO Factors B5; SCE Activity Data (gifts); SCE Countries column C; SCE AP Ledger dates and invoice IDs; all SCE labels", "Reporting and base year changed from 2026 to calendar year 2025: CPI-U 2025 annual average 321.943 (deflator 0.9090, was 0.8795); gifts 8.23 billion from UN WPP 2024 mid 2025 population (was 8.3 billion, mid 2026); country populations mid 2025 (country_data_V2); ledger amounts unchanged, read as 2025 USD", "2026 is not complete at publication (D-BY-01 to D-BY-03)", "BLS CPI-U; UN WPP 2024 via Our World in Data", "Registers; country_data_V2", "Every result", "Corporate Standard chapter 5: base year is the earliest year with verifiable data", "Done"],
  ["M10", DATE, "Check", "SCE Consolidated Summary", "Launch gate: count of placeholders in reported lines (C18) and inventory status (C19)", "Prevent publishing proof of concept values", "COUNTIF over Status columns", "Status columns", "Launch decision (December 14)", "", "Done"],
 ]
 rows = [(1, [(1, "SCE Mod Log", "title")]),
-        (2, [(1, "Record of all additions to the EPA Simplified GHG Emissions Calculator for the Santa Claus Enterprises 2026 base year inventory. No EPA sheet, formula, macro or validation was changed. SCE sheets have red tabs.", "note")])]
+        (2, [(1, "Record of all additions to the EPA Simplified GHG Emissions Calculator for the Santa Claus Enterprises 2025 base year inventory. No EPA sheet, formula, macro or validation was changed. SCE sheets have red tabs.", "note")])]
 log = sorted(log, key=lambda r: int(r[0][1:]))
 rows += table(4, log_hdr, [[(v, "text") for v in r] for r in log])
 sh_log = (rows, [8, 11, 14, 22, 45, 38, 40, 22, 30, 30, 18])

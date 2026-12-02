@@ -1,16 +1,16 @@
 category,name,status,basis,tco2e,method
-1,Purchased goods and services,"Relevant, reported","SCE AP Ledger, spend based",15086838.8709766,"Spend based (EEIO), fictional receipts"
-2,Capital goods,"Relevant, reported","SCE AP Ledger, spend based",660493.699101058,"Spend based (EEIO), fictional receipts"
-3,Fuel and energy related activities,"Relevant, reported","Upstream of purchased diesel, marine gas oil and jet fuel (ledger). Coal is self mined: its upstream sits in Scope 1",105957.481082127,"Spend based (EEIO), fictional receipts"
-4,Upstream transportation and distribution,"Relevant, reported",Freight to the Arctic drop off port (ledger),1013834.75486042,"Spend based (EEIO), fictional receipts"
-5,Waste generated in operations,"Relevant, reported",Landfill at the drop off port (ledger),74823.1915931171,"Spend based (EEIO), fictional receipts"
-6,Business travel,"Relevant, reported",Elf supplier visits (ledger),5041.02984352509,"Spend based (EEIO), fictional receipts"
+1,Purchased goods and services,"Relevant, reported","SCE AP Ledger, spend based",15463511.9175648,"Spend based (EEIO), fictional receipts"
+2,Capital goods,"Relevant, reported","SCE AP Ledger, spend based",682030.149026381,"Spend based (EEIO), fictional receipts"
+3,Fuel and energy related activities,"Relevant, reported","Upstream of purchased diesel, marine gas oil and jet fuel (ledger). Coal is self mined: its upstream sits in Scope 1",108767.748281678,"Spend based (EEIO), fictional receipts"
+4,Upstream transportation and distribution,"Relevant, reported",Freight to the Arctic drop off port (ledger),1039310.34889409,"Spend based (EEIO), fictional receipts"
+5,Waste generated in operations,"Relevant, reported",Landfill at the drop off port (ledger),76687.026365712,"Spend based (EEIO), fictional receipts"
+6,Business travel,"Relevant, reported",Elf supplier visits (ledger),5210.54491012384,"Spend based (EEIO), fictional receipts"
 7,Employee commuting,Zero,"Elves live in the elf village beside the workshop and walk to work; there are no private cars or public transit at the Pole; snowmobiles and plows are company vehicles, in Scope 1",0.0,
 8,Upstream leased assets,Not applicable,"The only leased assets, the cargo aircraft, are operated by North_Pole_6, so their fuel is Scope 1 under operational control (Corporate Standard, appendix F)",0.0,
 9,Downstream transportation and distribution,Not applicable,"Gifts go straight from the Pole to homes in Santa's own sleigh; no carrier, warehouse or retailer outside the group handles them after they leave",0.0,
 10,Processing of sold products,Not applicable,Gifts leave the workshop finished and wrapped; nobody processes them further,0.0,
-11,Use of sold products,"Relevant, reported","Santa is the producer; gifts that use power, by country (Session 2.9)",9370009.8251248,Average data (lifetime electricity x country grid)
-12,End of life treatment of sold products,"Relevant, reported","Gifts, packaging and wrapping, by country waste treatment mix (Session 2.9)",5032054.09575569,"Average data (country waste mix, EPA WARM based factors)"
+11,Use of sold products,"Relevant, reported","Santa is the producer; gifts that use power, by country (Session 2.9)",9298194.70401955,Average data (lifetime electricity x country grid)
+12,End of life treatment of sold products,"Relevant, reported","Gifts, packaging and wrapping, by country waste treatment mix (Session 2.9)",4996363.25686873,"Average data (country waste mix, EPA WARM based factors)"
 13,Downstream leased assets,Not applicable,The group leases no assets to others; brand licences to mall Santas are franchises (category 14),0.0,
 14,Franchises,"Relevant, reported",Mall Santas licensed by North_Pole_8 (Session 2.9),29414.498630137,Average data (energy per grotto)
 15,Investments,Not relevant,The group holds no investments outside its own companies; partly owned companies are consolidated under operational control and shown in the equity share and financial control comparisons,0.0,

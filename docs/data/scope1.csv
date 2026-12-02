@@ -1,8 +1,8 @@
 id,source,entities,method,tco2e
-coal,"Coal combustion, power station and heating boilers","[""North_Pole_2 LLC"", ""North_Pole_1 LLC""]","EPA Stationary Combustion, bituminous coal",12612323.875348477
-mine,"Coal mine methane, mining and post mining","[""North_Pole_3 LLC""]","IPCC 2006 Tier 1, underground",1877823.81587342
-mobile,"Mobile combustion: icebreakers, leased cargo aircraft, mining equipment, snowplows","[""North_Pole_6 LLC"", ""North_Pole_3 LLC"", ""North_Pole_1 LLC""]",EPA Mobile Sources; fuel from freight demand,1482890.56827498
-fire,"Fire suppression (HFC-227ea data halls, CO2 mine and power station)","[""North_Pole_4 LLC"", ""North_Pole_3 LLC"", ""North_Pole_2 LLC""]","EPA Fire Suppression, Option 2",81470.6767884323
+coal,"Coal combustion, power station and heating boilers","[""North_Pole_2 LLC"", ""North_Pole_1 LLC""]","EPA Stationary Combustion, bituminous coal",12505954.878809366
+mine,"Coal mine methane, mining and post mining","[""North_Pole_3 LLC""]","IPCC 2006 Tier 1, underground",1861986.74754677
+mobile,"Mobile combustion: icebreakers, leased cargo aircraft, mining equipment, snowplows","[""North_Pole_6 LLC"", ""North_Pole_3 LLC"", ""North_Pole_1 LLC""]",EPA Mobile Sources; fuel from freight demand,1472469.19601512
+fire,"Fire suppression (HFC-227ea data halls, CO2 mine and power station)","[""North_Pole_4 LLC"", ""North_Pole_3 LLC"", ""North_Pole_2 LLC""]","EPA Fire Suppression, Option 2",80783.5953576865
 sf6,SF6 from gas insulated switchgear,"[""North_Pole_2 LLC"", ""North_Pole_4 LLC""]",Nameplate x leak rate x GWP,1410
-wood,Wood fireplaces (CH4 and N2O),"[""North_Pole_1 LLC""]","EPA Stationary Combustion, wood and wood residuals",1049.0681250225753
+wood,Wood fireplaces (CH4 and N2O),"[""North_Pole_1 LLC""]","EPA Stationary Combustion, wood and wood residuals",1040.2205625344068
 reindeer,"Reindeer (enteric CH4, manure CH4 and N2O)","[""North_Pole_7 LLC""]","IPCC 2006 Tier 1, reindeer specific enteric factor",4.64671671428571

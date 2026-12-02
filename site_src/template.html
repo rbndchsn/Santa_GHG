@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Santa Claus Enterprises: 2026 Greenhouse Gas Inventory</title>
-<meta name="description" content="A fictional company, real carbon accounting: the first corporate GHG inventory of Santa Claus Enterprises, base year 2026, following the GHG Protocol.">
+<title>Santa Claus Enterprises: 2025 Greenhouse Gas Inventory</title>
+<meta name="description" content="A fictional company, real carbon accounting: the first corporate GHG inventory of Santa Claus Enterprises, base year 2025, following the GHG Protocol.">
 <style>
 :root{--red:#b3122e;--red-dk:#8a0e23;--green:#1d5c3a;--green-dk:#123d26;--gold:#c8961e;--snow:#fbfaf7;--ink:#1d1d1f;--ink2:#4a4a50;--line:#e3e0d8;--card:#ffffff}
 *{box-sizing:border-box}
@@ -106,8 +106,8 @@ footer a{color:#ffe08a}
 <div class="wrap grid">
 <div>
 <span class="badge">Fictional company. Real accounting.</span>
-<h1>Santa Claus Enterprises<br>2026 Greenhouse Gas Inventory</h1>
-<p>The first corporate inventory of the North Pole, base year 2026. Built on the GHG Protocol, calculated in the US EPA Simplified GHG Emissions Calculator, and checked line by line. The company is invented; the rules, the methods and the arithmetic are not.</p>
+<h1>Santa Claus Enterprises<br>2025 Greenhouse Gas Inventory</h1>
+<p>The first corporate inventory of the North Pole, base year 2025. Built on the GHG Protocol, calculated in the US EPA Simplified GHG Emissions Calculator, and checked line by line. The company is invented; the rules, the methods and the arithmetic are not.</p>
 </div>
 <svg viewBox="0 0 300 300" role="img" aria-label="Illustration of Santa with a sack of gifts" style="max-width:300px;justify-self:center">
 <circle cx="150" cy="160" r="120" fill="#ffffff10"/>
@@ -158,7 +158,7 @@ footer a{color:#ffe08a}
 
 <section id="scope3">
 <h2>Scope 3: the value chain</h2>
-<p class="lead">Santa sells nothing, but he makes 8.3 billion gifts. As their producer he reports what he buys (categories 1 to 6), the electricity powered gifts will use (category 11), what happens to gifts, boxes and wrapping at end of life (category 12) and the licensed mall Santas (category 14).</p>
+<p class="lead">Santa sells nothing, but he makes 8.23 billion gifts, one for every person alive in 2025. As their producer he reports what he buys (categories 1 to 6), the electricity powered gifts will use (category 11), what happens to gifts, boxes and wrapping at end of life (category 12) and the licensed mall Santas (category 14).</p>
 <div class="card"><div class="chart" id="c3"></div>
 <details><summary>All 15 categories, status and method</summary><div id="t3"></div></details></div>
 <div class="card" style="margin-top:20px"><h3 style="margin-top:0">What Santa buys (category 1, top purchases)</h3><div class="chart" id="cp"></div>
@@ -217,7 +217,7 @@ footer a{color:#ffe08a}
 <a href="energy.html"><b>Energy and fleet</b><span>The energy flow from coal and geothermal to electricity, heat and losses; the fleet vessel by vessel.</span></a>
 <a href="countries.html"><b>All 236 countries</b><span>Statistics, rankings, a searchable table and a detail panel per country.</span></a>
 <a href="herd.html"><b>The herd</b><span>Each of the eight reindeer, with its footprint and its feed.</span></a>
-<a href="baseyear.html"><b>Base year 2026</b><span>The recalculation rule and seven tested changes against the 5% threshold.</span></a>
+<a href="baseyear.html"><b>Base year 2025</b><span>The recalculation rule and seven tested changes against the 5% threshold.</span></a>
 <a href="quality.html"><b>Data quality and uncertainty</b><span>Ranges by line, the combined uncertainty, and the improvement plan.</span></a>
 <a href="judgment.html"><b>Judgment calls</b><span>Each interpretation of the standard: situation, rule, decision, effect.</span></a>
 <a href="epr.html"><b>Extended Producer Responsibility</b><span>Boxes, wrapping, electronics and batteries placed on each market.</span></a>
@@ -251,7 +251,7 @@ const b=$('lt'),L=$('lights');b.onclick=()=>{const off=L.classList.toggle('off')
 if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){L.classList.add('off');b.textContent='Lights: off';b.setAttribute('aria-pressed','false');}})();
 /* KPIs */
 const perGift=T.gross/T.gifts*1000;
-$('kpis').innerHTML=[['Scope 1',fM(T.scope1)+' Mt','direct, at the Pole'],['Scope 2',f0(T.scope2_location),'no purchased energy'],['Scope 3',fM(T.scope3)+' Mt','value chain'],['Gross total',fM(T.gross)+' Mt','t CO₂e, no offsets'],['Per gift',perGift.toFixed(1)+' kg','8.3 billion gifts']]
+$('kpis').innerHTML=[['Scope 1',fM(T.scope1)+' Mt','direct, at the Pole'],['Scope 2',f0(T.scope2_location),'no purchased energy'],['Scope 3',fM(T.scope3)+' Mt','value chain'],['Gross total',fM(T.gross)+' Mt','t CO₂e, no offsets'],['Per gift',perGift.toFixed(1)+' kg',(T.gifts/1e9).toFixed(2)+' billion gifts in 2025']]
  .map(k=>`<div class="kpi"><div class="lab">${k[0]}</div><div class="val">${k[1]}</div><div class="sub">${k[2]}</div></div>`).join('');
 /* tree */
 (function(){const s=$('treesvg');let h=`<rect x="146" y="330" width="28" height="40" fill="#6b4423"/>
@@ -269,7 +269,7 @@ $('treetext').innerHTML=`<table><tr><th>Line</th><th class="n">t CO₂e</th><th 
 <tr><td><b>Gross total</b></td><td class="n"><b>${f0(T.gross)}</b></td><td class="n">100%</td></tr>
 <tr><td>Memo: biogenic CO₂ from wood fireplaces</td><td class="n">${f0(T.biogenic_co2_memo)}</td><td class="n">outside scopes</td></tr>
 <tr><td>Memo: offsets purchased</td><td class="n">${f0(T.offsets_memo)}</td><td class="n">never deducted</td></tr></table>
-<p class="note">Base year 2026, fixed. Recalculated if structural or methodology changes move base year emissions by 5% or more.</p>`;})();
+<p class="note">Base year 2025, fixed. Recalculated if structural or methodology changes move base year emissions by 5% or more.</p>`;})();
 /* bar chart: single series, one hue, value labels, hover tooltip */
 function bars(el,items,opt){opt=opt||{};const W=760,lw=opt.lw||300,rh=30,gap=8,H=items.length*(rh+gap)+10,max=Math.max(...items.map(d=>d.v));const pw=W-lw-110;
  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(opt.aria||'')}">`;
@@ -313,15 +313,16 @@ const herdT=D.herd.reduce((a,h)=>a+h.tco2e,0);const town=herdT/D.drivers.naughty
 $('herdnote').textContent=`The whole herd emits ${herdT.toFixed(2)} t CO₂e a year: less than one check of the Naughty or Nice list for a town of ${Math.round(town/1000)*1000} people. Their hay and pellets are in Scope 3 category 1.`;
 /* lessons */
 const dr=D.drivers;
+const PU=(...k)=>D.purchases.filter(p=>k.includes(p.key)).reduce((a,p)=>a+p.tco2e,0);
 const L=[
 ['Letters are not orders','Santa\'s lawyers confirmed that children\'s letters create no purchase. Gifts people buy for each other stay outside the boundary; only what Santa makes is his.'],
 ['Santa\'s coal never leaves the North Pole','He mines it, burns it and reports every tonne in Scope 1, mine methane included. Because the coal is self produced, its upstream emissions are Scope 1, not Scope 3 category 3.'],
-['The geothermal timing trap','Geothermal already supplies 36% of the energy in 2026. It sits inside the base year, so it can never count as a future reduction. Combined heat and power was left out of 2026 on purpose.'],
+['The geothermal timing trap','Geothermal already supplies 36% of the energy in 2025. It sits inside the base year, so it can never count as a future reduction. Combined heat and power was left out of 2025 on purpose.'],
 ['Sprinklers freeze at the Pole',`So the data halls are flooded with HFC-227ea gas (${fk(dr.hfc227ea_installed_kg)} t installed). Its leaks emit about ${f0(D.scope1.find(s=>s.id==='fire').tco2e)} t CO₂e a year, around 17,000 times the reindeer herd.`],
 ['Five percent of the freight, half the fleet',`Electronics and batteries fly the last ${'1,300'} km (${(100*dr.air_freight_t/dr.freight_t).toFixed(1)}% of the tonnes); everything else sails by icebreaker. The cargo aircraft still burn nearly half the fleet's fuel.`],
 ['The most efficient data center on Earth runs on coal','Free polar cooling gives a power usage effectiveness of 1.1, but every kWh comes from a 33% efficient coal plant. Each Naughty or Nice check costs '+(dr.naughty_nice_kg_per_person_check*1000).toFixed(0)+' g CO₂e per person.'],
-['Boundary gaming, North Pole style','Santa owns only 49% of the mine. Under financial control its 1.9 Mt of methane would leave Scope 1. He chose operational control and reports all of it.'],
-['Elves eat 2 Mt CO₂e a year','0.4 t of food per elf, 4.15 million elves. The candy alone is 0.42 Mt. Plush fabric (3.7 Mt) beats plastic resin (2.9 Mt) as the largest purchase.'],
+['Boundary gaming, North Pole style','Santa owns only 49% of the mine. Under financial control its '+(D.scope1.find(s=>s.id==='mine').tco2e/1e6).toFixed(1)+' Mt of methane would leave Scope 1. He chose operational control and reports all of it.'],
+['Elves eat '+(PU('L12','L13','L14','L15','L16')/1e6).toFixed(1)+' Mt CO₂e a year','0.4 t of food per elf, '+(dr.elves/1e6).toFixed(2)+' million elves. The candy alone is '+(PU('L16')/1e6).toFixed(2)+' Mt. Plush fabric ('+(PU('L03')/1e6).toFixed(1)+' Mt) beats plastic resin ('+(PU('L01')/1e6).toFixed(1)+' Mt) as the largest purchase.'],
 ['Your grid changes your gift','A powered gift charged in India (670 g/kWh) emits 1.7 times one charged in the United States (384 g/kWh). Category 11 is reported country by country.']];
 $('lessg').innerHTML=L.map(l=>`<div class="lesson"><h3>${esc(l[0])}</h3><p>${esc(l[1])}</p></div>`).join('');
 /* validation */

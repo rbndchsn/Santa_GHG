@@ -31,6 +31,6 @@ Every decision that changes the inventory workbook is written in one of these re
 
 # Build command
 
-python3 scripts/build_epa_extended_v12.py ghg_estimation_tool/calculator_tool.xlsm ghg_estimation_tool/SCE_MSI_Calculator_EPAExtended_v12.xlsm emission_factor_V1/SupplyChainGHGEmissionFactors_v1.3.0_NAICS_CO2e_USD2022.csv registers country_data_V1
+python3 scripts/build_epa_extended_v15.py workbook/calculator_tool.xlsm workbook/SCE_MSI_Calculator_EPAExtended_v15.xlsm emission_factor_V1/SupplyChainGHGEmissionFactors_v1.3.0_NAICS_CO2e_USD2022.csv registers country_data_V2
 
 Then recalculate for checking: libreoffice-python scripts/recalc_libreoffice.py <built.xlsm> <recalculated.xlsx>

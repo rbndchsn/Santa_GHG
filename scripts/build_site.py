@@ -90,7 +90,7 @@ FOOT = f'''<footer><div class="cane"></div><div class="wrap" style="padding-top:
 
 def page(slug, title, lead, body, script=""):
     return f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{E(title)} | Santa Claus Enterprises GHG Inventory 2026</title><link rel="stylesheet" href="assets/site.css"></head><body>
+<title>{E(title)} | Santa Claus Enterprises GHG Inventory 2025</title><link rel="stylesheet" href="assets/site.css"></head><body>
 {LIGHTS}{nav(slug)}
 <header class="band"><div class="snow"></div><div class="wrap"><span class="badge">Fictional company. Real accounting.</span><h1>{E(title)}</h1><p>{lead}</p></div></header>
 <main class="wrap sub">{body}</main>{FOOT}
@@ -200,7 +200,7 @@ idx = idx.replace('<h2>Scope 2: zero, and here is why</h2>', '<h2>Scope 2: zero,
 idx = idx.replace('<h2>Scope 3: the value chain</h2>', '<h2>Scope 3: the value chain</h2><p><a href="scope3.html"><b>Open the full Scope 3 page and the ledger &rarr;</b></a></p>')
 idx = idx.replace("""<h2>Your country's share of Santa's footprint</h2>""", """<h2>Your country's share of Santa's footprint</h2><p><a href="countries.html"><b>All 236 countries with statistics and rankings &rarr;</b></a></p>""")
 idx = idx.replace('<h2>How the numbers were made and checked</h2>', '<h2>How the numbers were made and checked</h2><p><a href="report-imp.html"><b>Read the Inventory Management Plan &rarr;</b></a> &nbsp; <a href="decisions.html"><b>Decisions and the 60 checks &rarr;</b></a></p>')
-idx = idx.replace('<a href="reports.html"><b>Reports</b><span>Inventory report, Inventory Management Plan, net zero memo.</span></a>', '<a href="report-imp.html"><b>Inventory Management Plan</b><span>Santa Claus Enterprises\' IMP: boundary, methods, data management, QA, base year, roles, audit.</span></a><a href="report-inventory.html"><b>Inventory report</b><span>The full base year 2026 report with uncertainty.</span></a><a href="report-netzero.html"><b>Net zero memo</b><span>Can a coal mining toymaker commit to net zero?</span></a>')
+idx = idx.replace('<a href="reports.html"><b>Reports</b><span>Inventory report, Inventory Management Plan, net zero memo.</span></a>', '<a href="report-imp.html"><b>Inventory Management Plan</b><span>Santa Claus Enterprises\' IMP: boundary, methods, data management, QA, base year, roles, audit.</span></a><a href="report-inventory.html"><b>Inventory report</b><span>The full base year 2025 report with uncertainty.</span></a><a href="report-netzero.html"><b>Net zero memo</b><span>Can a coal mining toymaker commit to net zero?</span></a>')
 open(os.path.join(DOCS, "index.html"), "w", encoding="utf-8").write(idx)
 
 # ------------------------------------------------------------------ scope 1
@@ -218,7 +218,7 @@ Fuel energy: electricity / {num(sv(AD,"Power station efficiency"))} + heat / {nu
 EPA Stationary Combustion (NP2-PS, NP1-BLR) at {num(sv(AD,"Bituminous coal emission factor, CO2e"))} kg CO₂e per mmBtu: <b>{num(S1["coal"]["tco2e"],0)} t CO₂e</b>. Plant average rate: <b>{num(sv(AD,"Plant average emission rate (North_Pole_2)"))} t CO₂e/MWh</b>.</div>
 <h3>SCE Activity Data (rows 5 to 46)</h3>{sheet_table(AD, tid="tad")}''', "energy")
 CM = "SCE Coal Mine Methane"
-body += section("2. Coal mine methane", f'''<p class="lead">The mine (North_Pole_3, secret location, operated by Santa although Krampus Holdings owns 51%) releases methane during and after mining. IPCC Tier 1 underground averages apply because the depth is unknown. No capture in 2026.</p>
+body += section("2. Coal mine methane", f'''<p class="lead">The mine (North_Pole_3, secret location, operated by Santa although Krampus Holdings owns 51%) releases methane during and after mining. IPCC Tier 1 underground averages apply because the depth is unknown. No capture in 2025.</p>
 <div class="chain"><b>{num(sv(CM,"Coal mined")*0+inv["sheets"][CM][1]["value"])} t</b> of coal x ({num(sv(CM,"Mining emission factor (underground)"))} + {num(sv(CM,"Post mining emission factor (underground)"))}) m³ CH₄ per t x 0.00067 t/m³ = <b>{num(sv(CM,"Total CH4"))} t CH₄</b> x GWP 28 = <b>{num(S1["mine"]["tco2e"],0)} t CO₂e</b></div>
 <h3>SCE Coal Mine Methane</h3>{sheet_table(CM)}''', "mine")
 FL = "SCE Fleet"
@@ -236,7 +236,7 @@ herd = table(["Reindeer (click for details)", "t CO₂e a year", "Enteric CH₄ 
 body += section("6. Reindeer", f'''<p class="lead">Eight reindeer from A Visit from St. Nicholas (1823), no breeding stock. Enteric methane uses Finland's national inventory factor for reindeer; manure follows IPCC methods for stabled animals. Their feed (14.6 t of hay and pellets) is in Scope 3 category 1.</p>{herd}<h3>SCE Reindeer</h3>{sheet_table(RD)}''', "reindeer")
 body += section("7. Scope 1 by entity", table(["Line", "Value", "Unit or note"], [[E(r["line"]), num(r["value"]), E(r["note"] or "")] for r in inv["equity_lines"]], numeric={1}) +
   '<p class="note">Entity lines feed the equity share comparison: partners keep 40% of North_Pole_2, 51% of North_Pole_3 and 50% of North_Pole_4.</p>', "entities")
-open(os.path.join(DOCS, "scope1.html"), "w", encoding="utf-8").write(page("scope1.html", "Scope 1: source by source", f"Direct emissions of {num(T['scope1'],0)} t CO₂e in 2026: every input, every formula result and the chain from activity to emissions.", body))
+open(os.path.join(DOCS, "scope1.html"), "w", encoding="utf-8").write(page("scope1.html", "Scope 1: source by source", f"Direct emissions of {num(T['scope1'],0)} t CO₂e in 2025: every input, every formula result and the chain from activity to emissions.", body))
 
 # ------------------------------------------------------------------ the herd
 RDs = "SCE Reindeer"
@@ -279,7 +279,7 @@ for k, h in enumerate(inv["herd"]):
 <li>Delivery night adds nothing: the sleigh burns no fuel, and magic has no emission factor.</li>
 <li>All eight reindeer show the same footprint because Tier 1 uses herd averages. Individual weights and feed records would separate them: that is a Tier 2 improvement for a later inventory.</li></ul>
 <p><a href="reindeer-{prev_.lower()}.html">&larr; {E(prev_)}</a> &nbsp;|&nbsp; <a href="herd.html">The whole herd</a> &nbsp;|&nbsp; <a href="reindeer-{next_.lower()}.html">{E(next_)} &rarr;</a></p>''')
-    open(os.path.join(DOCS, slug), "w", encoding="utf-8").write(page("herd.html", f"{nm}", f"The carbon footprint of {E(nm)}, one of Santa's eight reindeer, base year 2026.", body))
+    open(os.path.join(DOCS, slug), "w", encoding="utf-8").write(page("herd.html", f"{nm}", f"The carbon footprint of {E(nm)}, one of Santa's eight reindeer, base year 2025.", body))
 cards = "".join(f'<a class="deer" href="reindeer-{h["name"].lower()}.html">{DEER.replace("width:160px;height:130px","width:86px;height:70px")}<h3>{E(h["name"])}</h3><div class="t">{h["tco2e"]:.2f} t</div><div class="s">CO₂e a year</div><div class="go">Details &rarr;</div></a>' for h in inv["herd"])
 herd_t = sum(x["tco2e"] for x in inv["herd"])
 body = section("Eight reindeer", f'<p class="lead">Dasher, Dancer, Prancer, Vixen, Comet, Cupid, Donder and Blitzen, named in A Visit from St. Nicholas (1823). Owned livestock of North_Pole_7 LLC, so their methane and nitrous oxide are Scope 1. No breeding stock in the base year; the famous ninth reindeer is not on the payroll.</p><div class="herd">{cards}</div>')
@@ -290,7 +290,7 @@ body += section("The herd in numbers", f'''<div class="cgrid"><div class="cstat"
 open(os.path.join(DOCS, "herd.html"), "w", encoding="utf-8").write(page("herd.html", "The herd", f"Santa's eight reindeer emit {num(herd_t)} t CO₂e a year. Click a reindeer for its footprint.", body))
 
 # ------------------------------------------------------------------ scope 2
-imp_txt = open(P("reports", "Santa_GHG_IMP_v2.md"), encoding="utf-8").read()
+imp_txt = open(P("reports", "Santa_GHG_IMP_v3.md"), encoding="utf-8").read()
 a = imp_txt.index("### Scope 2 indirect sources"); b = imp_txt.index("### Scope 3 indirect sources")
 s2md = imp_txt[a:b].replace("### Scope 2 indirect sources", "").replace("####", "###")
 eqrows = [[E(r["line"]), num(r["value"]), E(r["note"] or "")] for r in inv["equity_lines"]]
@@ -410,12 +410,12 @@ tests = [("Switch from AR5 to AR6 global warming potentials (Scope 1)", ar6 - T[
          ("Mine methane measured at the IPCC upper default (25 + 4 m³ per t)", S1["mine"]["tco2e"] * (29 / 20.5 - 1)),
          ("Supplier data cut category 1 by 30%", -0.30 * S3[1]["tco2e"])]
 ttab = [[E(n), num(d, 0), f"{100*d/T['gross']:+.2f}%", "Yes" if abs(d) >= thr else "No"] for n, d in tests]
-body = section("The rule", f'''<div class="cgrid"><div class="cstat"><b>2026</b><span>fixed base year, first inventory</span></div><div class="cstat"><b>5%</b><span>recalculation threshold, individual or cumulative</span></div>
-<div class="cstat"><b>{num(thr,0)} t</b><span>5% of the 2026 gross total</span></div><div class="cstat"><b>36%</b><span>geothermal already in the base year: never a future reduction</span></div></div>''')
+body = section("The rule", f'''<div class="cgrid"><div class="cstat"><b>2025</b><span>fixed base year (calendar year), first inventory</span></div><div class="cstat"><b>5%</b><span>recalculation threshold, individual or cumulative</span></div>
+<div class="cstat"><b>{num(thr,0)} t</b><span>5% of the 2025 gross total</span></div><div class="cstat"><b>36%</b><span>geothermal already in the base year: never a future reduction</span></div></div>''')
 body += section("Would these changes trigger a recalculation?", '<p class="lead">Tested against the 5% threshold on the gross total. A change below the threshold is still disclosed; cumulative changes count together.</p>' + table(["Change", "Effect (t CO₂e)", "Of gross total", "Above 5%?"], ttab, numeric={1, 2}) +
   f'<p class="note">The mine test moves {num(np3s1,0)} t from Scope 1 to Scope 3 without changing the total: a scope shift, disclosed, that would still require restating Scope 1 targets. AR6 values are applied to the base year gases; see <a href="gases.html">emissions by gas</a>.</p>')
 body += section("Base year policy (from the Inventory Management Plan)", '<div class="report">' + markdown.markdown(by_md, extensions=["tables", "sane_lists"]) + '</div>')
-open(os.path.join(DOCS, "baseyear.html"), "w", encoding="utf-8").write(page("baseyear.html", "Base year 2026", "The reference point for every future year: what it contains, and what would force it to be recalculated.", body))
+open(os.path.join(DOCS, "baseyear.html"), "w", encoding="utf-8").write(page("baseyear.html", "Base year 2025", "The reference point for every future year: what it contains, and what would force it to be recalculated.", body))
 
 # ---- data quality and uncertainty
 UN = inv["uncertainty"]; UC_ = UN["combined"]
@@ -452,7 +452,7 @@ tot_ = lambda k: sum(e[k] for e in EP)
 cov = lambda k, f: sum(e[k] for e in EP if e[f] == "Yes") / tot_(k)
 etab3 = [[f'<a href="countries.html#{e["iso3"]}">{E(e["country"])}</a>', e["iso3"], num(e["gifts"]/1e6, 2), num(e["product_t"], 0), num(e["packaging_t"], 0), num(e["wrapping_t"], 0), num(e["plastics_t"], 0), num(e["electrical_t"], 0), num(e["batteries_t"], 0),
           E(e["epr_packaging"] or "No data"), E(e["epr_weee"] or "No data"), E(e["epr_batteries"] or "No data")] for e in sorted(EP, key=lambda x: -x["gifts"])]
-body = section("What Santa puts on each market", f'''<p class="lead">Extended Producer Responsibility (EPR) makes producers pay for the collection and treatment of what they place on a market. Santa places 8.3 billion gifts a year. These are the quantities a separate EPR reporting project would declare, by country, from the same data as categories 11 and 12.</p>
+body = section("What Santa puts on each market", f'''<p class="lead">Extended Producer Responsibility (EPR) makes producers pay for the collection and treatment of what they place on a market. Santa places {num(T['gifts']/1e9,2)} billion gifts a year. These are the quantities a separate EPR reporting project would declare, by country, from the same data as categories 11 and 12.</p>
 <div class="cgrid"><div class="cstat"><b>{num(tot_("packaging_t"),0)} t</b><span>gift boxes (paperboard), {100*cov("packaging_t","epr_packaging"):.0f}% in countries with packaging EPR</span></div>
 <div class="cstat"><b>{num(tot_("wrapping_t"),0)} t</b><span>wrapping paper</span></div>
 <div class="cstat"><b>{num(tot_("electrical_t"),0)} t</b><span>electrical and electronic parts, {100*cov("electrical_t","epr_weee"):.0f}% in countries with electronics (WEEE) EPR</span></div>
@@ -466,14 +466,14 @@ s3rows.append(["", "<b>Total Scope 3</b>", "", "", f'<b>{num(T["scope3"],0)}</b>
 body = section("All 15 categories", table(["Cat.", "Name", "Status", "Basis", "t CO₂e", "Share", "Data quality"], s3rows, numeric={4, 5}))
 pr = [[E(p["key"]), E(p["description"]), E(p["naics"]), str(p["category"]), E(p["unit"]), num(p["required_quantity"]), num(p["price_usd"]), num(p["required_spend_usd"], 0), num(p["ledger_usd"], 0), f'{100*(p["difference"] or 0):.3f}%', status_pill("Agreed") if p["check"] == "OK" else E(p["check"])] for p in inv["procurement"]]
 purch = {p["key"]: p for p in inv["purchases"]}
-body += section("Categories 1 to 6: from physical needs to invoices", f'''<p class="lead">Polar Procurement (North_Pole_5) buys everything through an Arctic drop off port. Each purchase line starts from a physical requirement (gift mass x material mix with 5% scrap, 0.4 t of food per elf, fuels from the fleet model, freight and waste tonnages), is priced, invoiced by fictional suppliers in USD, and reconciled back. Spend based factors: USD x CPI-U deflator {292.655/332.769:.4f} x EPA supply chain factor with margins for the NAICS code of the material bought, never toy manufacturing.</p>
+body += section("Categories 1 to 6: from physical needs to invoices", f'''<p class="lead">Polar Procurement (North_Pole_5) buys everything through an Arctic drop off port. Each purchase line starts from a physical requirement (gift mass x material mix with 5% scrap, 0.4 t of food per elf, fuels from the fleet model, freight and waste tonnages), is priced, invoiced by fictional suppliers in USD, and reconciled back. Spend based factors: 2025 USD x CPI-U deflator {292.655/321.943:.4f} (2022 average / 2025 average) x EPA supply chain factor with margins for the NAICS code of the material bought, never toy manufacturing.</p>
 <h3>Procurement reconciliation (43 lines, all reconciled)</h3>{table(["Key","Description","NAICS","Cat.","Unit","Required quantity","USD per unit","Required USD","Ledger USD","Difference","Check"], pr, tid="tpr", numeric={5,6,7,8,9}, filt="Filter purchase lines")}
-<h3>Emissions by purchase line</h3>{table(["Key","Description","Cat.","NAICS","Invoices","USD 2026","t CO₂e"], [[E(p["key"]),E(p["description"]),str(p["category"]),E(p["naics"]),str(p["invoices"]),num(p["amount_usd"],0),num(p["tco2e"],0)] for p in inv["purchases"]], tid="tpu", numeric={4,5,6})}
+<h3>Emissions by purchase line</h3>{table(["Key","Description","Cat.","NAICS","Invoices","USD 2025","t CO₂e"], [[E(p["key"]),E(p["description"]),str(p["category"]),E(p["naics"]),str(p["invoices"]),num(p["amount_usd"],0),num(p["tco2e"],0)] for p in inv["purchases"]], tid="tpu", numeric={4,5,6})}
 <h3>Procurement inputs: material mix, splits, prices and fixed spends</h3>{sheet_table("SCE Procurement", tid="tpi")}''', "ledger-basis")
 led = list(csv.DictReader(open(P("data", "ledger.csv"), encoding="utf-8")))
 lrows = [[E(l["invoice"]), E(l["date"]), E(l["entity"]), E(l["supplier"]), E(l["country"]), E(l["description"]), num(float(l["quantity"])) if l["quantity"] else "", E(l["unit"]), num(float(l["amount_usd"]), 2), E(l["naics"]), E(l["category"]), num(float(l["factor_kg_per_2022usd"])), num(float(l["tco2e"]), 0), E(l["key"])] for l in led]
 body += section("The ledger: 171 fictional invoices", f'''<p class="lead">Every supplier and invoice is invented; every quantity follows the activity data. Search by supplier, description, NAICS code or key; click a column to sort. <a href="data/ledger.csv" download>Download the ledger (CSV)</a>.</p>
-{table(["Invoice","Date","Receiving entity","Supplier","Country","Description","Quantity","Unit","USD 2026","NAICS","Cat.","kg CO₂e per 2022 USD","t CO₂e","Key"], lrows, tid="tled", numeric={6,8,11,12}, filt="Search the ledger (for example: resin, Frostbite, 324110, L32)")}''', "ledger")
+{table(["Invoice","Date","Receiving entity","Supplier","Country","Description","Quantity","Unit","USD 2025","NAICS","Cat.","kg CO₂e per 2022 USD","t CO₂e","Key"], lrows, tid="tled", numeric={6,8,11,12}, filt="Search the ledger (for example: resin, Frostbite, 324110, L32)")}''', "ledger")
 mats = table(["Material", "kg per gift", "EPA WARM material", "Recycled", "Landfilled", "Combusted"], [[E(m["material"]), num(m["kg_per_gift"]), E(m["epa_material"]), num(m["recycled"]), num(m["landfilled"]), num(m["combusted"])] for m in inv["materials"]], numeric={1, 3, 4, 5})
 kg = dr["cat12_kg_per_gift"]
 body += section("Category 11: use of powered gifts", f'''<p class="lead">Santa does not sell the gifts, but he produces them, so their direct use phase emissions are his category 11. One gift per human, allocated by population. Electricity over the gift's life is reported in the year of delivery, at the lifecycle grid intensity of the country where it is used.</p>
@@ -484,7 +484,7 @@ body += section("Category 12: end of life of gifts, boxes and wrapping", f'''<p 
 body += section("Category 14: licensed mall Santas", f'''<p class="lead">North_Pole_8 licenses the brand to mall Santas: franchises. Their Scope 1 and 2 are Santa's category 14, estimated with average data.</p>
 <div class="chain">{num(sv("SCE Franchises","Licensed mall Santas"))} grottos x <b>{num(sv("SCE Franchises","Electricity per grotto"))} kWh</b> x {num(sv("SCE Franchises","Grid intensity, United States"))} g/kWh = <b>{num(S3[14]["tco2e"],0)} t CO₂e</b></div>{sheet_table("SCE Franchises")}''', "cat14")
 body = body + '''<p class="note"><b>Fun fact:</b> the cookies, milk and carrots that families leave out on Christmas Eve are not in this inventory. They are gifts to Santa: he does not order them, choose them or pay for them, so they sit outside his boundary (judgment call J08).</p>'''
-open(os.path.join(DOCS, "scope3.html"), "w", encoding="utf-8").write(page("scope3.html", "Scope 3: the value chain", f"{num(T['scope3'],0)} t CO₂e in 2026: what Santa buys, the electricity his gifts use, what happens to them at end of life, and the mall Santas.", body))
+open(os.path.join(DOCS, "scope3.html"), "w", encoding="utf-8").write(page("scope3.html", "Scope 3: the value chain", f"{num(T['scope3'],0)} t CO₂e in 2025: what Santa buys, the electricity his gifts use, what happens to them at end of life, and the mall Santas.", body))
 
 # ------------------------------------------------------------------ countries
 crow = []
@@ -519,14 +519,14 @@ stats_html = f'''<section><h2>Country statistics</h2><div class="cgrid">
 <div class="two"><div><h3>Most carbon intensive grids (g CO₂e/kWh)</h3>{topbars(grid[:15], lambda v: f"{v:,.0f}", "g")}</div>
 <div><h3>Cleanest grids (g CO₂e/kWh)</h3>{topbars(grid[::-1][:15], lambda v: f"{v:,.0f}", "g")}</div></div></section>'''
 body = stats_html + '''<section><div class="detail" id="cdetail"><p class="note">Select a country in the table (or add #ISO3 to the address, for example <a href="#FIN">#FIN</a>) to see its detail.</p></div>''' + \
-  table(["Country", "ISO3", "Population 2026", "Gifts (million)", "Grid g CO₂e/kWh", "Grid source", "Landfill and other", "Burned", "Recycled", "Waste data", "Cat. 11 t CO₂e", "Cat. 12 t CO₂e", "kg CO₂e per gift", "EPR scheme"], crow, tid="tcty", numeric={2, 3, 4, 6, 7, 8, 10, 11, 12}, filt="Search a country") + \
+  table(["Country", "ISO3", "Population 2025", "Gifts (million)", "Grid g CO₂e/kWh", "Grid source", "Landfill and other", "Burned", "Recycled", "Waste data", "Cat. 11 t CO₂e", "Cat. 12 t CO₂e", "kg CO₂e per gift", "EPR scheme"], crow, tid="tcty", numeric={2, 3, 4, 6, 7, 8, 10, 11, 12}, filt="Search a country") + \
   f'<p class="note"><a href="data/countries.csv" download>Download all countries (CSV)</a>. Sources: UN World Population Prospects 2024, Ember via Our World in Data (lifecycle intensity), World Bank What a Waste.</p></section>'
 cdata = json.dumps({c["iso3"]: c for c in inv["countries"]}, separators=(",", ":")).replace("</", "<\\/")
 cscript = '''<script>(function(){const C=''' + cdata + ''';const T=''' + json.dumps({"c11": S3[11]["tco2e"], "c12": S3[12]["tco2e"], "kg": kg}) + ''';
 const f0=n=>Math.round(n).toLocaleString('en-US');
 function show(iso){const c=C[iso];if(!c)return;const tot=c.cat11_tco2e+c.cat12_tco2e;
 document.getElementById('cdetail').innerHTML=`<h3 style="margin-top:0">${c.country} (${c.iso3})</h3><div class="cgrid">
-<div class="cstat"><b>${(c.gifts/1e6).toLocaleString('en-US',{maximumFractionDigits:2})} M</b><span>gifts in 2026 (one per person, ${f0(c.population)} people)</span></div>
+<div class="cstat"><b>${(c.gifts/1e6).toLocaleString('en-US',{maximumFractionDigits:2})} M</b><span>gifts in 2025 (one per person, ${f0(c.population)} people)</span></div>
 <div class="cstat"><b>${f0(c.cat11_tco2e)}</b><span>t CO₂e category 11 (${(100*c.cat11_tco2e/T.c11).toFixed(2)}% of Santa's total)</span></div>
 <div class="cstat"><b>${f0(c.cat12_tco2e)}</b><span>t CO₂e category 12 (${(100*c.cat12_tco2e/T.c12).toFixed(2)}% of Santa's total)</span></div>
 <div class="cstat"><b>${(tot/c.gifts*1000).toFixed(2)} kg</b><span>CO₂e per gift after delivery</span></div>
@@ -552,12 +552,12 @@ factors = [("Bituminous coal", "93.28 kg CO₂, 11 g CH₄, 1.6 g N₂O per mmBt
  ("Reindeer", "Enteric 19.9 kg CH₄ per head (Finland); manure CH₄ 0.22 kg; N excretion 0.23 kg N per 1,000 kg per day; 0.005 kg N₂O-N per kg N", "IPCC EFDB; IPCC 2006 Volume 4, Chapter 10"),
  ("Fire suppression and SF₆", "HFC-227ea GWP 3,350; SF₆ 23,500; fixed system recharge 3.5% a year; SF₆ leak 1% a year", "IPCC AR5; EPA calculator; IEC 62271-1"),
  ("Global warming potentials", "IPCC AR5, 100 year: CH₄ 28, N₂O 265", "IPCC Fifth Assessment Report"),
- ("Spend based factors", "1,016 commodities, kg CO₂e per 2022 USD with margins; CPI-U deflator 292.655 / 332.769", "US EPA Supply Chain GHG Emission Factors v1.3; BLS"),
+ ("Spend based factors", "1,016 commodities, kg CO₂e per 2022 USD with margins; CPI-U deflator 292.655 / 321.943 (2022 to 2025 USD)", "US EPA Supply Chain GHG Emission Factors v1.3; BLS"),
  ("Grid intensity", "Lifecycle g CO₂e per kWh by country; world 458.29 where missing", "Ember via Our World in Data"),
  ("Waste treatment", "Share of municipal solid waste by route, by country; EPA WARM based factors per material", "World Bank What a Waste 3.0; EPA calculator")]
 body = section("Standards and tools", '''<ul><li>GHG Protocol Corporate Standard (revised edition), Scope 2 Guidance (2015), Scope 3 Standard (2011) and Technical Guidance (2013).</li>
 <li>US EPA Simplified GHG Emissions Calculator (September 2024), extended inside the same workbook with documented SCE sheets. No EPA sheet, formula, macro or validation list was changed; EPA cells were filled only from the decision registers.</li>
-<li>Reporting year and base year 2026; metric tons CO₂e; gross emissions; offsets never deducted; biogenic CO₂ reported separately.</li></ul>''')
+<li>Reporting year and base year 2025 (January 1 to December 31, 2025, including Christmas Eve 2025); metric tons CO₂e; gross emissions; offsets never deducted; biogenic CO₂ reported separately.</li></ul>''')
 body += section("Organizational boundary: operational control", ents + '<p class="note">Partners are fictional or folklore. Equity share is shown for comparison on the Scope 1 and Decisions pages.</p>', "entities")
 body += section("Operational boundary: EPA boundary questions", bq, "boundary")
 body += section("Scope 3 screening", scr, "screening")
@@ -590,7 +590,7 @@ dagr = [d for d in dl if d["status"] == "Agreed"]
 jc = list(csv.DictReader(open(P("registers", "SCE_MSI_Register_JudgmentCalls_v1.csv"), encoding="utf-8")))
 body = section("Two authors, one inventory", f"""<p class="lead">This inventory was built by a human expert and an AI working together, and it says so openly. Robin Duchesneau set the brief, supplied the tools and the factors, made or approved the accounting calls and reviewed the results. Claude, an AI model made by Anthropic, did the modelling, wrote the code, drafted the documents and proposed the values Robin delegated. Every value says which of the two decided it.</p>
 <div class="cgrid"><div class="cstat"><b>{nagr}</b><span>inputs agreed with Robin</span></div><div class="cstat"><b>{ndel}</b><span>inputs delegated to Claude, pending review</span></div><div class="cstat"><b>{len(dagr)} / {len(ddel)}</b><span>logged decisions agreed / delegated</span></div><div class="cstat"><b>{val['passed']} / {val['total']}</b><span>independent checks passing</span></div></div>""", "team")
-brought = [("The brief", "A corporate GHG inventory for a fictional company with real methods: Santa Claus Enterprises, base year 2026, GHG Protocol Corporate, Scope 2 and Scope 3 standards."),
+brought = [("The brief", "A corporate GHG inventory for a fictional company with real methods: Santa Claus Enterprises, base year 2025, GHG Protocol Corporate, Scope 2 and Scope 3 standards."),
  ("The EPA Simplified GHG Emissions Calculator", "The US EPA Excel workbook (September 2024) the whole inventory is built on. Its sheets, formulas and macros are kept intact; every addition is a documented SCE sheet."),
  ("The EPA Supply Chain GHG Emission Factors", "Version 1.3, 1,016 commodities in kg CO₂e per 2022 USD: the factors behind every spend based Scope 3 figure."),
  ("The rules of the work", "Spend based Scope 3 with a CPI-U deflator, one workbook, no value typed into the workbook by hand, decision registers, file naming and document standards, publication on GitHub."),
@@ -626,7 +626,7 @@ body += section("What is still open", f"""<ul><li><b>Review of delegated values:
 open(os.path.join(DOCS, "built.html"), "w", encoding="utf-8").write(page("built.html", "Who built it and how", "An expert and an AI built this inventory together. Here is who brought what, who decided what, how every number is made and checked, and what the checks caught.", body))
 
 # ------------------------------------------------------------------ reports
-REPORTS = [("report-inventory.html", "SCE_MSI_Inventory_BaseYear2026_v3.md", "Inventory report"), ("report-imp.html", "Santa_GHG_IMP_v2.md", "Inventory Management Plan"), ("report-netzero.html", "SCE_MSI_Memo_NetZero_v1.md", "Net zero decision memo")]
+REPORTS = [("report-inventory.html", "SCE_MSI_Inventory_BaseYear2025_v1.md", "Inventory report"), ("report-imp.html", "Santa_GHG_IMP_v3.md", "Inventory Management Plan"), ("report-netzero.html", "SCE_MSI_Memo_NetZero_v2.md", "Net zero decision memo")]
 cards = []
 for slug, fn, label in REPORTS:
     txt = open(P("reports", fn), encoding="utf-8").read()

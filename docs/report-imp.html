@@ -1,8 +1,8 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Santa Claus Enterprises Greenhouse Gas Inventory Management Plan | Santa Claus Enterprises GHG Inventory 2026</title><link rel="stylesheet" href="assets/site.css"></head><body>
+<title>Santa Claus Enterprises Greenhouse Gas Inventory Management Plan | Santa Claus Enterprises GHG Inventory 2025</title><link rel="stylesheet" href="assets/site.css"></head><body>
 <div class="lights" id="lights"><svg viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true" id="bulbs"><path d="M0 8 Q 50 30 100 8 T 200 8 T 300 8 T 400 8 T 500 8 T 600 8 T 700 8 T 800 8 T 900 8 T 1000 8 T 1100 8 T 1200 8" fill="none" stroke="#0b2a19" stroke-width="2"/></svg><button class="toggle" id="lt" aria-pressed="true">Lights: on</button></div><nav class="topnav" aria-label="Site"><div class="wrap"><button class="burger" aria-expanded="false" aria-controls="navlinks"><span></span><span></span><span></span><b>Menu</b></button><div class="navlinks" id="navlinks"><a href="index.html">Overview</a><details class="dd"><summary>Results</summary><div class="ddm"><a href="index.html">Overview</a><a href="scope1.html">Scope 1</a><a href="scope2.html">Scope 2</a><a href="scope3.html">Scope 3</a><a href="gases.html">By gas</a><a href="entities.html">By company</a><a href="countries.html">Countries</a><a href="herd.html">The herd</a></div></details><details class="dd"><summary>How it was built</summary><div class="ddm"><a href="built.html">Who built it and how</a><a href="energy.html">Energy and fleet</a><a href="methods.html">Methods and boundary</a><a href="baseyear.html">Base year</a><a href="quality.html">Data quality and uncertainty</a><a href="judgment.html">Judgment calls</a><a href="decisions.html">Decisions and checks</a><a href="epr.html">Extended Producer Responsibility</a></div></details><details class="dd"><summary class=cur>Reports</summary><div class="ddm"><a href="report-imp.html" aria-current="page">Inventory Management Plan</a><a href="report-inventory.html">Inventory report</a><a href="report-netzero.html">Net zero memo</a></div></details><a href="report-imp.html" aria-current="page">IMP</a><a href="https://github.com/rbndchsn/Santa_GHG" class="gh">Source code</a></div></div></nav>
-<header class="band"><div class="snow"></div><div class="wrap"><span class="badge">Fictional company. Real accounting.</span><h1>Santa Claus Enterprises Greenhouse Gas Inventory Management Plan</h1><p>Corporate GHG inventory, base year 2026</p></div></header>
-<main class="wrap sub"><section><div class="report"><p class="note">version 4.3 | date 2026-12-02 | status draft for the 2026 base year cycle</p><h1>Version information</h1>
+<header class="band"><div class="snow"></div><div class="wrap"><span class="badge">Fictional company. Real accounting.</span><h1>Santa Claus Enterprises Greenhouse Gas Inventory Management Plan</h1><p>Corporate GHG inventory, base year 2025</p></div></header>
+<main class="wrap sub"><section><div class="report"><p class="note">version 5.0 | date 2026-12-02 | status draft for the 2025 base year cycle</p><h1>Version information</h1>
 <table>
 <thead>
 <tr>
@@ -13,7 +13,7 @@
 <tbody>
 <tr>
 <td>IMP version</td>
-<td>4.3</td>
+<td>5.0</td>
 </tr>
 <tr>
 <td>Date</td>
@@ -64,11 +64,11 @@
 </tr>
 <tr>
 <td>Reporting period</td>
-<td>Calendar year (January 1 to December 31)</td>
+<td>Calendar year (January 1 to December 31); first inventory: January 1 to December 31, 2025</td>
 </tr>
 <tr>
 <td>Base year</td>
-<td>2026, the first inventory</td>
+<td>2025, the first inventory</td>
 </tr>
 </tbody>
 </table>
@@ -347,7 +347,7 @@
 </tr>
 <tr>
 <td>Emission rate for entity level reporting</td>
-<td>Plant average emission rate: North_Pole_2 LLC Scope 1 emissions from generation divided by electricity delivered (coal and geothermal), calculated each year in SCE Activity Data B34. 2026: 0.622 t CO₂e per MWh</td>
+<td>Plant average emission rate: North_Pole_2 LLC Scope 1 emissions from generation divided by electricity delivered (coal and geothermal), calculated each year in SCE Activity Data B34. 2025: 0.622 t CO₂e per MWh</td>
 </tr>
 </tbody>
 </table>
@@ -666,7 +666,7 @@
 </tr>
 <tr>
 <td>Price deflator</td>
-<td>CPI-U 2022 annual average divided by CPI-U 2026 average: 0.8795. Updated with the full 2026 average when published</td>
+<td>CPI-U 2022 annual average (292.655) divided by CPI-U 2025 annual average (321.943): 0.9090. Ledger amounts are in 2025 USD; the EPA factors are in 2022 USD</td>
 <td>(14)</td>
 </tr>
 <tr>
@@ -813,7 +813,8 @@
 <li>Every workbook build is fully recalculated (scripts/recalc_libreoffice.py) before results are read, because cached values in the EPA sheets are otherwise not refreshed outside Excel.</li>
 <li>External datasets are stored with a SHA-256 checksum, verified after every transfer.</li>
 <li>After every workbook build: scan for formula errors and confirmation that the EPA calculator's own sheets, formulas, macros and validation lists are unchanged.</li>
-<li><strong>Main uncertainties:</strong> spend based factors (US averages applied to non US suppliers), coal estimated from demand rather than metered, deer factor used for reindeer, lifecycle rather than combustion only grid factors, gaps in country waste data (11.5% of population gap filled), category 11 use assumptions, fictional prices in the accounts payable ledger.</li>
+<li>Reporting year change check (workbook v15, 2026-12-02): the full chain was rebuilt from the registers with 2025 inputs; the independent validation script passed 62 of 62 checks (Scope 1 15,923,649 t, Scope 3 31,699,490 t, gross 47,623,139 t CO₂e); no formula errors; the only EPA sheet changed is Summary (reporting period cells from the register).</li>
+<li><strong>Main uncertainties:</strong> spend based factors (US averages applied to non US suppliers), coal estimated from demand rather than metered, deer factor used for reindeer, lifecycle rather than combustion only grid factors, gaps in country waste data (11.4% of population gap filled), category 11 use assumptions, fictional prices in the accounts payable ledger.</li>
 </ul>
 <h2>Data system security</h2>
 <ul>
@@ -833,7 +834,7 @@
 <h2>Frequency</h2>
 <p>Annual, calendar year.</p>
 <h1>Assumptions</h1>
-<p>Assumptions used in the 2026 base year inventory. Each was agreed by the inventory lead on the date shown. A change to any assumption is a methodology change and is assessed under the base year recalculation policy.</p>
+<p>Assumptions used in the 2025 base year inventory. Each was agreed by the inventory lead on the date shown. A change to any assumption is a methodology change and is assessed under the base year recalculation policy.</p>
 <h2>Production and workforce</h2>
 <table>
 <thead>
@@ -847,20 +848,20 @@
 <tbody>
 <tr>
 <td>Gifts produced</td>
-<td>One gift per human: about 8.3 billion</td>
-<td>World population, mid 2026 (UN World Population Prospects 2024, medium variant) (10)</td>
-<td>2026-12-01</td>
+<td>One gift per human: about 8.23 billion</td>
+<td>World population, mid 2025: 8,231,613,067 (UN World Population Prospects 2024, medium variant) (10)</td>
+<td>2026-12-01; revised to the 2025 population 2026-12-02</td>
 </tr>
 <tr>
 <td>Gift mass</td>
 <td>1.15 kg per gift: product 0.8 kg, packaging 0.25 kg, wrapping 0.1 kg</td>
-<td>Gift basket for all ages; about 9.5 million tonnes a year</td>
+<td>Gift basket for all ages; about 9.5 million tonnes a year (9.46 Mt)</td>
 <td>2026-12-02</td>
 </tr>
 <tr>
 <td>Elf productivity</td>
 <td>1 gift per elf hour, 2,000 working hours a year</td>
-<td>Handcrafted production with coal powered machinery; about 4.15 million elves</td>
+<td>Handcrafted production with coal powered machinery; about 4.12 million elves (4,115,000)</td>
 <td>2026-12-02</td>
 </tr>
 </tbody>
@@ -947,19 +948,19 @@
 </tr>
 <tr>
 <td>Warehouse heating</td>
-<td>Separate heat demand line: floor area sized for the pre Christmas peak (8.3 billion packaged gifts x 0.009 m³, racks 10 m high, 50% usable floor: about 14.9 km²) x 100 kWh per m² per year (frost protection at +5°C): about 1.49 TWh, supplied by the coal boilers</td>
+<td>Separate heat demand line: floor area sized for the pre Christmas peak (8.23 billion packaged gifts x 0.009 m³, racks 10 m high, 50% usable floor: about 14.8 km²) x 100 kWh per m² per year (frost protection at +5°C): about 1.48 TWh, supplied by the coal boilers</td>
 <td>Batteries, electronics, paints and glued wood cannot be stored for months at about -30°C; room temperature would waste coal. Heat intensity from about 0.5 W per m² of floor per K and about 8,400 degree days</td>
 <td>2026-12-02</td>
 </tr>
 <tr>
 <td>Freight to the Pole</td>
-<td>About 12.05 million tonnes a year: gift materials 9.55 Mt, production scrap 5% (0.48 Mt), elf food 0.4 t per elf (1.66 Mt), ground diesel 0.07 Mt, other supplies 0.30 Mt. Coal is not freight</td>
+<td>About 11.95 million tonnes a year: gift materials 9.46 Mt, production scrap 5% (0.47 Mt), elf food 0.4 t per elf (1.65 Mt), ground diesel 0.07 Mt, other supplies 0.30 Mt. Coal is not freight</td>
 <td>Mass balance of what the Pole consumes</td>
 <td>2026-12-02</td>
 </tr>
 <tr>
 <td>Transport modes and distances</td>
-<td>Icebreaker convoy 1,500 km for all freight except electronics and batteries (11.39 Mt); cargo aircraft 1,300 km for electronics and batteries (0.66 Mt)</td>
+<td>Icebreaker convoy 1,500 km for all freight except electronics and batteries (11.30 Mt); cargo aircraft 1,300 km for electronics and batteries (0.66 Mt)</td>
 <td>Northernmost Arctic ports; high value, time sensitive goods by air</td>
 <td>2026-12-02</td>
 </tr>
@@ -989,7 +990,7 @@
 </tr>
 <tr>
 <td>Heating system</td>
-<td>Separate coal fired boilers for the elf village and workshop; no combined heat and power in 2026</td>
+<td>Separate coal fired boilers for the elf village and workshop; no combined heat and power in 2025</td>
 <td>Existing equipment; combined heat and power remains a future reduction option outside the base year</td>
 <td>2026-12-02</td>
 </tr>
@@ -1013,7 +1014,7 @@
 </tr>
 <tr>
 <td>Workshop electricity</td>
-<td>1.5 kWh per kg of product (0.8 kg per gift) x gifts: about 10.0 TWh a year</td>
+<td>1.5 kWh per kg of product (0.8 kg per gift) x gifts: about 9.9 TWh a year</td>
 <td>Blend of plastic molding (about 1 to 3 kWh per kg on older machines) with lower intensity wood, textile and paper processing, plus lighting and ventilation through the polar night. Packaging and wrapping arrive finished and gifts are wrapped by hand: no workshop electricity applied to them</td>
 <td>2026-12-02</td>
 </tr>
@@ -1025,7 +1026,7 @@
 </tr>
 <tr>
 <td>Data center load</td>
-<td>0.25 kWh of IT energy per person per check; power usage effectiveness 1.1: about 4.6 TWh a year</td>
+<td>0.25 kWh of IT energy per person per check; power usage effectiveness 1.1: about 4.5 TWh a year</td>
 <td>Free polar cooling; about 1% of world data center electricity use</td>
 <td>2026-12-02</td>
 </tr>
@@ -1037,13 +1038,13 @@
 </tr>
 <tr>
 <td>Coal use and mass balance</td>
-<td>All coal mined by North_Pole_3 LLC is burned in group operations (power station, boilers for production, warehouses and the elf village). Coal mined = coal burned + change in stockpile; in 2026 the stockpile change is zero. No coal ever leaves the group</td>
+<td>All coal mined by North_Pole_3 LLC is burned in group operations (power station, boilers for production, warehouses and the elf village). Coal mined = coal burned + change in stockpile; in 2025 the stockpile change is zero. No coal ever leaves the group</td>
 <td>2026-12-02 (revised by the inventory lead)</td>
 <td></td>
 </tr>
 <tr>
 <td>Coal mine methane recovery</td>
-<td>None in 2026: no capture, flaring or utilization. All mine methane is released and reported</td>
+<td>None in 2025: no capture, flaring or utilization. All mine methane is released and reported</td>
 <td>A flare or gas plant at a secret location would be visible; capture is kept as a future reduction</td>
 <td>2026-12-02</td>
 </tr>
@@ -1068,7 +1069,7 @@
 <tbody>
 <tr>
 <td>Data center fire suppression</td>
-<td>HFC-227ea total flooding of all data halls: 1.5 kW of IT load per m², 4 m ceilings, 0.55 kg per m³: about 695 t installed</td>
+<td>HFC-227ea total flooding of all data halls: 1.5 kW of IT load per m², 4 m ceilings, 0.55 kg per m³: about 689 t installed</td>
 <td>Sprinklers are not used: pipes crossing unheated corridors freeze</td>
 <td>2026-12-02, pending lead review</td>
 </tr>
@@ -1124,7 +1125,7 @@
 </tr>
 <tr>
 <td>Prices</td>
-<td>2026 delivered prices per tonne, gallon or unit, and fixed amounts for services and capital projects (SCE Procurement)</td>
+<td>Delivered prices in 2025 USD per tonne, gallon or unit, and fixed amounts for services and capital projects (SCE Procurement)</td>
 <td>2026-12-02, pending lead review</td>
 </tr>
 <tr>
@@ -1171,8 +1172,8 @@
 </tr>
 <tr>
 <td>Scope 3 method default</td>
-<td>Spend based (EPA Supply Chain GHG Emission Factors v1.3), deflated from 2026 to 2022 USD with CPI-U</td>
-<td>2026-12-01</td>
+<td>Spend based (EPA Supply Chain GHG Emission Factors v1.3), deflated from 2025 to 2022 USD with CPI-U</td>
+<td>2026-12-01; reporting year 2025 from 2026-12-02</td>
 </tr>
 <tr>
 <td>Purchases mapping</td>
@@ -1213,12 +1214,12 @@
 </table>
 <h1>Base year</h1>
 <ul>
-<li><strong>Base year:</strong> 2026, fixed. First year with an inventory.</li>
+<li><strong>Base year:</strong> calendar year 2025, fixed. First year with an inventory, and the most recent complete year: 2026, including its Christmas Eve, is not complete at publication (decision D-BY-01, 2026-12-02).</li>
 <li><strong>Recalculation threshold:</strong> 5% of base year emissions, individually or cumulatively.</li>
 <li><strong>Structural changes:</strong> acquisitions, divestments, outsourcing or insourcing of emitting activities (for example a change in the group's stake in North_Pole_3 LLC or North_Pole_4 LLC). Applied to increases and decreases alike. Organic growth (more humans, more gifts) does not trigger recalculation.</li>
 <li><strong>Methodology changes and errors:</strong> changes in methods, emission factors, global warming potentials, or correction of significant errors.</li>
-<li><strong>Improvements already in place in 2026</strong> (the geothermal plant) are part of the base year and cannot be claimed as future reductions. Combined heat and power, not installed in 2026, remains available as a future reduction.</li>
-<li><strong>Coal mine methane capture:</strong> Santa Claus Enterprises intends to capture the methane from its underground mine (North_Pole_3 LLC), by flaring or by using it as fuel in the power station, when conditions allow, in particular when it can be done without revealing the mine's location. No capture takes place in 2026, so the full mine methane is in the base year. Once implemented, capture is an operational change: it reduces reported emissions against the base year and does not trigger a base year recalculation.</li>
+<li><strong>Improvements already in place in 2025</strong> (the geothermal plant) are part of the base year and cannot be claimed as future reductions. Combined heat and power, not installed in 2025, remains available as a future reduction.</li>
+<li><strong>Coal mine methane capture:</strong> Santa Claus Enterprises intends to capture the methane from its underground mine (North_Pole_3 LLC), by flaring or by using it as fuel in the power station, when conditions allow, in particular when it can be done without revealing the mine's location. No capture takes place in 2025, so the full mine methane is in the base year. Once implemented, capture is an operational change: it reduces reported emissions against the base year and does not trigger a base year recalculation.</li>
 </ul>
 <h1>Management tools</h1>
 <h2>Roles and responsibilities</h2>
@@ -1263,7 +1264,7 @@
 <h1>Auditing and verification</h1>
 <ul>
 <li><strong>Internal review:</strong> full review of the inventory before publication.</li>
-<li><strong>External verification:</strong> the group seeks third party assurance of the 2026 base year. Provider, standard and level of assurance to be determined.</li>
+<li><strong>External verification:</strong> the group seeks third party assurance of the 2025 base year. Provider, standard and level of assurance to be determined.</li>
 <li><strong>Management review:</strong> approval by Santa Claus before publication.</li>
 <li><strong>Corrective action:</strong> findings are recorded with owner, due date and status.</li>
 </ul>
@@ -1297,7 +1298,7 @@
 <li>Supplier specific data for the largest suppliers (fabrics, resin, electronics, gift boxes) to replace spend based factors.</li>
 <li>Combustion only grid factors by country for category 11.</li>
 <li>Intensity metrics, training, retention period, independent reviewer, assurance provider and standard.</li>
-<li>Net zero decision (memo SCE_MSI_Memo_NetZero_v1.md): commitment conditional on a coal exit plan; SBTi validation is paused for companies involved in fossil fuel mining.</li>
+<li>Net zero decision (memo SCE_MSI_Memo_NetZero_v2.md): commitment conditional on a coal exit plan; SBTi validation is paused for companies involved in fossil fuel mining.</li>
 </ol>
 <h1>Change log</h1>
 <table>
@@ -1318,6 +1319,11 @@
 <td>1.1</td>
 <td>2026-12-02</td>
 <td>Status labels added after audit</td>
+</tr>
+<tr>
+<td>5.0</td>
+<td>2026-12-02</td>
+<td>Reporting year and base year changed from 2026 to calendar year 2025 (D-BY-01): 2026 is not complete at publication. Gifts follow the mid 2025 population, 8.23 billion (D-BY-02; country populations in country_data_V2); spend based factors deflated with the 2025 CPI-U, 0.9090 (D-BY-03). Workbook v15: Scope 1 15,923,649, Scope 3 31,699,490, gross 47,623,139 t CO₂e; 62 validation checks pass</td>
 </tr>
 <tr>
 <td>4.3</td>
@@ -1432,11 +1438,11 @@
 <li>IPCC, 2006 Guidelines for National Greenhouse Gas Inventories, Volume 2, Chapter 4.</li>
 <li>IPCC, 2006 Guidelines for National Greenhouse Gas Inventories, Volume 4, Chapter 10.</li>
 <li>US EPA, Supply Chain Greenhouse Gas Emission Factors v1.3 by NAICS-6, 2024.</li>
-<li>United Nations, World Population Prospects 2024.</li>
+<li>United Nations, World Population Prospects 2024, medium variant, mid 2025, via Our World in Data.</li>
 <li>Ember, Yearly Electricity Data (2026), via Our World in Data.</li>
 <li>World Bank, What a Waste 3.0 Global Database, version 4, 2026.</li>
 <li>IPCC, Fifth Assessment Report (AR5), Working Group I, 2013.</li>
-<li>US Bureau of Labor Statistics, Consumer Price Index for All Urban Consumers (CPI-U).</li>
+<li>US Bureau of Labor Statistics, Consumer Price Index for All Urban Consumers (CPI-U), U.S. city average, all items, annual averages 2022 (292.655) and 2025 (321.943).</li>
 <li>World Resources Institute and WBCSD, GHG Protocol Scope 2 Guidance: An amendment to the GHG Protocol Corporate Standard, 2015.</li>
 <li>GHG Protocol, Scope 2 Public Consultation Summary of Feedback, July 29, 2026.</li>
 <li>IPCC Emission Factor Database (EFDB), enteric fermentation, other livestock (reindeer, Finland national inventory).</li>

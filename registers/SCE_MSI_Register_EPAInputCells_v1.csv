@@ -1,9 +1,9 @@
 id,sheet,cell,kind,value,label,reason,decision_date,mod_log
 EPA-01,Summary,E15,text,Santa Claus Enterprises,Organization Name,IMP organization information,2026-12-02,M22
 EPA-02,Summary,E17,text,The North Pole (90° N),Organization Address,IMP organization information,2026-12-02,M22
-EPA-03,Summary,E20,text,Calendar Year 2026 (base year),Inventory Reporting Period,IMP,2026-12-02,M22
-EPA-04,Summary,F21,text,01/01/26,Start,Calendar year,2026-12-02,M22
-EPA-05,Summary,H21,text,12/31/26,End,Calendar year,2026-12-02,M22
+EPA-03,Summary,E20,text,Calendar Year 2025 (base year),Inventory Reporting Period,IMP,2026-12-02,M22
+EPA-04,Summary,F21,text,01/01/25,Start,Calendar year,2026-12-02,M22
+EPA-05,Summary,H21,text,12/31/25,End,Calendar year,2026-12-02,M22
 EPA-06,Summary,E23,text,Robin Duchesneau,Name of Preparer,Inventory lead,2026-12-02,M22
 EPA-07,Summary,E24,text,github.com/rbndchsn/Santa_GHG,Contact Information of Preparer,Public contact channel (comms plan),2026-12-02,M22
 EPA-08,Summary,E25,text,"Draft, 12/02/26 (final date set at sign-off)",Date Prepared,Draft until sign-off,2026-12-02,M22

@@ -87,7 +87,7 @@ check("Scope 1 reindeer", per_rd * head, S1["reindeer"], 0.0001)
 check("Herd list = herd size", len(inv["herd"]), head, 0)
 # ---- Scope 3, categories 1 to 6 from the ledger ----
 EF = {r["2017 NAICS Code"]: float(r["Supply Chain Emission Factors with Margins"]) for r in csv.DictReader(open(P("emission_factor_V1", "SupplyChainGHGEmissionFactors_v1.3.0_NAICS_CO2e_USD2022.csv"), encoding="utf-8-sig"))}
-defl = 292.655 / 332.769
+defl = 292.655 / R("SCE EEIO Factors", "CPI-U reporting year average")   # CPI-U 2022 / CPI-U 2025 (D-BY-03)
 led = list(csv.DictReader(open(P("data", "ledger.csv"), encoding="utf-8")))
 cat = {}
 qty = {}
@@ -95,6 +95,8 @@ for l in led:
     c = int(l["category"]); cat[c] = cat.get(c, 0) + float(l["amount_usd"]) * defl * EF[l["naics"]] / 1000
     if l["quantity"]:
         qty[l["key"]] = qty.get(l["key"], 0) + float(l["quantity"])
+check("Reporting year is 2025 (D-BY-01)", inv["meta"]["reporting_year"], 2025, 0)
+check("Every ledger invoice dated in 2025", sum(1 for l in led if not str(l["date"]).startswith("2025-")), 0, 0)
 S3 = {s["category"]: s["tco2e"] for s in inv["scope3"]}
 for c in range(1, 7):
     check("Scope 3 category %d (ledger x EPA factor x CPI deflator)" % c, cat.get(c, 0), S3[c], 0.0001)
@@ -111,10 +113,10 @@ for k, q in need.items():
     check("Ledger quantity %s = physical requirement" % k, q, qty.get(k, 0), 0.001)
 check("Material shares sum to 1", sum(R(PR, p) for p in ["Plastics share of product mass", "Wood share of product mass", "Textiles share of product mass", "Paper share of product mass", "Metal share of product mass", "Paint share of product mass"]) + el, 1.0, 1e-9)
 # ---- categories 11 and 12 by country ----
-pg = list(csv.DictReader(open(P("country_data_V1", "SCE_MSI_Data_CountryPopGrid_v1.csv"), encoding="utf-8")))
-wr = {r["iso3"]: r for r in list(csv.DictReader(open(P("country_data_V1", "SCE_MSI_Data_CountryWaste_v1.csv"), encoding="utf-8")))[1:]}
+pg = list(csv.DictReader(open(P("country_data_V2", "SCE_MSI_Data_CountryPopGrid_v2.csv"), encoding="utf-8")))
+wr = {r["iso3"]: r for r in list(csv.DictReader(open(P("country_data_V2", "SCE_MSI_Data_CountryWaste_v1.csv"), encoding="utf-8")))[1:]}
 f = lambda x: float(x) if x not in (None, "") else 0.0
-pop = sum(float(r["population_2026"]) for r in pg)
+pop = sum(float(r["population_2025"]) for r in pg)
 LAND = ["open_dump", "controlled_landfill", "sanitary_landfill", "unspecified_landfill", "anaerobic_digestion", "composting", "mbt", "other", "uncollected", "unaccounted"]
 mix = {}
 for r in pg:
@@ -122,8 +124,8 @@ for r in pg:
     la, co, re_ = sum(f(w.get(c)) for c in LAND), f(w.get("incineration")) + f(w.get("rdf")), f(w.get("recycling"))
     t = la + co + re_
     mix[r["iso3"]] = (la / t, co / t, re_ / t) if t > 0 else None
-wpop = sum(float(r["population_2026"]) for r in pg if mix[r["iso3"]])
-world = [sum(float(r["population_2026"]) * mix[r["iso3"]][i] for r in pg if mix[r["iso3"]]) / wpop for i in range(3)]
+wpop = sum(float(r["population_2025"]) for r in pg if mix[r["iso3"]])
+world = [sum(float(r["population_2025"]) * mix[r["iso3"]][i] for r in pg if mix[r["iso3"]]) / wpop for i in range(3)]
 mass = {"plastics": prod * R(PR, "Plastics share of product mass"), "wood": prod * R(PR, "Wood share of product mass"), "textiles": prod * R(PR, "Textiles share of product mass"),
         "paper": prod * R(PR, "Paper share of product mass"), "electronics": prod * el, "metal": prod * R(PR, "Metal share of product mass"),
         "paint": prod * R(PR, "Paint share of product mass"), "box": pack, "wrap": wrap}
@@ -132,7 +134,7 @@ c11 = c12 = 0.0
 inv_c = {c["iso3"]: c for c in inv["countries"]}
 worst = 0.0
 for r in pg:
-    gifts = float(r["population_2026"]) * g / pop
+    gifts = float(r["population_2025"]) * g / pop
     grid = float(r["grid_gco2e_per_kwh"]) if r["grid_gco2e_per_kwh"] and float(r["grid_gco2e_per_kwh"]) > 0 else WORLD_GRID   # D-2.9-07
     a = gifts * R(CN, "Share of gifts that use electricity") * R(CN, "Electricity use per powered gift") * R(CN, "Powered gift lifetime") * grid / 1e6
     m = mix[r["iso3"]] or world

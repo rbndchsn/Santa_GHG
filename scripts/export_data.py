@@ -77,7 +77,7 @@ fs = {r[0]: r[1] for r in rows("SCE Fire and SF6", "A5:B31")}
 fr = {r[0]: r[1] for r in rows("SCE Franchises", "A5:B14")}
 per_gift = {r[0]: (r[3], r[4], r[5]) for r in rows("SCE Countries", "A27:F27")}["kg CO2e per gift, by pathway"]
 inv = {
-    "meta": {"organization": "Santa Claus Enterprises", "fictional": True, "reporting_year": 2026, "base_year": 2026, "consolidation": v("SCE Entities", "B4"),
+    "meta": {"organization": "Santa Claus Enterprises", "fictional": True, "reporting_year": 2025, "base_year": 2025, "reporting_period": "2025-01-01 to 2025-12-31", "consolidation": v("SCE Entities", "B4"),
              "units": "metric tons CO2e", "gwp": "IPCC AR5, 100 year", "standards": ["GHG Protocol Corporate Standard", "GHG Protocol Scope 2 Guidance", "GHG Protocol Scope 3 Standard"],
              "calculator": "US EPA Simplified GHG Emissions Calculator (September 2024), extended", "workbook": os.path.basename(XLSM), "workbook_sha256": sha(XLSM),
              "exported_utc": datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"), "inventory_status": checks.get("Inventory status")},

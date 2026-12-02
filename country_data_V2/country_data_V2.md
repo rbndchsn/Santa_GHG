@@ -1,11 +1,11 @@
 ---
 title: Santa Claus Enterprises GHG Inventory
-subtitle: Country level data, version 1
+subtitle: Country level data, version 2
 author: Robin Duchesneau
 date: 2026-12-02
-version: 1.0
+version: 2.0
 status: draft, data in place and verified
-source_files: SCE_MSI_Data_CountryPopGrid_v1.csv, SCE_MSI_Data_CountryWaste_v1.csv
+source_files: SCE_MSI_Data_CountryPopGrid_v2.csv, SCE_MSI_Data_CountryWaste_v1.csv, country_data_V1/country_data_V1.md
 ---
 
 # Purpose
@@ -16,15 +16,15 @@ Country level inputs for Scope 3 categories 11 (use of gifts that use power) and
 
 | File | Content | Rows | SHA-256 |
 |---|---|---|---|
-| SCE_MSI_Data_CountryPopGrid_v1.csv | ISO3 code, country, population 2026, grid carbon intensity (g CO₂e/kWh), grid data year | 236 countries | d0ca6a93f3ea50a85a5bd84a961aaaea3dfa55072b64cc0332734f930e88a03f |
+| SCE_MSI_Data_CountryPopGrid_v2.csv | ISO3 code, country, population 2025, grid carbon intensity (g CO₂e/kWh), grid data year | 236 countries | 8810e2d38381335314f5f2d5f3ff6ea6ac0ebafbf2f0f5733dc221fbae07b6be |
 | SCE_MSI_Data_CountryWaste_v1.csv | ISO3 code, MSW data year, treatment shares of municipal solid waste (13 routes), share of uncollected waste openly burned, EPR presence (any, packaging, WEEE, batteries) | 217 countries (row 2 holds the World Bank variable names) | db49dd0e695e934e7c1be016977693586104c165baaf427a9d354514d9ef333d |
 
-Checksums were computed in the browser on the extracted data and matched after writing to this folder.
+Checksums were computed after writing to this folder. The 2025 population values were extracted in the browser from the same Our World in Data series; a SHA-256 of the 236 sorted ISO3,population pairs computed in the browser (e307a5344a53...65b58745) matched the values written here. The waste file is unchanged from version 1.
 
 # Sources
 
-1. **Population, 2026:** United Nations, World Population Prospects 2024, medium variant, via Our World in Data (population with UN projections), retrieved 2026-12-02. Sum of the 236 countries: 8,297,861,728 (UN world total 8,300,678,396; difference of 0.03% from areas without an ISO3 code, for example Kosovo).
-2. **Grid carbon intensity:** Ember (2026), via Our World in Data, "Lifecycle carbon intensity of electricity", latest year per country (mostly 2024 or 2025), retrieved 2026-12-02. License CC BY 4.0. World average 458.29 g CO₂e/kWh (2025).
+1. **Population, 2025:** United Nations, World Population Prospects 2024, medium variant, mid 2025, via Our World in Data (population with UN projections), retrieved 2026-12-02. Sum of the 236 countries: 8,228,810,343 (UN world total 8,231,613,067; difference of 0.03% from areas without an ISO3 code, for example Kosovo). Version 1 held mid 2026 values; replaced when the reporting year changed to calendar year 2025.
+2. **Grid carbon intensity:** Ember (2026), via Our World in Data, "Lifecycle carbon intensity of electricity", latest year per country (mostly 2024 or 2025), retrieved 2026-12-02. License CC BY 4.0. World average 458.29 g CO₂e/kWh (2025, matching the reporting year).
 3. **Waste treatment and EPR:** World Bank, What a Waste Global Database, version 4 (What a Waste 3.0), country dataset updated 2026-03-11, retrieved 2026-12-02. License CC BY 4.0. Supersedes What a Waste 2.0 (2018).
 
 # Coverage and gaps

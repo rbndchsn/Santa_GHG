@@ -1,5 +1,5 @@
 sheet,parameter,value,unit,status,data_quality,note
-SCE Activity Data,Gifts per year,8300000000.0,gifts,Agreed,Published statistic,"One gift per human (agreed 2026-12-01). UN World Population Prospects 2024, medium variant, mid 2026"
+SCE Activity Data,Gifts per year,8230000000.0,gifts,Revised,Published statistic,"One gift per human (agreed 2026-12-01). UN World Population Prospects 2024, medium variant, mid 2025: 8,231,613,067 people (revised 2026-12-02, D-BY-02, reporting year changed to 2025)"
 SCE Activity Data,Gifts per elf hour,1,gifts/elf hour,Agreed,Specification,Agreed 2026-12-02: handcrafted with coal powered machinery
 SCE Activity Data,Working hours per elf per year,2000,hours,Agreed,Specification,Agreed 2026-12-02
 SCE Activity Data,Product mass per gift,0.8,kg,Agreed,Estimate,Agreed 2026-12-02: all ages gift basket
@@ -13,7 +13,7 @@ SCE Activity Data,Power station efficiency,0.33,fraction,Agreed,Default,"Agreed 
 SCE Activity Data,Boiler efficiency (heat),0.8,fraction,Agreed,Default,"Agreed 2026-12-02: older coal boilers, HHV basis"
 SCE Activity Data,Geothermal share of energy demand,0.36,fraction,Agreed,Specification,Agreed 2026-12-01
 SCE Activity Data,Data center PUE,1.1,ratio,Agreed,Estimate,Agreed 2026-12-02: free polar cooling
-SCE Activity Data,Change in coal stockpile,0,short tons,Agreed,Specification,Agreed 2026-12-02: no stockpile change in 2026
+SCE Activity Data,Change in coal stockpile,0,short tons,Agreed,Specification,Agreed 2026-12-02: no stockpile change in 2025
 SCE Activity Data,Coal leaving the group,0,short tons,Agreed,Specification,Every tonne mined is burned in group operations; no coal leaves the group (D-2.3-R1). Kept at zero so the mass balance is explicit
 SCE Activity Data,Packaged gift volume,0.009,m3/gift,Agreed,Estimate,Agreed 2026-12-02: about 30 x 20 x 15 cm
 SCE Activity Data,Warehouse rack height,10,m,Agreed,Estimate,Agreed 2026-12-02
@@ -80,35 +80,35 @@ SCE Procurement,Reindeer feed per head per day,5,kg/head/day,Delegated,Estimate,
 SCE Procurement,Server power,0.5,kW/server,Delegated,Estimate,D-2.8-03
 SCE Procurement,Server replacement cycle,5,years,Delegated,Estimate,D-2.8-03
 SCE Procurement,Share of production scrap recycled,0.5,fraction,Delegated,Estimate,D-2.8-05
-SCE Procurement,Price: plastics resin,1500,USD/t,Delegated,Estimate,"D-2.8-04: 2026 delivered price, order of magnitude"
-SCE Procurement,Price: sawn lumber,900,USD/t,Delegated,Estimate,"D-2.8-04: 2026 delivered price, order of magnitude"
-SCE Procurement,Price: woven fabrics,6000,USD/t,Delegated,Estimate,"D-2.8-04: 2026 delivered price, order of magnitude"
-SCE Procurement,Price: paper,1100,USD/t,Delegated,Estimate,"D-2.8-04: 2026 delivered price, order of magnitude"
-SCE Procurement,Price: batteries,15000,USD/t,Delegated,Estimate,"D-2.8-04: 2026 delivered price, order of magnitude"
-SCE Procurement,Price: printed circuit assemblies,25000,USD/t,Delegated,Estimate,"D-2.8-04: 2026 delivered price, order of magnitude"
-SCE Procurement,Price: semiconductors,60000,USD/t,Delegated,Estimate,"D-2.8-04: 2026 delivered price, order of magnitude"
-SCE Procurement,Price: steel,1000,USD/t,Delegated,Estimate,"D-2.8-04: 2026 delivered price, order of magnitude"
-SCE Procurement,Price: paints,3000,USD/t,Delegated,Estimate,"D-2.8-04: 2026 delivered price, order of magnitude"
-SCE Procurement,Price: folding paperboard boxes,1800,USD/t,Delegated,Estimate,"D-2.8-04: 2026 delivered price, order of magnitude"
-SCE Procurement,Price: wrapping paper and ribbon,2500,USD/t,Delegated,Estimate,"D-2.8-04: 2026 delivered price, order of magnitude"
-SCE Procurement,Price: bakery products,4000,USD/t,Delegated,Estimate,"D-2.8-04: 2026 delivered price, order of magnitude"
-SCE Procurement,Price: fluid milk,1200,USD/t,Delegated,Estimate,"D-2.8-04: 2026 delivered price, order of magnitude"
-SCE Procurement,Price: fresh vegetables,1500,USD/t,Delegated,Estimate,"D-2.8-04: 2026 delivered price, order of magnitude"
-SCE Procurement,Price: prepared meals,5000,USD/t,Delegated,Estimate,"D-2.8-04: 2026 delivered price, order of magnitude"
-SCE Procurement,Price: confectionery,6000,USD/t,Delegated,Estimate,"D-2.8-04: 2026 delivered price, order of magnitude"
-SCE Procurement,Price: elf uniform,60,USD/uniform,Delegated,Estimate,"D-2.8-04: 2026 delivered price, order of magnitude"
-SCE Procurement,Price: reindeer hay and feed,250,USD/t,Delegated,Estimate,"D-2.8-04: 2026 delivered price, order of magnitude"
-SCE Procurement,Price: firewood,150,USD/t,Delegated,Estimate,"D-2.8-04: 2026 delivered price, order of magnitude"
-SCE Procurement,Price: fire suppression agent and SF6,35,USD/kg,Delegated,Estimate,"D-2.8-04: 2026 delivered price, order of magnitude"
-SCE Procurement,Price: marine gas oil,3.2,USD/gallon,Delegated,Estimate,"D-2.8-04: 2026 delivered price, order of magnitude"
-SCE Procurement,Price: jet fuel,2.8,USD/gallon,Delegated,Estimate,"D-2.8-04: 2026 delivered price, order of magnitude"
-SCE Procurement,Price: diesel,3.5,USD/gallon,Delegated,Estimate,"D-2.8-04: 2026 delivered price, order of magnitude"
-SCE Procurement,Price: server,8000,USD/server,Delegated,Estimate,"D-2.8-04: 2026 delivered price, order of magnitude"
-SCE Procurement,Price: ocean freight,90,USD/t,Delegated,Estimate,"D-2.8-04: 2026 delivered price, order of magnitude"
-SCE Procurement,Price: trucking to port,35,USD/t,Delegated,Estimate,"D-2.8-04: 2026 delivered price, order of magnitude"
-SCE Procurement,Price: port handling,12,USD/t,Delegated,Estimate,"D-2.8-04: 2026 delivered price, order of magnitude"
-SCE Procurement,Price: materials recovery,40,USD/t,Delegated,Estimate,"D-2.8-04: 2026 delivered price, order of magnitude"
-SCE Procurement,Price: landfill,60,USD/t,Delegated,Estimate,"D-2.8-04: 2026 delivered price, order of magnitude"
+SCE Procurement,Price: plastics resin,1500,USD/t,Delegated,Estimate,"D-2.8-04: 2025 delivered price, order of magnitude"
+SCE Procurement,Price: sawn lumber,900,USD/t,Delegated,Estimate,"D-2.8-04: 2025 delivered price, order of magnitude"
+SCE Procurement,Price: woven fabrics,6000,USD/t,Delegated,Estimate,"D-2.8-04: 2025 delivered price, order of magnitude"
+SCE Procurement,Price: paper,1100,USD/t,Delegated,Estimate,"D-2.8-04: 2025 delivered price, order of magnitude"
+SCE Procurement,Price: batteries,15000,USD/t,Delegated,Estimate,"D-2.8-04: 2025 delivered price, order of magnitude"
+SCE Procurement,Price: printed circuit assemblies,25000,USD/t,Delegated,Estimate,"D-2.8-04: 2025 delivered price, order of magnitude"
+SCE Procurement,Price: semiconductors,60000,USD/t,Delegated,Estimate,"D-2.8-04: 2025 delivered price, order of magnitude"
+SCE Procurement,Price: steel,1000,USD/t,Delegated,Estimate,"D-2.8-04: 2025 delivered price, order of magnitude"
+SCE Procurement,Price: paints,3000,USD/t,Delegated,Estimate,"D-2.8-04: 2025 delivered price, order of magnitude"
+SCE Procurement,Price: folding paperboard boxes,1800,USD/t,Delegated,Estimate,"D-2.8-04: 2025 delivered price, order of magnitude"
+SCE Procurement,Price: wrapping paper and ribbon,2500,USD/t,Delegated,Estimate,"D-2.8-04: 2025 delivered price, order of magnitude"
+SCE Procurement,Price: bakery products,4000,USD/t,Delegated,Estimate,"D-2.8-04: 2025 delivered price, order of magnitude"
+SCE Procurement,Price: fluid milk,1200,USD/t,Delegated,Estimate,"D-2.8-04: 2025 delivered price, order of magnitude"
+SCE Procurement,Price: fresh vegetables,1500,USD/t,Delegated,Estimate,"D-2.8-04: 2025 delivered price, order of magnitude"
+SCE Procurement,Price: prepared meals,5000,USD/t,Delegated,Estimate,"D-2.8-04: 2025 delivered price, order of magnitude"
+SCE Procurement,Price: confectionery,6000,USD/t,Delegated,Estimate,"D-2.8-04: 2025 delivered price, order of magnitude"
+SCE Procurement,Price: elf uniform,60,USD/uniform,Delegated,Estimate,"D-2.8-04: 2025 delivered price, order of magnitude"
+SCE Procurement,Price: reindeer hay and feed,250,USD/t,Delegated,Estimate,"D-2.8-04: 2025 delivered price, order of magnitude"
+SCE Procurement,Price: firewood,150,USD/t,Delegated,Estimate,"D-2.8-04: 2025 delivered price, order of magnitude"
+SCE Procurement,Price: fire suppression agent and SF6,35,USD/kg,Delegated,Estimate,"D-2.8-04: 2025 delivered price, order of magnitude"
+SCE Procurement,Price: marine gas oil,3.2,USD/gallon,Delegated,Estimate,"D-2.8-04: 2025 delivered price, order of magnitude"
+SCE Procurement,Price: jet fuel,2.8,USD/gallon,Delegated,Estimate,"D-2.8-04: 2025 delivered price, order of magnitude"
+SCE Procurement,Price: diesel,3.5,USD/gallon,Delegated,Estimate,"D-2.8-04: 2025 delivered price, order of magnitude"
+SCE Procurement,Price: server,8000,USD/server,Delegated,Estimate,"D-2.8-04: 2025 delivered price, order of magnitude"
+SCE Procurement,Price: ocean freight,90,USD/t,Delegated,Estimate,"D-2.8-04: 2025 delivered price, order of magnitude"
+SCE Procurement,Price: trucking to port,35,USD/t,Delegated,Estimate,"D-2.8-04: 2025 delivered price, order of magnitude"
+SCE Procurement,Price: port handling,12,USD/t,Delegated,Estimate,"D-2.8-04: 2025 delivered price, order of magnitude"
+SCE Procurement,Price: materials recovery,40,USD/t,Delegated,Estimate,"D-2.8-04: 2025 delivered price, order of magnitude"
+SCE Procurement,Price: landfill,60,USD/t,Delegated,Estimate,"D-2.8-04: 2025 delivered price, order of magnitude"
 SCE Procurement,Spend: Legal services,50000000,USD,Delegated,Estimate,D-2.8-04
 SCE Procurement,Spend: Property and casualty insurance,120000000,USD,Delegated,Estimate,D-2.8-04
 SCE Procurement,Spend: Accounting services,15000000,USD,Delegated,Estimate,D-2.8-04
@@ -121,3 +121,4 @@ SCE Procurement,Spend: Turbine generator overhaul,500000000,USD,Delegated,Estima
 SCE Procurement,Spend: New icebreaker progress payment,900000000,USD,Delegated,Estimate,D-2.8-04
 SCE Procurement,Spend: Commercial airfare,8000000,USD,Delegated,Estimate,D-2.8-04
 SCE Procurement,Spend: Hotels,4000000,USD,Delegated,Estimate,D-2.8-04
+SCE EEIO Factors,CPI-U reporting year average,321.943,index (1982-84=100),Revised,Published statistic,"BLS CPI-U, U.S. city average, all items, 2025 annual average (published January 2026). Replaces the 2026 January to October average (332.769) when the reporting year changed to 2025 (D-BY-03)"
