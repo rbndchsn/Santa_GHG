@@ -15,8 +15,8 @@
   ],
   "calculator": "US EPA Simplified GHG Emissions Calculator (September 2024), extended",
   "workbook": "SCE_MSI_Calculator_EPAExtended_v15.xlsm",
-  "workbook_sha256": "f73c89ea2361eec819cd3109c41c373b642a954bb3b5299b7bb07cf980bf76c0",
-  "exported_utc": "2026-12-02T13:06:02Z",
+  "workbook_sha256": "18c18e7858bb6b2f0a325b2c1e89846bb0b460c3f576d73f1d9e2357e32b59b9",
+  "exported_utc": "2026-12-02T13:11:18Z",
   "inventory_status": "Complete: no placeholders, all checks pass"
  },
  "totals": {
@@ -6887,7 +6887,7 @@
    "Why (EPA calculator gap)": "Prevent publishing proof of concept values",
    "Method and source": "COUNTIF over Status columns",
    "Inputs": "Status columns",
-   "Outputs feed into": "Launch decision (December 14)",
+   "Outputs feed into": "Launch decision",
    "GHG Protocol note": null,
    "Status": "Done"
   },
