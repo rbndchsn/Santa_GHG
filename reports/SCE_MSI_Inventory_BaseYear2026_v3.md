@@ -3,9 +3,9 @@ title: Santa Claus Enterprises Greenhouse Gas Inventory
 subtitle: Base year 2026, corporate inventory (Scope 1, 2 and 3)
 author: Robin Duchesneau
 date: 2026-12-02
-version: 3.1
+version: 3.2
 status: complete; decisions of 2026-12-02 pending inventory lead review
-source_files: ghg_estimation_tool/SCE_MSI_Calculator_EPAExtended_v13.xlsm, Santa_GHG_IMP_v2.md (version 4.0), registers/SCE_MSI_Register_DecisionLog_v1.csv
+source_files: ghg_estimation_tool/SCE_MSI_Calculator_EPAExtended_v14.xlsm, Santa_GHG_IMP_v2.md (version 4.0), registers/SCE_MSI_Register_DecisionLog_v1.csv
 ---
 
 # Read this first
@@ -69,9 +69,23 @@ The group consolidates on **operational control** (1). Equity share is shown for
 Key drivers:
 
 - **Energy demand.** Workshop electricity of 9.96 TWh (1.5 kWh per kg of product), data center electricity of 4.57 TWh (0.25 kWh of IT energy per person per check, two checks, PUE 1.1) and heat of 13.94 TWh (3 MWh per elf plus 1.49 TWh for 14.9 km² of warehouses at +5°C). Geothermal covers 36% of fuel energy; coal covers the rest at 33% (power) and 80% (heat) efficiency.
-- **Mass balance.** All 5.38 million short tons of coal mined in 2026 were burned in group operations. Santa gives no coal: coal leaves the group only as a planned gift, which would be reported in category 11. None in 2026.
+- **Mass balance.** All 5.38 million short tons of coal mined in 2026 were burned in group operations. Coal never leaves the group: it is never sold and never a gift.
 - **Fleet.** 12.05 Mt of freight move from the Arctic drop off port to the Pole: 11.39 Mt by icebreaker (1,500 km) and 0.66 Mt of electronics and batteries by leased cargo aircraft (1,300 km). The sleigh burns no fuel.
 - **The herd.** Dasher, Dancer, Prancer, Vixen, Comet, Cupid, Donder and Blitzen each emit 0.58 t CO₂e a year.
+
+# Scope 1 by greenhouse gas
+
+| Gas | Metric tons of gas | GWP (AR5) | t CO₂e | Share |
+|---|---|---|---|---|
+| CO₂ | 13,974,784 | 1 | 13,974,784 | 87.0% |
+| CH₄ | 68,900 | 28 | 1,929,192 | 12.0% |
+| N₂O | 264.6 | 265 | 70,119 | 0.4% |
+| HFC-227ea | 24.3 | 3,350 | 81,468 | 0.5% |
+| SF₆ | 0.06 | 23,500 | 1,410 | 0.01% |
+| PFCs, NF₃ | 0 | | 0 | 0% |
+| **Total Scope 1** | | | **16,056,973** | **100%** |
+
+Carbon dioxide comes from coal, fleet fuels and the CO₂ fire systems; methane mainly from the mine (67,065 t of gas), then coal combustion, the icebreakers and the reindeer; HFC-227ea from the data hall fire suppression; SF₆ from switchgear. Biogenic CO₂ from wood (85,075 t) is reported separately. Scope 3 is calculated in CO₂e only, because spend based and average data factors are not split by gas (workbook sheet SCE Gas Breakdown).
 
 # Scope 2: purchased energy
 
@@ -135,18 +149,31 @@ Gifts follow population (UN World Population Prospects 2024 (12)). Category 11 a
 | Japan | 122 | 477 | 140 | 110 |
 | All 236 countries | 8,300 | | 9,370 | 5,032 |
 
-End of life ranges from 0.37 to 1.06 kg CO₂e per gift depending on how a country treats its waste. Countries that burn more waste score higher, because plastics and synthetic textiles release fossil CO₂ when burned. 144 countries, receiving 91% of the gifts, have an Extended Producer Responsibility scheme; the same country data serve Santa's separate EPR reporting.
+End of life ranges from 0.37 to 1.06 kg CO₂e per gift depending on how a country treats its waste. Countries that burn more waste score higher, because plastics and synthetic textiles release fossil CO₂ when burned. 144 countries, receiving 91% of the gifts, have an Extended Producer Responsibility scheme; the same country data serve Santa's separate EPR reporting. Quantities placed on the markets in 2026: 2,075,000 t of gift boxes, 830,000 t of wrapping, 398,400 t of electrical and electronic parts and 265,600 t of batteries.
 
-# Equity share comparison
+# Consolidation approaches compared
 
-| Line | Operational control | Equity share |
-|---|---|---|
-| Scope 1 | 16,056,973 | 11,409,037 |
-| Scope 2 | 0 | 3,046,537 |
-| Scope 3 | 31,378,467 | 31,378,467 |
-| **Gross total** | **47,435,440** | **45,834,042** |
+| Line | Operational control (reported) | Equity share | Financial control |
+|---|---|---|---|
+| Scope 1 | 16,056,973 | 11,409,037 | 14,069,036 |
+| Scope 2 | 0 | 3,046,537 | 0 |
+| Scope 3 | 31,378,467 | 31,378,467 | 33,325,552 |
+| **Gross total** | **47,435,440** | **45,834,042** | **47,394,588** |
 
-Under equity share, the partners keep their shares of the power station (40%), the mine (51%) and the data center (50%). Scope 2 appears because the workshop and the data center then buy electricity from the 40% of the power station that belongs to the Mrs. Claus Family Trust. Scope 3 is kept equal to operational control for simplicity.
+Under equity share, the partners keep their shares of the power station (40%), the mine (51%) and the data center (50%). Scope 2 appears because the workshop and the data center then buy electricity from the 40% of the power station that belongs to the Mrs. Claus Family Trust. Under financial control, Santa has no financial control of the mine: its Scope 1 emissions move to Scope 3 category 3 as the upstream emissions of the coal Santa buys from it, and the data center joint venture is included at 50%. The totals barely change; the scopes do. Scope 3 is kept equal to operational control under equity share for simplicity.
+
+# Intensity metrics
+
+| Metric | Value |
+|---|---|
+| Gross emissions per gift | 5.72 kg CO2e per gift |
+| Scope 1 per gift | 1.93 kg CO2e per gift |
+| Gross emissions per elf | 11.4 t CO2e per elf |
+| Power station rate (coal and geothermal mix) | 0.622 t CO2e per MWh delivered |
+| Naughty or Nice check per person | 171 g CO2e per person per check |
+| Fleet emissions per tonne of freight to the Pole | 123 kg CO2e per tonne |
+| Fleet emissions per tonne km | 82.6 g CO2e per tonne km |
+| Categories 1 to 6 per USD spent | 0.329 kg CO2e per USD 2026 |
 
 # Base year and recalculation policy
 
@@ -170,7 +197,7 @@ Under equity share, the partners keep their shares of the power station (40%), t
 | Category 12 | Average data; 11.5% of people in countries without waste data | ±40% | Treatment mix, material proxies |
 | Category 14 | Average data | ±50% | Grotto energy, licensee count |
 
-The uncertainty ranges are qualitative judgments, not statistical results; no Monte Carlo analysis was performed for the base year. The largest improvement opportunities are supplier specific data for fabrics, resin, electronics and gift boxes (together 11.1 Mt), metered coal, and combustion only grid factors for category 11.
+Combined by error propagation assuming independent lines (IPCC Approach 1), the gross total is uncertain by about -20% / +23% (Scope 1 -13% / +13%, Scope 3 -29% / +35%). The ranges per line are expert judgments of about a 95% interval, not statistical results; no Monte Carlo analysis was performed for the base year (workbook sheet SCE Uncertainty). The largest improvement opportunities are supplier specific data for fabrics, resin, electronics and gift boxes (together 11.1 Mt), metered coal, and combustion only grid factors for category 11.
 
 # Quality control
 

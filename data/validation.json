@@ -1,6 +1,6 @@
 {
- "total": 45,
- "passed": 45,
+ "total": 60,
+ "passed": 60,
  "failed": 0,
  "checks": [
   {
@@ -289,6 +289,126 @@
    "independent": 29414.498630136986,
    "reported": 29414.498630137,
    "tolerance": 0.0001,
+   "note": ""
+  },
+  {
+   "pass": true,
+   "check": "Scope 1 CO2 (coal, fleet, fire systems)",
+   "independent": 13977315.36654013,
+   "reported": 13974783.5063246,
+   "tolerance": 0.001,
+   "note": "coal CO2 by mmBtu factor"
+  },
+  {
+   "pass": true,
+   "check": "Scope 1 CH4 (t of gas)",
+   "independent": 68900.96449756308,
+   "reported": 68899.726555706,
+   "tolerance": 0.002,
+   "note": ""
+  },
+  {
+   "pass": true,
+   "check": "Scope 1 N2O (t of gas)",
+   "independent": 263.99557030599357,
+   "reported": 264.598394166834,
+   "tolerance": 0.005,
+   "note": "EPA uses per short ton coal factors; about 0.2% apart"
+  },
+  {
+   "pass": true,
+   "check": "Scope 1 HFC-227ea (t of gas)",
+   "independent": 24.318873668188743,
+   "reported": 24.3188736681887,
+   "tolerance": 0.0001,
+   "note": ""
+  },
+  {
+   "pass": true,
+   "check": "Scope 1 SF6 (t of gas)",
+   "independent": 0.06,
+   "reported": 0.06,
+   "tolerance": 0.0001,
+   "note": ""
+  },
+  {
+   "pass": true,
+   "check": "Gas totals x GWP = Scope 1",
+   "independent": 16056972.65112701,
+   "reported": 16056972.651127,
+   "tolerance": 1e-06,
+   "note": ""
+  },
+  {
+   "pass": true,
+   "check": "Entity view: Scope 1 sums to the total",
+   "independent": 16056972.651127005,
+   "reported": 16056972.651127,
+   "tolerance": 1e-06,
+   "note": ""
+  },
+  {
+   "pass": true,
+   "check": "Entity view: totals sum to gross",
+   "independent": 47435440.09809449,
+   "reported": 47435440.0980945,
+   "tolerance": 1e-06,
+   "note": ""
+  },
+  {
+   "pass": true,
+   "check": "Entity view: ledger by receiving entity (largest relative difference)",
+   "independent": 2.735860391189206e-15,
+   "reported": 0.0,
+   "tolerance": 0.0001,
+   "note": "below 0.01%"
+  },
+  {
+   "pass": true,
+   "check": "Financial control Scope 1",
+   "independent": 14069036.381163234,
+   "reported": 14069036.3811632,
+   "tolerance": 1e-06,
+   "note": ""
+  },
+  {
+   "pass": true,
+   "check": "Financial control Scope 3 (mine moves to category 3)",
+   "independent": 33325552.103537053,
+   "reported": 33325552.1035371,
+   "tolerance": 1e-06,
+   "note": ""
+  },
+  {
+   "pass": true,
+   "check": "Uncertainty lines cover the gross total",
+   "independent": 47435440.098094516,
+   "reported": 47435440.0980945,
+   "tolerance": 1e-06,
+   "note": ""
+  },
+  {
+   "pass": true,
+   "check": "Combined uncertainty, gross, lower bound",
+   "independent": 0.1974847257219105,
+   "reported": 0.197484725721911,
+   "tolerance": 1e-06,
+   "note": ""
+  },
+  {
+   "pass": true,
+   "check": "EPR: product + packaging + wrapping = gift mass x gifts",
+   "independent": 9544999.999999998,
+   "reported": 9545000.000000002,
+   "tolerance": 1e-06,
+   "note": ""
+  },
+  {
+   "pass": true,
+   "check": "EPR: batteries = gifts x product x electronics share x battery share",
+   "independent": 265600.0000000001,
+   "reported": 265600.0,
+   "tolerance": 1e-06,
    "note": ""
   },
   {

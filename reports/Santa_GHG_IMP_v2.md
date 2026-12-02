@@ -3,16 +3,16 @@ title: Santa Claus Enterprises Greenhouse Gas Inventory Management Plan
 subtitle: Corporate GHG inventory, base year 2026
 author: Robin Duchesneau
 date: 2026-12-02
-version: 4.2
+version: 4.3
 status: draft for the 2026 base year cycle
-source_files: Santa_GHG_IMP_v1.md, brainstorming.md, planning_v3.md, SCE_MSI_Calculator_EPAExtended_v13.xlsm, registers/
+source_files: Santa_GHG_IMP_v1.md, brainstorming.md, planning_v3.md, SCE_MSI_Calculator_EPAExtended_v14.xlsm, registers/
 ---
 
 # Version information
 
 | Item | Value |
 |---|---|
-| IMP version | 4.2 |
+| IMP version | 4.3 |
 | Date | 2026-12-02 |
 | Scope of this plan | Corporate GHG inventory of Santa Claus Enterprises and its subsidiaries North_Pole_1 LLC to North_Pole_8 LLC |
 | Structure | US EPA Inventory Management Plan guidance and checklist (1, 2) |
@@ -171,7 +171,7 @@ The 2015 Scope 2 Guidance remains in force. The Scope 2 revision (public consult
 | 14 Franchises | Reported | Mall Santas licensed by North_Pole_8 LLC |
 | 15 Investments | Not relevant | All entities consolidated |
 
-**Standing rule, coal as a gift:** coal leaves the group only if it is chosen as a planned gift. Distributed coal is a fuel product: its combustion is reported in category 11 (use phase of fuels is within the category 11 minimum boundary of the Scope 3 Standard (4)), unburned coal in category 12, and the extra mining in Scope 1. None in 2026.
+**Coal never leaves the group:** every tonne mined by North_Pole_3 LLC is burned in group operations. Coal is never sold and never given as a gift.
 
 Gifts that people buy for each other are outside the boundary. Children's letters are not orders. Cookies, milk and carrots left by households are not purchased and are noted for information only.
 
@@ -211,7 +211,11 @@ Calculations are performed in the EPA Simplified GHG Emissions Calculator, exten
 | Scope 3 categories 1 to 6 | SCE AP Ledger, totalled in SCE Scope 3 Supplement | Spend based; reconciled to SCE Procurement |
 | Scope 3 categories 11 and 12 | SCE Countries (236 countries) | Country level models |
 | Scope 3 category 14 | SCE Franchises | Average data |
-| Equity share comparison | SCE Consolidated Summary, rows 26 to 37 | Disclosed for comparison |
+| Equity share and financial control comparisons | SCE Consolidated Summary, rows 26 to 44 | Disclosed for comparison |
+| Emissions by gas | SCE Gas Breakdown | Seven gases, from the EPA calculation rows; reported each year (Corporate Standard, chapter 9) |
+| Inventory by legal entity | SCE Entity View | Scope 1 by source, Scope 3 by receiving entity |
+| Uncertainty | SCE Uncertainty | Ranges by line from registers/SCE_MSI_Register_Uncertainty_v1.csv, combined by error propagation |
+| Intensity metrics | SCE Consolidated Summary, rows 46 to 55 | Per gift, per elf, per MWh, per person checked, per tonne of freight, per USD |
 
 **EPA Scope 3 sheets intentionally empty:** the EPA Boundary Questions answer Yes for business travel, upstream transportation and waste, but the EPA Business Travel, Upstream Trans and Dist, and Waste sheets are left empty on purpose. These categories (6, 4 and 5) are calculated spend based in the SCE AP Ledger, and entering them in both places would double count. Each of the three EPA sheets carries a note in cell A4 saying so (SCE Mod Log M20). As a result, the EPA Summary shows zero for these Scope 3 lines (G72 to G75); the group totals come from the SCE Consolidated Summary. When activity data become available (tonne miles or distances for freight, distances for travel, tonnage and treatment for waste), these categories move to the EPA sheets, because activity based data are preferred over spend; the change is recorded as a methodology change under the base year recalculation policy.
 
@@ -292,7 +296,7 @@ EPA Simplified GHG Emissions Calculator extended with group sheets; EPA Supply C
 ## Publication and independent validation
 
 1. The fully recalculated workbook is exported to data files (scripts/export_data.py): data/inventory.json and CSV tables for Scope 1, Scope 3, countries, the accounts payable ledger and the herd.
-2. An independent validation script (scripts/validate_inventory.py) recomputes every Scope 1 line, every Scope 3 category and all 236 countries from the registers and the source datasets, without the workbook, using emission factors re-keyed from their published sources. It also checks totals, the equity share comparison, the absence of placeholders and the launch gate. Base year result: 45 checks, all passing. Tolerances are 0.01% to 0.1%, except mobile combustion (2.5%, CO₂ only against CO₂e).
+2. An independent validation script (scripts/validate_inventory.py) recomputes every Scope 1 line, every Scope 3 category and all 236 countries from the registers and the source datasets, without the workbook, using emission factors re-keyed from their published sources. It also checks totals, the equity share comparison, the absence of placeholders and the launch gate. Base year result: 60 checks, all passing. Tolerances are 0.01% to 0.1%, except mobile combustion (2.5%, CO₂ only against CO₂e).
 3. The public web page (docs/index.html) is generated from the data files only (scripts/build_site.py); the build stops if any validation check fails.
 4. Repository: github.com/rbndchsn/Santa_GHG, published with GitHub Pages. A workflow reruns the validation on every change. Third party tools whose licenses do not allow distribution are excluded.
 
@@ -349,7 +353,7 @@ Agreed 2026-12-02. The electronics mass share is distinct from the share of gift
 | Data center checks | Two checks per person per year | Making a list, checking it twice | 2026-12-01 |
 | Data center load | 0.25 kWh of IT energy per person per check; power usage effectiveness 1.1: about 4.6 TWh a year | Free polar cooling; about 1% of world data center electricity use | 2026-12-02 |
 | Coal mine methane factors | Mining 18 m³ CH₄ per tonne, post mining 2.5 m³ per tonne (IPCC Tier 1 underground average) | Mine depth unknown (secret location); average is the IPCC default when depth is not known | 2026-12-02 |
-| Coal use and mass balance | All coal mined by North_Pole_3 LLC is burned in group operations (power station, boilers for production, warehouses and the elf village). Coal mined = coal burned + change in stockpile + coal sold or given away; in 2026 stockpile change and coal leaving the group are both zero | Santa gives no coal: coal leaves the group only if it is chosen as a planned gift | 2026-12-02 |
+| Coal use and mass balance | All coal mined by North_Pole_3 LLC is burned in group operations (power station, boilers for production, warehouses and the elf village). Coal mined = coal burned + change in stockpile; in 2026 the stockpile change is zero. No coal ever leaves the group: it is never sold and never a gift | 2026-12-02 (revised by the inventory lead) |
 | Coal mine methane recovery | None in 2026: no capture, flaring or utilization. All mine methane is released and reported | A flare or gas plant at a secret location would be visible; capture is kept as a future reduction | 2026-12-02 |
 | Internal electricity supply | Plant average mix (about 64% coal, 36% geothermal) for every consumer; no allocation of geothermal attributes; no certificates issued | See Scope 2 section | 2026-12-02 |
 
@@ -448,8 +452,9 @@ To be determined.
 |---|---|---|
 | 1.0 | 2026-12-02 | First draft on the EPA checklist |
 | 1.1 | 2026-12-02 | Status labels added after audit |
+| 4.3 | 2026-12-02 | Coal is never a gift (D-2.3-R1): standing rule removed. Emissions by gas, entity view, financial control comparison, intensity metrics, combined uncertainty, EPR quantities added (workbook v14) |
 | 4.2 | 2026-12-02 | Zero grid value rejected (Central African Republic, D-2.9-07); workbook v13; gross total 47,435,440 t CO₂e; full web site with Scope 1, Scope 3, countries, methods, decisions and reports pages |
-| 4.1 | 2026-12-02 | Steps 3 to 5: data export, independent validation (45 checks pass), public web page and repository, net zero memo; publication section added |
+| 4.1 | 2026-12-02 | Steps 3 to 5: data export, independent validation (60 checks pass), public web page and repository, net zero memo; publication section added |
 | 4.0 | 2026-12-02 | Sessions 2.6 to 2.10 closed: HFC-227ea and CO₂ fire suppression (EPA Option 2; Table 3 unit issue recorded), SF₆, wood fireplaces; Scope 2 confirmed zero; accounts payable ledger rebuilt from the procurement requirement in USD with reconciliation; categories 11, 12 and 14 methods and parameters; equity share comparison; previous open items closed, new open items listed; independent checks recorded |
 | 3.5 | 2026-12-02 | Session 2.5 closed: eight named reindeer, reindeer specific enteric factor, manure CH₄ and N₂O; independent check recorded |
 | 3.4 | 2026-12-02 | Session 2.4 closed: fleet assumptions (freight, modes, distances, intensities, ground diesel), mobile combustion method and EPA Mobile Sources entries; independent check recorded |

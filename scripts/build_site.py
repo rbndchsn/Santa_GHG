@@ -71,11 +71,18 @@ def sv(sheet, param):
             return r["value"]
     raise KeyError(param)
 
-NAV = [("index.html", "Overview"), ("scope1.html", "Scope 1"), ("scope2.html", "Scope 2"), ("scope3.html", "Scope 3"), ("countries.html", "Countries"), ("herd.html", "The herd"),
-       ("report-imp.html", "IMP"), ("methods.html", "Methods"), ("decisions.html", "Decisions and checks"), ("report-inventory.html", "Inventory report"), ("report-netzero.html", "Net zero")]
+NAV = [("Results", [("index.html", "Overview"), ("scope1.html", "Scope 1"), ("scope2.html", "Scope 2"), ("scope3.html", "Scope 3"), ("gases.html", "By gas"), ("entities.html", "By company"), ("countries.html", "Countries"), ("herd.html", "The herd")]),
+       ("How it was built", [("energy.html", "Energy and fleet"), ("methods.html", "Methods and boundary"), ("baseyear.html", "Base year"), ("quality.html", "Data quality and uncertainty"), ("judgment.html", "Judgment calls"), ("decisions.html", "Decisions and checks"), ("epr.html", "Extended Producer Responsibility")]),
+       ("Reports", [("report-imp.html", "Inventory Management Plan"), ("report-inventory.html", "Inventory report"), ("report-netzero.html", "Net zero memo")])]
 def nav(active):
-    return '<nav class="topnav" aria-label="Site"><div class="wrap"><button class="burger" aria-expanded="false" aria-controls="navlinks"><span></span><span></span><span></span><b>Menu</b></button><div class="navlinks" id="navlinks">' + "".join(
-        f'<a href="{h}"' + (' aria-current="page"' if h == active else "") + f'>{E(t)}</a>' for h, t in NAV) + f'<a href="{REPO}" class="gh">Source code</a></div></div></nav>'
+    out = ['<nav class="topnav" aria-label="Site"><div class="wrap"><button class="burger" aria-expanded="false" aria-controls="navlinks"><span></span><span></span><span></span><b>Menu</b></button><div class="navlinks" id="navlinks">']
+    out.append('<a href="index.html"' + (' aria-current="page"' if active == "index.html" else "") + '>Overview</a>')
+    for grp, items in NAV:
+        cur = any(h == active for h, _ in items)
+        out.append(f'<details class="dd"><summary{" class=cur" if cur else ""}>{E(grp)}</summary><div class="ddm">' + "".join(f'<a href="{h}"' + (' aria-current="page"' if h == active else "") + f'>{E(t)}</a>' for h, t in items) + '</div></details>')
+    out.append('<a href="report-imp.html"' + (' aria-current="page"' if active == "report-imp.html" else "") + '>IMP</a>')
+    out.append(f'<a href="{REPO}" class="gh">Source code</a></div></div></nav>')
+    return "".join(out)
 
 LIGHTS = '''<div class="lights" id="lights"><svg viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true" id="bulbs"><path d="M0 8 Q 50 30 100 8 T 200 8 T 300 8 T 400 8 T 500 8 T 600 8 T 700 8 T 800 8 T 900 8 T 1000 8 T 1100 8 T 1200 8" fill="none" stroke="#0b2a19" stroke-width="2"/></svg><button class="toggle" id="lt" aria-pressed="true">Lights: on</button></div>'''
 FOOT = f'''<footer><div class="cane"></div><div class="wrap" style="padding-top:20px"><p><b>Santa Claus Enterprises is fictional.</b> No real company, person or brand is represented. Reindeer names come from the 1823 poem A Visit from St. Nicholas; all illustrations are original.</p>
@@ -101,7 +108,13 @@ css += '''
 .topnav a{font:600 14px "Trebuchet MS",sans-serif;color:var(--green-dk);text-decoration:none;padding:4px 0;border-bottom:3px solid transparent}
 .topnav a[aria-current=page]{border-bottom-color:var(--red);color:var(--red-dk)}
 .topnav a.gh{margin-left:auto;color:var(--ink2)}
-.navlinks{display:flex;flex-wrap:wrap;gap:4px 18px;width:100%;align-items:center}
+.navlinks{display:flex;flex-wrap:wrap;gap:4px 22px;width:100%;align-items:center}
+.navlinks>a,.dd summary{line-height:22px;padding:4px 0;display:block}
+.dd{position:relative}.dd summary{list-style:none;cursor:pointer;font:600 14px "Trebuchet MS",sans-serif;color:var(--green-dk);padding:4px 0;border-bottom:3px solid transparent}
+.dd summary::-webkit-details-marker{display:none}.dd summary::after{content:" ▾";font-size:11px}.dd summary.cur{border-bottom-color:var(--red);color:var(--red-dk)}
+.ddm{position:absolute;top:32px;left:-12px;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 6px 18px #0000001f;padding:8px 0;min-width:250px;z-index:9}
+.ddm a{display:block;padding:7px 16px;border:0!important}.ddm a:hover{background:#f4f1ea}.ddm a[aria-current=page]{color:var(--red-dk)}
+@media (max-width:980px){.ddm{position:static;box-shadow:none;border:0;padding:0 0 0 14px;min-width:0}.dd summary{font-size:16px;padding:8px 0}}
 .burger{display:none;background:none;border:0;cursor:pointer;padding:6px 4px;align-items:center;gap:10px;font:600 15px "Trebuchet MS",sans-serif;color:var(--green-dk)}
 .burger span{display:block;width:22px;height:3px;background:var(--green-dk);border-radius:2px;margin:3px 0}
 .burger b{margin-left:8px}
@@ -150,6 +163,7 @@ if(b&&L&&!b.dataset.bound){b.dataset.bound=1;const set=off=>{L.classList.toggle(
  let pref=null;try{pref=localStorage.getItem('sce-lights')}catch(e){}
  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||pref==='off')set(true);b.onclick=()=>set(!L.classList.contains('off'));}
 const bg=document.querySelector('.burger');if(bg){bg.addEventListener('click',()=>{const o=bg.getAttribute('aria-expanded')!=='true';bg.setAttribute('aria-expanded',String(o));document.getElementById('navlinks').classList.toggle('open',o);});}
+document.querySelectorAll('details.dd').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)document.querySelectorAll('details.dd').forEach(o=>{if(o!==d)o.open=false;});}));document.addEventListener('click',e=>{if(!e.target.closest('details.dd'))document.querySelectorAll('details.dd').forEach(o=>o.open=false);});
 document.querySelectorAll('input.filter').forEach(inp=>{const t=document.getElementById(inp.dataset.filterFor);inp.addEventListener('input',()=>{const q=inp.value.toLowerCase();t.querySelectorAll('tbody tr').forEach(tr=>{tr.style.display=tr.textContent.toLowerCase().includes(q)?'':'none';});});});
 const parse=v=>{const n=parseFloat(v.replace(/[,%\s]/g,''));return isNaN(n)?null:n;};
 document.querySelectorAll('table.data').forEach(t=>{t.querySelectorAll('th').forEach((th,i)=>{let asc=true;th.title='Sort';th.addEventListener('click',()=>{const tb=t.tBodies[0];const rows=[...tb.rows];rows.sort((a,b)=>{const x=a.cells[i].textContent,y=b.cells[i].textContent;const nx=parse(x),ny=parse(y);const c=(nx!==null&&ny!==null)?nx-ny:x.localeCompare(y);return asc?c:-c;});asc=!asc;rows.forEach(r=>tb.appendChild(r));});});});
@@ -171,10 +185,12 @@ cards = '''<section id="explore"><h2>Explore the details</h2><p class="lead">Eve
 <a href="scope3.html"><b>Scope 3 and the ledger</b><span>All 15 categories, 171 searchable invoices, the reconciliation of every purchase to physical needs, use and end of life of gifts, mall Santas.</span></a>
 <a href="countries.html"><b>236 countries</b><span>Gifts, grid intensity, waste treatment mix, category 11 and 12 emissions and EPR status for every country, sortable and searchable.</span></a>
 <a href="methods.html"><b>Methods and boundary</b><span>Entities and control, the EPA boundary questions, Scope 3 screening, every change to the EPA calculator, emission factors and data sources.</span></a>
-<a href="decisions.html"><b>Decisions and checks</b><span>Every decision with its date and status, the input register, and the 45 independent checks recomputing the inventory without the workbook.</span></a>
+<a href="decisions.html"><b>Decisions and checks</b><span>Every decision with its date and status, the input register, and the 60 independent checks recomputing the inventory without the workbook.</span></a>
 <a href="reports.html"><b>Reports</b><span>The inventory report, Santa Claus Enterprises' Inventory Management Plan and the net zero decision memo.</span></a></div></section>'''
 idx = idx.replace('''(function(){const s=$('bulbs');let h='';''', '''(function(){const s=$('bulbs');if(s.querySelector('.bulb'))return;let h='';''', 1)
 idx = idx.replace("</body>", '<script src="assets/site.js"></script></body>', 1)
+intens = '<section id="intensity"><h2>Intensity metrics</h2><p class="lead">The same footprint, divided by what Santa does.</p><div class="cgrid">' + "".join(f'<div class="cstat"><b>{num(m["value"])}</b><span>{E(m["unit"])}: {E(m["metric"]).lower()}</span></div>' for m in inv["intensity"]) + '</div></section>'
+idx = idx.replace('<section id="files">', intens + '<section id="files">', 1)
 idx = idx.replace(""".map(k=>`<div class="kpi"><div class="lab">${k[0]}</div><div class="val">${k[1]}</div><div class="sub">${k[2]}</div></div>`).join('');""",
  """.map((k,i)=>{const h=['scope1.html','scope2.html','scope3.html','#tree','countries.html'][i];return `<a class="kpi" href="${h}"><div class="lab">${k[0]}</div><div class="val">${k[1]}</div><div class="sub">${k[2]}</div><div class="go">${['See Scope 1 details','Why it is zero','See Scope 3 details','See the breakdown','By country'][i]} &rarr;</div></a>`;}).join('');""")
 idx = idx.replace("""orn.forEach(o=>{h+=`<line""", """const OL=['scope1.html','scope2.html','scope3.html'];orn.forEach((o,j)=>{h+=`<a href="${OL[j]}" aria-label="${o[2]} details"><line""").replace("""text-anchor="middle">${o[3]}</text>`;});""", """text-anchor="middle">${o[3]}</text></a>`;});""")
@@ -182,7 +198,7 @@ idx = idx.replace('<h2>Scope 1: what Santa burns, mines and leaks</h2>', '<h2>Sc
 idx = idx.replace('<h2>Scope 2: zero, and here is why</h2>', '<h2>Scope 2: zero, and here is why</h2><p><a href="scope2.html"><b>Open the full Scope 2 page &rarr;</b></a></p>')
 idx = idx.replace('<h2>Scope 3: the value chain</h2>', '<h2>Scope 3: the value chain</h2><p><a href="scope3.html"><b>Open the full Scope 3 page and the ledger &rarr;</b></a></p>')
 idx = idx.replace("""<h2>Your country's share of Santa's footprint</h2>""", """<h2>Your country's share of Santa's footprint</h2><p><a href="countries.html"><b>All 236 countries with statistics and rankings &rarr;</b></a></p>""")
-idx = idx.replace('<h2>How the numbers were made and checked</h2>', '<h2>How the numbers were made and checked</h2><p><a href="report-imp.html"><b>Read the Inventory Management Plan &rarr;</b></a> &nbsp; <a href="decisions.html"><b>Decisions and the 45 checks &rarr;</b></a></p>')
+idx = idx.replace('<h2>How the numbers were made and checked</h2>', '<h2>How the numbers were made and checked</h2><p><a href="report-imp.html"><b>Read the Inventory Management Plan &rarr;</b></a> &nbsp; <a href="decisions.html"><b>Decisions and the 60 checks &rarr;</b></a></p>')
 idx = idx.replace('<a href="reports.html"><b>Reports</b><span>Inventory report, Inventory Management Plan, net zero memo.</span></a>', '<a href="report-imp.html"><b>Inventory Management Plan</b><span>Santa Claus Enterprises\' IMP: boundary, methods, data management, QA, base year, roles, audit.</span></a><a href="report-inventory.html"><b>Inventory report</b><span>The full base year 2026 report with uncertainty.</span></a><a href="report-netzero.html"><b>Net zero memo</b><span>Can a coal mining toymaker commit to net zero?</span></a>')
 open(os.path.join(DOCS, "index.html"), "w", encoding="utf-8").write(idx)
 
@@ -283,6 +299,165 @@ body = section("The result", f'''<div class="cgrid"><div class="cstat"><b>0</b><
 body += section("Why ownership changes the answer", f'''<p class="lead">Under operational control Santa reports 100% of the power station. Under equity share he reports only his 60%; the workshop and the data center then buy electricity from the 40% owned by the Mrs. Claus Family Trust, and that purchase becomes Scope 2 at the plant average rate.</p>{table(["Line", "Value", "Unit or note"], eqrows, numeric={1})}''')
 body += section("Scope 2 policy (from the Inventory Management Plan)", '<div class="report">' + markdown.markdown(s2md, extensions=["tables", "sane_lists"]) + '</div>')
 open(os.path.join(DOCS, "scope2.html"), "w", encoding="utf-8").write(page("scope2.html", "Scope 2: zero, and why", "Off grid at the Pole: how self generation, the direct line rule, equity share and contractual instruments were handled.", body))
+
+# ================================================================== v14 pages
+GZ = inv["gases"]; GT_ = GZ["totals_t"]; GC = GZ["totals_tco2e"]; GW = GZ["gwp"]
+def bars_html(items, unit="", fmt=lambda v: num(v, 0)):
+    mx = max(v for _, v in items) or 1
+    return '<div class="tscroll" style="padding:10px 14px">' + "".join(
+        f'<div style="display:grid;grid-template-columns:260px 1fr 130px;gap:10px;align-items:center;margin:5px 0;font:13.5px Trebuchet MS,sans-serif"><span>{E(n)}</span><span style="background:var(--green);height:18px;border-radius:0 4px 4px 0;width:{max(0.4,100*v/mx):.2f}%"></span><span style="text-align:right;font-variant-numeric:tabular-nums">{fmt(v)} {unit}</span></div>' for n, v in items) + "</div>"
+# ---- emissions by gas
+gas_names = [("co2", "Carbon dioxide (CO₂)"), ("ch4", "Methane (CH₄)"), ("n2o", "Nitrous oxide (N₂O)"), ("hfc227ea", "HFC-227ea"), ("sf6", "Sulfur hexafluoride (SF₆)")]
+gtab = [[E(n), num(GT_[k]), num(GW[k]), num(GC[k], 0), f'{100*GC[k]/T["scope1"]:.2f}%'] for k, n in gas_names]
+gtab += [["PFCs", "0", "", "0", "0%"], ["NF₃", "0", "", "0", "0%"], ["<b>Total Scope 1</b>", "", "", f'<b>{num(GC["total"],0)}</b>', "100%"]]
+src = [[E(r["source"]), E(r["entity"]), num(r["co2_t"], 0), num(r["ch4_t"]), num(r["n2o_t"]), num(r["hfc227ea_t"]), num(r["sf6_t"]), num(r["tco2e"], 0)] for r in GZ["by_source"]]
+AR6 = {"ch4_fossil": 29.8, "ch4_bio": 27.0, "n2o": 273, "hfc227ea": 3600, "sf6": 24300}
+ch4_bio = sum(r["ch4_t"] for r in GZ["by_source"] if r["source"] in ("Reindeer", "Wood fireplaces"))
+ar6 = GT_["co2"] + (GT_["ch4"] - ch4_bio) * AR6["ch4_fossil"] + ch4_bio * AR6["ch4_bio"] + GT_["n2o"] * AR6["n2o"] + GT_["hfc227ea"] * AR6["hfc227ea"] + GT_["sf6"] * AR6["sf6"]
+body = section("Scope 1 by greenhouse gas", f'''<p class="lead">The GHG Protocol Corporate Standard asks for Scope 1 emissions of each of the seven gases, in metric tons of gas and in CO₂ equivalent. Carbon dioxide from coal dominates; methane from the mine is the second gas. The HFC-227ea in the data halls, 24 t of gas, weighs more than all the nitrous oxide.</p>
+{table(["Gas", "Metric tons of gas", "GWP (AR5, 100 year)", "t CO₂e", "Share of Scope 1"], gtab, numeric={1,2,3,4})}
+{bars_html([(n, GC[k]) for k, n in gas_names], "t CO₂e")}<p class="note">Memo: {num(GZ_bio := inv["totals"]["biogenic_co2_memo"], 0)} t of biogenic CO₂ from wood fireplaces, outside the scopes. Scope 3 is calculated in CO₂e only (spend based and average data factors are not split by gas).</p>''')
+body += section("By source and gas", table(["Source", "Entity", "CO₂ (t)", "CH₄ (t)", "N₂O (t)", "HFC-227ea (t)", "SF₆ (t)", "t CO₂e"], src, numeric={2,3,4,5,6,7}) + '<p class="note">Workbook sheet SCE Gas Breakdown, built from the EPA calculator\'s own calculation rows (Stationary Combustion rows 104 and 131, Mobile Sources rows 275, 277, 288 and 300).</p>')
+body += section("What if the newer IPCC values were used?", f'''<p class="lead">The inventory uses IPCC AR5 values, as the EPA calculator does. With AR6 values (CH₄ 29.8 fossil and 27.0 biogenic, N₂O 273, HFC-227ea 3,600, SF₆ 24,300), Scope 1 would be <b>{num(ar6,0)} t</b>, {100*(ar6/T["scope1"]-1):+.2f}%. Such a change is a methodology change, assessed under the <a href="baseyear.html">base year recalculation policy</a>.</p>''')
+open(os.path.join(DOCS, "gases.html"), "w", encoding="utf-8").write(page("gases.html", "Emissions by gas", "Scope 1 of Santa Claus Enterprises split into the seven greenhouse gases of the GHG Protocol.", body))
+
+# ---- by company and consolidation approaches
+EVL = inv["entity_view"]
+etab = [[E(e["entity"]), E(e["function"]), f'{100*e["ownership"]:.0f}%', num(e["scope1"], 0), num(e["scope3_cat1_6"], 0), num(e["scope3_cat11_12_14"], 0), num(e["total"], 0), num(e["electricity_from_np2_mwh"], 0) if e["electricity_from_np2_mwh"] else ""] for e in EVL]
+etab.append(["<b>Total</b>", "", "", f'<b>{num(T["scope1"],0)}</b>', f'<b>{num(sum(e["scope3_cat1_6"] for e in EVL),0)}</b>', f'<b>{num(sum(e["scope3_cat11_12_14"] for e in EVL),0)}</b>', f'<b>{num(T["gross"],0)}</b>', ""])
+inc = [[E(e["entity"]), f'{100*e["ownership"]:.0f}%', f'{100*e["inc_operational"]:.0f}%', f'{100*e["inc_equity"]:.0f}%', f'{100*e["inc_financial"]:.0f}%'] for e in EVL]
+FCd = inv["financial_control"]; EQd = inv["equity_share"]
+comp = [["Scope 1", num(T["scope1"], 0), num(EQd["scope1"], 0), num(FCd["Scope 1, financial control"], 0)],
+        ["Scope 2", "0", num(EQd["scope2"], 0), num(FCd["Scope 2, financial control"], 0)],
+        ["Scope 3", num(T["scope3"], 0), num(EQd["scope3"], 0), num(FCd["Scope 3, financial control"], 0)],
+        ["<b>Gross total</b>", f'<b>{num(T["gross"],0)}</b>', f'<b>{num(EQd["gross"],0)}</b>', f'<b>{num(FCd["Gross total, financial control"],0)}</b>']]
+body = section("Each company in the group", f'''<p class="lead">Santa Claus Enterprises and its eight LLCs under operational control. Scope 1 comes from the gas breakdown by source; Scope 3 categories 1 to 6 follow the receiving company on each invoice; North_Pole_1 makes the gifts, so it carries categories 11 and 12; North_Pole_8 licenses the mall Santas (category 14).</p>
+{table(["Company", "Activity", "Santa owns", "Scope 1", "Scope 3, cat. 1 to 6", "Scope 3, cat. 11, 12, 14", "Total", "Electricity from North_Pole_2 (MWh)"], etab, numeric={2,3,4,5,6,7})}
+{bars_html([(e["entity"], e["total"]) for e in sorted(EVL, key=lambda x: -x["total"])], "t CO₂e")}
+<p class="note">Electricity from the North_Pole_2 power station to the workshop and the data center is internal: under operational control it is not Scope 2, because the power station's emissions are already in Scope 1.</p>''')
+body += section("Three ways to draw the boundary", f'''<p class="lead">The GHG Protocol allows three consolidation approaches. Santa reports under operational control; the other two are shown for comparison, because ownership and control differ in three companies.</p>
+{table(["Company", "Santa owns", "Operational control", "Equity share", "Financial control"], inc, numeric={1,2,3,4})}
+{table(["t CO₂e", "Operational control (reported)", "Equity share", "Financial control"], comp, numeric={1,2,3})}
+<ul><li><b>Equity share:</b> the partners keep 40% of the power station, 51% of the mine and 50% of the data center. Electricity bought from the Mrs. Claus Family Trust's 40% becomes Scope 2.</li>
+<li><b>Financial control:</b> Santa has no financial control of the mine (Krampus Holdings, 51%), so its {num(next(e["scope1"] for e in EVL if e["entity"]=="North_Pole_3 LLC"),0)} t leave Scope 1 and reappear in Scope 3 category 3 as the upstream emissions of the coal Santa buys from it. The data center is a joint venture, included at 50%. The total barely moves; the scopes do.</li></ul>''')
+open(os.path.join(DOCS, "entities.html"), "w", encoding="utf-8").write(page("entities.html", "By company and by approach", "The inventory of each LLC, and how operational control, equity share and financial control change the picture.", body))
+
+# ---- energy flows and fleet
+AD_ = "SCE Activity Data"
+Eel = sv(AD_, "Electricity demand"); Hh = sv(AD_, "Heat demand"); eff_p = sv(AD_, "Power station efficiency"); eff_b = sv(AD_, "Boiler efficiency (heat)"); geo = sv(AD_, "Geothermal share of energy demand")
+work = sv(AD_, "Gifts per year") * sv(AD_, "Product mass per gift") * sv(AD_, "Workshop electricity per kg of product") / 1000
+dcen = Eel - work; wh = sv(AD_, "Warehouse heat demand"); homes = Hh - wh
+Pin = Eel / eff_p; Bin = Hh / eff_b
+TW = lambda x: x / 1e6
+L_ = [("Coal", TW((Pin + Bin) * (1 - geo)), "#3a3a3a"), ("Geothermal", TW((Pin + Bin) * geo), "#c8961e")]
+M_ = [("Power station", TW(Pin), "#b3122e"), ("Boilers", TW(Bin), "#8a0e23")]
+R_ = [("Workshop electricity", TW(work), "#1d5c3a"), ("Data center electricity", TW(dcen), "#1d5c3a"), ("Power station losses", TW(Pin - Eel), "#9a958a"),
+      ("Heat for elf homes and workshop", TW(homes), "#245f40"), ("Heat for warehouses", TW(wh), "#245f40"), ("Boiler losses", TW(Bin - Hh), "#9a958a")]
+Wd, Hd, sc, gap = 980, 520, 6.4, 14
+def stack(nodes, x, top=20):
+    out, y = [], top
+    for n, v, c in nodes:
+        h = v * sc; out.append((n, v, c, x, y, h)); y += h + gap
+    return out
+Ln, Mn, Rn = stack(L_, 20), stack(M_, 430, 40), stack(R_, 840, 10)
+svg = [f'<svg viewBox="0 0 {Wd} {Hd}" role="img" aria-label="Energy flow from coal and geothermal through the power station and boilers to electricity, heat and losses, in TWh">']
+def band(x0, y0, x1, y1, h, col):
+    xm = (x0 + x1) / 2
+    return f'<path d="M{x0} {y0} C{xm} {y0} {xm} {y1} {x1} {y1} L{x1} {y1+h} C{xm} {y1+h} {xm} {y0+h} {x0} {y0+h} Z" fill="{col}" opacity="0.35"/>'
+offL = {n[0]: n[4] for n in Ln}; offM_in = {n[0]: n[4] for n in Mn}
+for src_, dst_, frac in [("Coal", "Power station", 1 - geo), ("Geothermal", "Power station", geo), ("Coal", "Boilers", 1 - geo), ("Geothermal", "Boilers", geo)]:
+    m = next(n for n in Mn if n[0] == dst_); h = m[5] * frac; l = next(n for n in Ln if n[0] == src_)
+    svg.append(band(l[3] + 120, offL[src_], m[3], offM_in[dst_], h, l[2])); offL[src_] += h; offM_in[dst_] += h
+offM_out = {n[0]: n[4] for n in Mn}
+for r in Rn:
+    m = Mn[0] if r[0] in ("Workshop electricity", "Data center electricity", "Power station losses") else Mn[1]
+    svg.append(band(m[3] + 120, offM_out[m[0]], r[3], r[4], r[5], r[2])); offM_out[m[0]] += r[5]
+for col in (Ln, Mn, Rn):
+    for n, v, c, x, y, h in col:
+        svg.append(f'<rect x="{x}" y="{y}" width="120" height="{max(h,2):.1f}" rx="3" fill="{c}"/>')
+        tx, anchor = (x + 128, "start") if col is Rn else (x + 60, "middle")
+        if col is Rn:
+            svg.append(f'<text x="{x-8}" y="{y+h/2+4:.1f}" text-anchor="end" style="font:12px Trebuchet MS,sans-serif;fill:#1d1d1f">{E(n)}: {v:.2f} TWh</text>')
+        else:
+            svg.append(f'<text x="{x+60}" y="{y+h/2-2:.1f}" text-anchor="middle" style="font:bold 13px Trebuchet MS,sans-serif;fill:#fff">{E(n)}</text><text x="{x+60}" y="{y+h/2+14:.1f}" text-anchor="middle" style="font:12px Trebuchet MS,sans-serif;fill:#fff">{v:.2f} TWh</text>')
+svg.append("</svg>")
+etab2 = [[E(n), f"{v:.3f}"] for n, v, c in L_ + M_ + R_]
+FLs = "SCE Fleet"
+byv = {r["source"]: r for r in GZ["by_source"]}
+fl_rows = [("Icebreakers", sv(FLs, "Sea freight (icebreakers)"), sv(FLs, "Icebreaker route distance"), sv(FLs, "Icebreaker fuel"), "marine gas oil", byv["Icebreakers (marine gas oil)"]["tco2e"]),
+           ("Leased cargo aircraft", sv(FLs, "Air freight (electronics and batteries)"), sv(FLs, "Air route distance"), sv(FLs, "Aircraft fuel"), "jet fuel", byv["Leased cargo aircraft (jet fuel)"]["tco2e"]),
+           ("Mining equipment", None, None, sv(FLs, "Mining equipment diesel"), "diesel", byv["Mining equipment (diesel)"]["tco2e"]),
+           ("Snowplows and snowmobiles", None, None, sv(FLs, "Snowplows and snowmobiles diesel"), "diesel", byv["Snowplows and snowmobiles (diesel)"]["tco2e"])]
+ftab = [[E(n), num(t, 0) if t else "", num(d, 0) if d else "", num(g_, 0), E(fu), num(e_, 0), f"{e_*1e6/(t*d):.0f}" if t else ""] for n, t, d, g_, fu, e_ in fl_rows]
+body = section("Where Santa's energy goes", f'''<p class="lead">Every unit of coal in the inventory comes from this balance. Electricity demand ({TW(Eel):.2f} TWh) and heat demand ({TW(Hh):.2f} TWh) are divided by the plant ({100*eff_p:.0f}%) and boiler ({100*eff_b:.0f}%) efficiencies; geothermal covers {100*geo:.0f}% of the fuel energy and coal the rest. Two thirds of the energy entering the power station is lost as heat: that is what combined heat and power would recover.</p>
+<div class="tscroll" style="padding:12px">{"".join(svg)}</div>{table(["Flow", "TWh a year"], etab2, numeric={1})}''')
+body += section("The fleet, vessel by vessel", f'''<p class="lead">Freight from the Arctic drop off port to the Pole sets the fleet's fuel. Electronics and batteries fly ({100*sv(FLs,"Air freight (electronics and batteries)")/sv(FLs,"Total freight, port to Pole"):.1f}% of the tonnes); everything else sails by icebreaker. Ground diesel runs the mine and clears the snow.</p>
+{table(["Vehicle", "Freight (t)", "Distance (km)", "Fuel (gallons)", "Fuel", "t CO₂e", "g CO₂e per tonne km"], ftab, numeric={1,2,3,5,6})}
+{bars_html([(r[0], r[5]) for r in fl_rows], "t CO₂e")}''')
+open(os.path.join(DOCS, "energy.html"), "w", encoding="utf-8").write(page("energy.html", "Energy and fleet", "The energy balance behind the coal, and the fleet behind the fuel.", body))
+
+# ---- base year
+a = imp_txt.index("# Base year"); b = imp_txt.index("# Management tools")
+by_md = imp_txt[a:b].replace("# Base year", "")
+thr = 0.05 * T["gross"]
+np3s1 = next(e["scope1"] for e in EVL if e["entity"] == "North_Pole_3 LLC")
+tests = [("Switch from AR5 to AR6 global warming potentials (Scope 1)", ar6 - T["scope1"]),
+         ("Report under equity share instead of operational control", EQd["gross"] - T["gross"]),
+         ("Report under financial control (total)", FCd["Gross total, financial control"] - T["gross"]),
+         ("Santa loses the operating agreement of the mine (Scope 1 to Scope 3)", 0.0),
+         ("Metered coal turns out 15% higher than modeled", 0.15 * S1["coal"]["tco2e"]),
+         ("Mine methane measured at the IPCC upper default (25 + 4 m³ per t)", S1["mine"]["tco2e"] * (29 / 20.5 - 1)),
+         ("Supplier data cut category 1 by 30%", -0.30 * S3[1]["tco2e"])]
+ttab = [[E(n), num(d, 0), f"{100*d/T['gross']:+.2f}%", "Yes" if abs(d) >= thr else "No"] for n, d in tests]
+body = section("The rule", f'''<div class="cgrid"><div class="cstat"><b>2026</b><span>fixed base year, first inventory</span></div><div class="cstat"><b>5%</b><span>recalculation threshold, individual or cumulative</span></div>
+<div class="cstat"><b>{num(thr,0)} t</b><span>5% of the 2026 gross total</span></div><div class="cstat"><b>36%</b><span>geothermal already in the base year: never a future reduction</span></div></div>''')
+body += section("Would these changes trigger a recalculation?", '<p class="lead">Tested against the 5% threshold on the gross total. A change below the threshold is still disclosed; cumulative changes count together.</p>' + table(["Change", "Effect (t CO₂e)", "Of gross total", "Above 5%?"], ttab, numeric={1, 2}) +
+  f'<p class="note">The mine test moves {num(np3s1,0)} t from Scope 1 to Scope 3 without changing the total: a scope shift, disclosed, that would still require restating Scope 1 targets. AR6 values are applied to the base year gases; see <a href="gases.html">emissions by gas</a>.</p>')
+body += section("Base year policy (from the Inventory Management Plan)", '<div class="report">' + markdown.markdown(by_md, extensions=["tables", "sane_lists"]) + '</div>')
+open(os.path.join(DOCS, "baseyear.html"), "w", encoding="utf-8").write(page("baseyear.html", "Base year 2026", "The reference point for every future year: what it contains, and what would force it to be recalculated.", body))
+
+# ---- data quality and uncertainty
+UN = inv["uncertainty"]; UC_ = UN["combined"]
+def rangebar(lo, up):
+    return f'<div style="position:relative;height:14px;background:#f0ede5;border-radius:7px;min-width:160px"><div style="position:absolute;left:{50-min(lo,1)*50:.1f}%;width:{(min(lo,1)+min(up,1))*50:.1f}%;top:0;bottom:0;background:var(--gold);border-radius:7px"></div><div style="position:absolute;left:50%;top:-2px;bottom:-2px;width:2px;background:#1d1d1f"></div></div>'
+utab = [[E(u["line"]), num(u["tco2e"], 0), f'-{100*u["lower"]:.0f}% / +{100*u["upper"]:.0f}%', rangebar(u["lower"], u["upper"]), E(u["data_quality"]), E(u["driver"]), E(u["improvement"])] for u in UN["lines"]]
+regs = list(csv.DictReader(open(P("registers", "SCE_MSI_Register_Inputs_v1.csv"), encoding="utf-8")))
+from collections import Counter
+cs_ = Counter(r["status"] for r in regs); cq = Counter(r["data_quality"] for r in regs)
+body = section("How sure are we?", f'''<div class="cgrid">
+<div class="cstat"><b>-{100*UC_["Gross total combined"]["lower"]:.0f}% / +{100*UC_["Gross total combined"]["upper"]:.0f}%</b><span>gross total, combined</span></div>
+<div class="cstat"><b>-{100*UC_["Scope 1 combined"]["lower"]:.0f}% / +{100*UC_["Scope 1 combined"]["upper"]:.0f}%</b><span>Scope 1</span></div>
+<div class="cstat"><b>-{100*UC_["Scope 3 combined"]["lower"]:.0f}% / +{100*UC_["Scope 3 combined"]["upper"]:.0f}%</b><span>Scope 3</span></div>
+<div class="cstat"><b>{len(regs)}</b><span>inputs in the register</span></div></div>
+<p class="lead" style="margin-top:12px">Ranges per line are expert judgments of about a 95% interval, combined by error propagation assuming the lines are independent (IPCC Approach 1). They are not statistical results. The gross total is about {num(T["gross"]*(1-UC_["Gross total combined"]["lower"])/1e6,1)} to {num(T["gross"]*(1+UC_["Gross total combined"]["upper"])/1e6,1)} Mt CO₂e.</p>''')
+body += section("Uncertainty and improvement plan by line", table(["Line", "t CO₂e", "Range", "", "Data quality", "Main driver", "Improvement"], utab, numeric={1}))
+body += section("Inputs by status and data quality", '<div class="two">' + table(["Status", "Inputs"], [[status_pill(k), str(v)] for k, v in cs_.most_common()], numeric={1}) + table(["Data quality", "Inputs"], [[E(k), str(v)] for k, v in cq.most_common()], numeric={1}) + '</div><p class="note">Delegated: decided under the inventory lead\'s delegation on 2026-12-02, pending review. Full list on <a href="decisions.html#inputs">Decisions and checks</a>.</p>')
+open(os.path.join(DOCS, "quality.html"), "w", encoding="utf-8").write(page("quality.html", "Data quality and uncertainty", "Every number has a source, a status and a range. Here is how good the base year is, and how it will get better.", body))
+
+# ---- judgment calls
+JC = list(csv.DictReader(open(P("registers", "SCE_MSI_Register_JudgmentCalls_v1.csv"), encoding="utf-8")))
+def tok(t):
+    t = re.sub(r"\{S1:(\w+)\}", lambda m: num(S1[m.group(1)]["tco2e"], 0 if S1[m.group(1)]["tco2e"] > 10 else 2), t)
+    t = re.sub(r"\{S3:(\d+)\}", lambda m: num(S3[int(m.group(1))]["tco2e"], 0), t)
+    t = re.sub(r"\{T:(\w+)\}", lambda m: num(T[m.group(1)], 0), t)
+    return t.replace("{D:plant_rate}", num(dr["plant_rate_t_per_mwh"]))
+cards_ = "".join(f'''<div class="lesson" id="{E(j["id"])}"><h3>{E(j["title"])}</h3><p><b>Situation.</b> {E(j["situation"])}</p><p><b>Rule.</b> {E(j["rule"])}</p><p><b>Decision.</b> {E(j["decision"])}</p><p><b>Effect.</b> {E(tok(j["effect"]))} <span class="note">({E(j["decisions"])})</span></p></div>''' for j in JC)
+body = section("The calls that shaped the inventory", f'<p class="lead">Each case states the situation, the GHG Protocol rule that applies, the decision and its effect on the numbers. Source: registers/SCE_MSI_Register_JudgmentCalls_v1.csv.</p><div class="lessons" style="grid-template-columns:1fr 1fr">{cards_}</div>')
+open(os.path.join(DOCS, "judgment.html"), "w", encoding="utf-8").write(page("judgment.html", "Judgment calls", "Where the standard needed interpretation, and what was decided.", body))
+
+# ---- EPR
+EP = inv["epr"]
+tot_ = lambda k: sum(e[k] for e in EP)
+cov = lambda k, f: sum(e[k] for e in EP if e[f] == "Yes") / tot_(k)
+etab3 = [[f'<a href="countries.html#{e["iso3"]}">{E(e["country"])}</a>', e["iso3"], num(e["gifts"]/1e6, 2), num(e["product_t"], 0), num(e["packaging_t"], 0), num(e["wrapping_t"], 0), num(e["plastics_t"], 0), num(e["electrical_t"], 0), num(e["batteries_t"], 0),
+          E(e["epr_packaging"] or "No data"), E(e["epr_weee"] or "No data"), E(e["epr_batteries"] or "No data")] for e in sorted(EP, key=lambda x: -x["gifts"])]
+body = section("What Santa puts on each market", f'''<p class="lead">Extended Producer Responsibility (EPR) makes producers pay for the collection and treatment of what they place on a market. Santa places 8.3 billion gifts a year. These are the quantities a separate EPR reporting project would declare, by country, from the same data as categories 11 and 12.</p>
+<div class="cgrid"><div class="cstat"><b>{num(tot_("packaging_t"),0)} t</b><span>gift boxes (paperboard), {100*cov("packaging_t","epr_packaging"):.0f}% in countries with packaging EPR</span></div>
+<div class="cstat"><b>{num(tot_("wrapping_t"),0)} t</b><span>wrapping paper</span></div>
+<div class="cstat"><b>{num(tot_("electrical_t"),0)} t</b><span>electrical and electronic parts, {100*cov("electrical_t","epr_weee"):.0f}% in countries with electronics (WEEE) EPR</span></div>
+<div class="cstat"><b>{num(tot_("batteries_t"),0)} t</b><span>batteries, {100*cov("batteries_t","epr_batteries"):.0f}% in countries with battery EPR</span></div></div>''')
+body += section("By country", table(["Country", "ISO3", "Gifts (million)", "Product (t)", "Boxes (t)", "Wrapping (t)", "Plastics in products (t)", "Electrical (t)", "Batteries (t)", "EPR packaging", "EPR electronics", "EPR batteries"], etab3, tid="tepr", numeric={2,3,4,5,6,7,8}, filt="Search a country") + '<p class="note">EPR flags: World Bank What a Waste. "No data" means the dataset has no entry, not that no scheme exists.</p>')
+open(os.path.join(DOCS, "epr.html"), "w", encoding="utf-8").write(page("epr.html", "Extended Producer Responsibility", "Packaging, wrapping, electronics and batteries Santa places on each market.", body))
 
 # ------------------------------------------------------------------ scope 3
 s3rows = [[str(c["category"]), E(c["name"]), E(c["status"]), E(c["basis"]), num(c["tco2e"], 0), f'{100*c["tco2e"]/T["scope3"]:.1f}%' if c["tco2e"] else "", E(c["method"] or "")] for c in inv["scope3"]]

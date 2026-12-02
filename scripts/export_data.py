@@ -39,6 +39,8 @@ s3names = {1: "Purchased goods and services", 2: "Capital goods", 3: "Fuel and e
            11: "Use of sold products", 12: "End of life treatment of sold products", 13: "Downstream leased assets", 14: "Franchises", 15: "Investments"}
 sup = {}
 for r in rows("SCE Scope 3 Supplement", "A5:M14"):
+    if not r[0]:
+        continue
     c = int(str(r[0]).split()[-1])
     sup.setdefault(c, {"tco2e": 0.0, "method": r[11], "lines": []})
     sup[c]["tco2e"] += r[8] or 0
@@ -116,6 +118,22 @@ inv["epa_coverage"] = [{"sheet": r[0], "status": r[1], "session": r[2], "note": 
 inv["boundary_questions"] = [{"cell": r[0], "question": r[1], "answer": r[2], "reason": r[3]} for r in rows("SCE Boundary", "A5:D17") if r[0]]
 inv["consolidated"] = [{"scope": r[0], "line": r[1], "value": r[2], "note": r[3]} for r in rows(CS, "A5:D24") if r[1]]
 inv["equity_lines"] = [{"scope": r[0], "line": r[1], "value": r[2], "note": r[3]} for r in rows(CS, "A28:D37") if r[1]]
+GBn = "SCE Gas Breakdown"
+inv["gases"] = {"by_source": [{"source": r[0], "entity": r[1], "co2_t": r[2], "ch4_t": r[3], "n2o_t": r[4], "hfc227ea_t": r[5], "sf6_t": r[6], "tco2e": r[7], "cells": r[8]} for r in rows(GBn, "A6:I19")],
+                "totals_t": dict(zip(["co2", "ch4", "n2o", "hfc227ea", "sf6", "tco2e"], rows(GBn, "C21:H21")[0])),
+                "totals_tco2e": dict(zip(["co2", "ch4", "n2o", "hfc227ea", "sf6", "total"], rows(GBn, "C22:H22")[0])),
+                "gwp": dict(zip(["co2", "ch4", "n2o", "hfc227ea", "sf6"], rows(GBn, "C23:G23")[0])), "check": v(GBn, "B26")}
+inv["entity_view"] = [{"entity": r[0], "function": r[1], "ownership": r[2], "scope1": r[3], "scope3_cat1_6": r[4], "scope3_cat11_12_14": r[5], "total": r[6],
+                       "electricity_from_np2_mwh": r[7], "embedded_t": r[8], "inc_operational": r[9], "inc_equity": r[10], "inc_financial": r[11]} for r in rows("SCE Entity View", "A6:L14")]
+inv["uncertainty"] = {"lines": [{"id": r[0], "line": r[1], "tco2e": r[2], "lower": r[3], "upper": r[4], "lower_t": r[5], "upper_t": r[6], "data_quality": r[7], "driver": r[8], "improvement": r[9]} for r in rows("SCE Uncertainty", "A6:J21")],
+                      "combined": {r[0]: {"tco2e": r[2], "lower": r[3], "upper": r[4]} for r in rows("SCE Uncertainty", "A23:E25")}}
+inv["financial_control"] = {r[1]: r[2] for r in rows(CS, "A40:C44")}
+inv["intensity"] = [{"metric": r[1], "value": r[2], "unit": r[3]} for r in rows(CS, "A48:D55")]
+epr = []
+for r in wb["SCE Countries"].iter_rows(min_row=31, max_row=266, values_only=True):
+    epr.append({"iso3": r[0], "country": r[1], "gifts": r[3], "product_t": r[34], "packaging_t": r[35], "wrapping_t": r[36], "plastics_t": r[37], "electrical_t": r[38], "batteries_t": r[39],
+                "epr_packaging": r[40] or "", "epr_weee": r[41] or "", "epr_batteries": r[42] or ""})
+inv["epr"] = epr
 json.dump(inv, open(os.path.join(OUT, "inventory.json"), "w", encoding="utf-8"), indent=1, default=str)
 def wcsv(name, recs):
     with open(os.path.join(OUT, name), "w", newline="", encoding="utf-8") as f:

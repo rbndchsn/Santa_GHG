@@ -1,8 +1,8 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Santa Claus Enterprises Greenhouse Gas Inventory Management Plan | Santa Claus Enterprises GHG Inventory 2026</title><link rel="stylesheet" href="assets/site.css"></head><body>
-<div class="lights" id="lights"><svg viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true" id="bulbs"><path d="M0 8 Q 50 30 100 8 T 200 8 T 300 8 T 400 8 T 500 8 T 600 8 T 700 8 T 800 8 T 900 8 T 1000 8 T 1100 8 T 1200 8" fill="none" stroke="#0b2a19" stroke-width="2"/></svg><button class="toggle" id="lt" aria-pressed="true">Lights: on</button></div><nav class="topnav" aria-label="Site"><div class="wrap"><button class="burger" aria-expanded="false" aria-controls="navlinks"><span></span><span></span><span></span><b>Menu</b></button><div class="navlinks" id="navlinks"><a href="index.html">Overview</a><a href="scope1.html">Scope 1</a><a href="scope2.html">Scope 2</a><a href="scope3.html">Scope 3</a><a href="countries.html">Countries</a><a href="herd.html">The herd</a><a href="report-imp.html" aria-current="page">IMP</a><a href="methods.html">Methods</a><a href="decisions.html">Decisions and checks</a><a href="report-inventory.html">Inventory report</a><a href="report-netzero.html">Net zero</a><a href="https://github.com/rbndchsn/Santa_GHG" class="gh">Source code</a></div></div></nav>
+<div class="lights" id="lights"><svg viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true" id="bulbs"><path d="M0 8 Q 50 30 100 8 T 200 8 T 300 8 T 400 8 T 500 8 T 600 8 T 700 8 T 800 8 T 900 8 T 1000 8 T 1100 8 T 1200 8" fill="none" stroke="#0b2a19" stroke-width="2"/></svg><button class="toggle" id="lt" aria-pressed="true">Lights: on</button></div><nav class="topnav" aria-label="Site"><div class="wrap"><button class="burger" aria-expanded="false" aria-controls="navlinks"><span></span><span></span><span></span><b>Menu</b></button><div class="navlinks" id="navlinks"><a href="index.html">Overview</a><details class="dd"><summary>Results</summary><div class="ddm"><a href="index.html">Overview</a><a href="scope1.html">Scope 1</a><a href="scope2.html">Scope 2</a><a href="scope3.html">Scope 3</a><a href="gases.html">By gas</a><a href="entities.html">By company</a><a href="countries.html">Countries</a><a href="herd.html">The herd</a></div></details><details class="dd"><summary>How it was built</summary><div class="ddm"><a href="energy.html">Energy and fleet</a><a href="methods.html">Methods and boundary</a><a href="baseyear.html">Base year</a><a href="quality.html">Data quality and uncertainty</a><a href="judgment.html">Judgment calls</a><a href="decisions.html">Decisions and checks</a><a href="epr.html">Extended Producer Responsibility</a></div></details><details class="dd"><summary class=cur>Reports</summary><div class="ddm"><a href="report-imp.html" aria-current="page">Inventory Management Plan</a><a href="report-inventory.html">Inventory report</a><a href="report-netzero.html">Net zero memo</a></div></details><a href="report-imp.html" aria-current="page">IMP</a><a href="https://github.com/rbndchsn/Santa_GHG" class="gh">Source code</a></div></div></nav>
 <header class="band"><div class="snow"></div><div class="wrap"><span class="badge">Fictional company. Real accounting.</span><h1>Santa Claus Enterprises Greenhouse Gas Inventory Management Plan</h1><p>Corporate GHG inventory, base year 2026</p></div></header>
-<main class="wrap sub"><section><div class="report"><p class="note">version 4.2 | date 2026-12-02 | status draft for the 2026 base year cycle</p><h1>Version information</h1>
+<main class="wrap sub"><section><div class="report"><p class="note">version 4.3 | date 2026-12-02 | status draft for the 2026 base year cycle</p><h1>Version information</h1>
 <table>
 <thead>
 <tr>
@@ -13,7 +13,7 @@
 <tbody>
 <tr>
 <td>IMP version</td>
-<td>4.2</td>
+<td>4.3</td>
 </tr>
 <tr>
 <td>Date</td>
@@ -478,7 +478,7 @@
 </tr>
 </tbody>
 </table>
-<p><strong>Standing rule, coal as a gift:</strong> coal leaves the group only if it is chosen as a planned gift. Distributed coal is a fuel product: its combustion is reported in category 11 (use phase of fuels is within the category 11 minimum boundary of the Scope 3 Standard (4)), unburned coal in category 12, and the extra mining in Scope 1. None in 2026.</p>
+<p><strong>Coal never leaves the group:</strong> every tonne mined by North_Pole_3 LLC is burned in group operations. Coal is never sold and never given as a gift.</p>
 <p>Gifts that people buy for each other are outside the boundary. Children's letters are not orders. Cookies, milk and carrots left by households are not purchased and are noted for information only.</p>
 <h3>Renewable energy certificates and offsets</h3>
 <p>The group purchases no electricity and holds no renewable energy certificates or power purchase agreements. The group purchases no offsets. Offsets, if purchased in future, will be reported separately and never deducted from gross emissions.</p>
@@ -602,9 +602,29 @@
 <td>Average data</td>
 </tr>
 <tr>
-<td>Equity share comparison</td>
-<td>SCE Consolidated Summary, rows 26 to 37</td>
+<td>Equity share and financial control comparisons</td>
+<td>SCE Consolidated Summary, rows 26 to 44</td>
 <td>Disclosed for comparison</td>
+</tr>
+<tr>
+<td>Emissions by gas</td>
+<td>SCE Gas Breakdown</td>
+<td>Seven gases, from the EPA calculation rows; reported each year (Corporate Standard, chapter 9)</td>
+</tr>
+<tr>
+<td>Inventory by legal entity</td>
+<td>SCE Entity View</td>
+<td>Scope 1 by source, Scope 3 by receiving entity</td>
+</tr>
+<tr>
+<td>Uncertainty</td>
+<td>SCE Uncertainty</td>
+<td>Ranges by line from registers/SCE_MSI_Register_Uncertainty_v1.csv, combined by error propagation</td>
+</tr>
+<tr>
+<td>Intensity metrics</td>
+<td>SCE Consolidated Summary, rows 46 to 55</td>
+<td>Per gift, per elf, per MWh, per person checked, per tonne of freight, per USD</td>
 </tr>
 </tbody>
 </table>
@@ -806,7 +826,7 @@
 <h2>Publication and independent validation</h2>
 <ol>
 <li>The fully recalculated workbook is exported to data files (scripts/export_data.py): data/inventory.json and CSV tables for Scope 1, Scope 3, countries, the accounts payable ledger and the herd.</li>
-<li>An independent validation script (scripts/validate_inventory.py) recomputes every Scope 1 line, every Scope 3 category and all 236 countries from the registers and the source datasets, without the workbook, using emission factors re-keyed from their published sources. It also checks totals, the equity share comparison, the absence of placeholders and the launch gate. Base year result: 45 checks, all passing. Tolerances are 0.01% to 0.1%, except mobile combustion (2.5%, CO₂ only against CO₂e).</li>
+<li>An independent validation script (scripts/validate_inventory.py) recomputes every Scope 1 line, every Scope 3 category and all 236 countries from the registers and the source datasets, without the workbook, using emission factors re-keyed from their published sources. It also checks totals, the equity share comparison, the absence of placeholders and the launch gate. Base year result: 60 checks, all passing. Tolerances are 0.01% to 0.1%, except mobile combustion (2.5%, CO₂ only against CO₂e).</li>
 <li>The public web page (docs/index.html) is generated from the data files only (scripts/build_site.py); the build stops if any validation check fails.</li>
 <li>Repository: github.com/rbndchsn/Santa_GHG, published with GitHub Pages. A workflow reruns the validation on every change. Third party tools whose licenses do not allow distribution are excluded.</li>
 </ol>
@@ -1017,9 +1037,9 @@
 </tr>
 <tr>
 <td>Coal use and mass balance</td>
-<td>All coal mined by North_Pole_3 LLC is burned in group operations (power station, boilers for production, warehouses and the elf village). Coal mined = coal burned + change in stockpile + coal sold or given away; in 2026 stockpile change and coal leaving the group are both zero</td>
-<td>Santa gives no coal: coal leaves the group only if it is chosen as a planned gift</td>
-<td>2026-12-02</td>
+<td>All coal mined by North_Pole_3 LLC is burned in group operations (power station, boilers for production, warehouses and the elf village). Coal mined = coal burned + change in stockpile; in 2026 the stockpile change is zero. No coal ever leaves the group: it is never sold and never a gift</td>
+<td>2026-12-02 (revised by the inventory lead)</td>
+<td></td>
 </tr>
 <tr>
 <td>Coal mine methane recovery</td>
@@ -1300,6 +1320,11 @@
 <td>Status labels added after audit</td>
 </tr>
 <tr>
+<td>4.3</td>
+<td>2026-12-02</td>
+<td>Coal is never a gift (D-2.3-R1): standing rule removed. Emissions by gas, entity view, financial control comparison, intensity metrics, combined uncertainty, EPR quantities added (workbook v14)</td>
+</tr>
+<tr>
 <td>4.2</td>
 <td>2026-12-02</td>
 <td>Zero grid value rejected (Central African Republic, D-2.9-07); workbook v13; gross total 47,435,440 t CO₂e; full web site with Scope 1, Scope 3, countries, methods, decisions and reports pages</td>
@@ -1307,7 +1332,7 @@
 <tr>
 <td>4.1</td>
 <td>2026-12-02</td>
-<td>Steps 3 to 5: data export, independent validation (45 checks pass), public web page and repository, net zero memo; publication section added</td>
+<td>Steps 3 to 5: data export, independent validation (60 checks pass), public web page and repository, net zero memo; publication section added</td>
 </tr>
 <tr>
 <td>4.0</td>

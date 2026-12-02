@@ -1,0 +1,17 @@
+id,line,link,lower_pct,upper_pct,data_quality,driver,improvement
+U01,Coal combustion,='SCE Gas Breakdown'!H6+'SCE Gas Breakdown'!H7,15,15,Modeled from energy demand; EPA factors,Energy intensities and plant efficiencies; coal not metered,Meter coal at the power station and boilers
+U02,Coal mine methane,='SCE Coal Mine Methane'!B14,45,40,IPCC Tier 1 average for unknown depth,IPCC range 10 to 25 m³ per tonne (mining) and 0.9 to 4 (post mining),Measure ventilation air methane (Tier 3)
+U03,Mobile combustion,=Summary!G33,25,25,Modeled from freight demand,Fuel intensity of ice class ships and aircraft,Use fuel purchase records by vessel
+U04,Fire suppression,=Summary!G35,50,50,"Engineering estimate, EPA default recharge rate",Installed quantity and actual recharge,Use service records of recharges
+U05,SF6 from switchgear,='SCE Fire and SF6'!B29,50,50,"Nameplate estimate, standard leak rate",Nameplate capacity and leak rate,Mass balance from SF6 purchases
+U06,Wood fireplaces (CH4 and N2O),='SCE Gas Breakdown'!H8,60,60,Estimate per dwelling; EPA factors,Firewood quantity; CH4 factor for open fireplaces,Firewood purchase records
+U07,Reindeer,='SCE Reindeer'!B18,30,30,Country specific enteric factor,"Small herd, no individual data",Tier 2: weights and feed intake per reindeer
+U08,"Category 1, purchased goods and services",='SCE Scope 3 Supplement'!I5,50,60,"Spend based, US factors, fictional prices",Prices and factor representativeness for non US suppliers,"Supplier specific data for fabric, resin, electronics, boxes"
+U09,"Category 2, capital goods",='SCE Scope 3 Supplement'!I6,60,60,Spend based,Project spend estimates,Supplier data for servers and the icebreaker
+U10,"Category 3, fuel and energy related",='SCE Scope 3 Supplement'!I7,50,50,Spend based,Refinery factor applied to delivered fuel,Well to tank factors per fuel
+U11,"Category 4, upstream transportation",='SCE Scope 3 Supplement'!I8,50,50,Spend based,Freight rates,Tonne km by mode from carriers
+U12,"Category 5, waste in operations",='SCE Scope 3 Supplement'!I9,60,60,Spend based,Waste fees,Waste tonnage by treatment (EPA Waste sheet)
+U13,"Category 6, business travel",='SCE Scope 3 Supplement'!I10,50,50,Spend based,Ticket prices,Distances by flight
+U14,"Category 11, use of powered gifts",='SCE Scope 3 Supplement'!I13,50,60,Average data,"Share of powered gifts, use per gift, lifecycle grid factors",Product test data; combustion only grid factors
+U15,"Category 12, end of life",='SCE Scope 3 Supplement'!I11,40,40,Average data,"Treatment mix, material proxies, 11.5% gap filled",Country specific factors; EPR data
+U16,"Category 14, franchises",='SCE Scope 3 Supplement'!I12,50,50,Average data,"Grotto energy, licensee count",Energy data from licensees

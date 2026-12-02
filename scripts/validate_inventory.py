@@ -145,6 +145,40 @@ check("Largest country level difference, categories 11 and 12", worst, 0.0, 0.0,
 usa = next(r for r in pg if r["iso3"] == "USA")
 grotto = R(FR, "Grotto lighting and display load") * R(FR, "Opening hours per day") * R(FR, "Season length") + R(FR, "Grotto floor area") * R(FR, "Mall energy intensity") * R(FR, "Season length") / 365
 check("Scope 3 category 14", R(FR, "Licensed mall Santas") * grotto * float(usa["grid_gco2e_per_kwh"]) / 1e6, S3[14], 0.0001)
+# ---- by gas (v14) ----
+G = inv["gases"]["totals_t"]
+coal_co2 = (mmbtu_ps + mmbtu_bl) * COAL["co2_kg_mmbtu"] / 1000
+check("Scope 1 CO2 (coal, fleet, fire systems)", coal_co2 + mob_co2 + (R(FS, "Mine CO2 system capacity") + R(FS, "Power station CO2 system capacity")) * FIXED_LEAK / 1000, G["co2"], 0.001, "coal CO2 by mmBtu factor")
+ch4_t = (mmbtu_ps + mmbtu_bl) * COAL["ch4_g_mmbtu"] / 1e6 + mine / GWP["CH4"] + head * (R(RD, "Enteric fermentation emission factor") + R(RD, "Manure management CH4 emission factor")) / 1000 + wood_st * WOOD["ch4_g_st"] / 1e6
+NONROAD = {"ships_diesel": (6.40811439749081, 0.172329769653637), "aircraft_jet": (0.0, 0.300225268100768), "mining_diesel": (1.01163957370746, 0.941431149033759), "industrial_diesel": (0.421250548042225, 0.603154193787731)}  # g per gallon, EPA
+msh = R(FL, "Mining equipment share of ground diesel")
+gal = {"ships_diesel": gal_ice, "aircraft_jet": gal_air, "mining_diesel": gal_dsl * msh, "industrial_diesel": gal_dsl * (1 - msh)}
+ch4_t += sum(gal[k] * NONROAD[k][0] for k in gal) / 1e6
+check("Scope 1 CH4 (t of gas)", ch4_t, G["ch4"], 0.002)
+n2o_t = (mmbtu_ps + mmbtu_bl) * COAL["n2o_g_mmbtu"] / 1e6 + head * n_kg * R(RD, "Direct N2O emission factor, solid storage") * 44 / 28 / 1000 + wood_st * WOOD["n2o_g_st"] / 1e6 + sum(gal[k] * NONROAD[k][1] for k in gal) / 1e6
+check("Scope 1 N2O (t of gas)", n2o_t, G["n2o"], 0.005, "EPA uses per short ton coal factors; about 0.2% apart")
+check("Scope 1 HFC-227ea (t of gas)", hfc * FIXED_LEAK / 1000, G["hfc227ea"], 0.0001)
+check("Scope 1 SF6 (t of gas)", sf6 / GWP["SF6"], G["sf6"], 0.0001)
+check("Gas totals x GWP = Scope 1", G["co2"] + G["ch4"] * GWP["CH4"] + G["n2o"] * GWP["N2O"] + G["hfc227ea"] * GWP["HFC-227ea"] + G["sf6"] * GWP["SF6"], inv["totals"]["scope1"], 1e-6)
+ev = {e["entity"]: e for e in inv["entity_view"]}
+check("Entity view: Scope 1 sums to the total", sum(e["scope1"] for e in inv["entity_view"]), inv["totals"]["scope1"], 1e-6)
+check("Entity view: totals sum to gross", sum(e["total"] for e in inv["entity_view"]), inv["totals"]["gross"], 1e-6)
+ent_led = {}
+for l in led:
+    ent_led[l["entity"]] = ent_led.get(l["entity"], 0) + float(l["amount_usd"]) * defl * EF[l["naics"]] / 1000
+worst_e = max(abs(ent_led.get(k, 0) - e["scope3_cat1_6"]) / max(e["scope3_cat1_6"], 1) for k, e in ev.items())
+check("Entity view: ledger by receiving entity (largest relative difference)", worst_e, 0.0, 0.0, "must be below 0.01%") if worst_e > 1e-4 else results.append((True, "Entity view: ledger by receiving entity (largest relative difference)", worst_e, 0.0, 1e-4, "below 0.01%"))
+FC = inv["financial_control"]
+np3 = ev["North_Pole_3 LLC"]["scope1"]; np4 = ev["North_Pole_4 LLC"]["scope1"]
+check("Financial control Scope 1", inv["totals"]["scope1"] - np3 - 0.5 * np4, FC["Scope 1, financial control"], 1e-6)
+check("Financial control Scope 3 (mine moves to category 3)", inv["totals"]["scope3"] + np3, FC["Scope 3, financial control"], 1e-6)
+U = inv["uncertainty"]
+import math
+check("Uncertainty lines cover the gross total", sum(u["tco2e"] for u in U["lines"]), inv["totals"]["gross"], 1e-6)
+check("Combined uncertainty, gross, lower bound", math.sqrt(sum((u["tco2e"] * u["lower"]) ** 2 for u in U["lines"])) / inv["totals"]["gross"], U["combined"]["Gross total combined"]["lower"], 1e-6)
+EP = inv["epr"]
+check("EPR: product + packaging + wrapping = gift mass x gifts", sum(e["product_t"] + e["packaging_t"] + e["wrapping_t"] for e in EP), g * (prod + pack + wrap) / 1000, 1e-6)
+check("EPR: batteries = gifts x product x electronics share x battery share", sum(e["batteries_t"] for e in EP), g * prod * el * R(PR, "Batteries share of electronics mass") / 1000, 1e-6)
 # ---- totals, consolidation and integrity ----
 T = inv["totals"]
 check("Scope 1 total = sum of lines", sum(S1.values()), T["scope1"], 1e-9)

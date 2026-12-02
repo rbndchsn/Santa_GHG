@@ -2,7 +2,7 @@
 
 Edits the .xlsm package at the XML level so EPA macros, ActiveX controls and
 data validation lists are preserved byte for byte. Usage:
-    python3 build_epa_extended_v13.py <source.xlsm> <target.xlsm> <EPA CO2e factors CSV> <registers folder> <country data folder>
+    python3 build_epa_extended_v14.py <source.xlsm> <target.xlsm> <EPA CO2e factors CSV> <registers folder> <country data folder>
 
 Decisions are read from the registers folder:
   SCE_MSI_Register_Inputs_v1.csv         every input value, status and note of the SCE sheets
@@ -170,9 +170,9 @@ ad = [
  ("Bituminous coal heat content", "='Heat Content'!D15", "c_g", "short ton/mmBtu", A, "Published default", "EPA Heat Content sheet, cell D15"),
  ("Coal burned", "=B24*B25", "c_n", "short tons", C, "", "Coal energy x heat content"),
  ("Change in coal stockpile", 0, "in_n", "short tons", A, "Specification", "Agreed 2026-12-02: no stockpile change in 2026"),
- ("Coal sold or given away", 0, "in_n", "short tons", A, "Specification", "Agreed 2026-12-02: all coal is used in group operations; coal leaves the group only as a planned gift (then Scope 3 categories 11 and 12)"),
+ ("Coal leaving the group", 0, "in_n", "short tons", A, "Specification", ""),
  ("Coal mined but not burned in group operations", "=B27+B28", "c_n", "short tons", C, "", "Stockpile change plus coal sold or given"),
- ("Total coal mined", "=B26+B29", "c_n", "short tons", C, "", "Mass balance: coal burned + stockpile change + coal sold or given. Feeds SCE Coal Mine Methane"),
+ ("Total coal mined", "=B26+B29", "c_n", "short tons", C, "", "Mass balance: coal burned + stockpile change (no coal ever leaves the group). Feeds SCE Coal Mine Methane"),
  ("Coal for power station (North_Pole_2)", "=B20/B16*(1-B18)*3.412142", "c_n", "mmBtu", C, "", "Linked to EPA Stationary Combustion F16"),
  ("Coal for heating boilers (North_Pole_1)", "=B21/B17*(1-B18)*3.412142", "c_n", "mmBtu", C, "", "Elf village, workshop, bakery and warehouses. Linked to EPA Stationary Combustion F17"),
  ("Bituminous coal emission factor, CO2e", "='Emission Factors'!B18+'Emission Factors'!C18/1000*CH4_GWP+'Emission Factors'!D18/1000*N2O_GWP", "c_g", "kg CO2e/mmBtu", C, "", "EPA factors (CO2, CH4, N2O) with AR5 GWPs"),
@@ -501,7 +501,7 @@ for (m, kg, er, nm) in MAT:
 rows += table(17, ["Material in each gift", "kg per gift", "EPA material", "Recycled (t CO2e/short ton)", "Landfilled", "Combusted"], data)
 rows.append((27, [(1, "kg CO2e per gift, by pathway", "bold"), (4, "=SUMPRODUCT($B$18:$B$26,D18:D26)/0.90718474", "c_g"), (5, "=SUMPRODUCT($B$18:$B$26,E18:E26)/0.90718474", "c_g"), (6, "=SUMPRODUCT($B$18:$B$26,F18:F26)/0.90718474", "c_g")]))
 rows.append((28, [(1, "Check: material mass = gift mass", "bold"), (2, '=IF(ABS(SUM(B18:B26)-%s!B35)<0.0001,"OK","CHECK")' % AD, "bold"), (3, "Pathways without an EPA factor (NA) use the landfilled factor. Composting and digestion shares use the landfilled factor.", "note")]))
-hdrc = ["ISO3", "Country", "Population 2026", "Gifts", "Grid (Ember, g CO2e/kWh)", "Grid used", "Grid source"] + ["WB " + w for w in WCOLS] + ["Landfill and other", "Combustion", "Recycling", "Total reported", "Waste data", "Share landfill and other", "Share combustion", "Share recycling", "Category 11 t CO2e", "Category 12 t CO2e", "EPR (any)", "Weighted landfill", "Weighted combustion", "Weighted recycling"]
+hdrc = ["ISO3", "Country", "Population 2026", "Gifts", "Grid (Ember, g CO2e/kWh)", "Grid used", "Grid source"] + ["WB " + w for w in WCOLS] + ["Landfill and other", "Combustion", "Recycling", "Total reported", "Waste data", "Share landfill and other", "Share combustion", "Share recycling", "Category 11 t CO2e", "Category 12 t CO2e", "EPR (any)", "Weighted landfill", "Weighted combustion", "Weighted recycling", "Product (t)", "Packaging (t)", "Wrapping (t)", "Plastics in products (t)", "Electrical, excluding batteries (t)", "Batteries (t)", "EPR packaging", "EPR electrical (WEEE)", "EPR batteries"]
 data = []
 def _f(x):
     try:
@@ -520,10 +520,15 @@ for k, r in enumerate(pg):
     rec += [("=SUM(H{0}:M{0})+P{0}+SUM(R{0}:T{0})".format(rn), "c_g"), ("=O{0}+Q{0}".format(rn), "c_g"), ("=N%d" % rn, "c_g"), ("=U{0}+V{0}+W{0}".format(rn), "c_g"),
             ("=IF(X%d>0,1,0)" % rn, "c_g"), ("=IF(Y{0}=1,U{0}/X{0},$B$9)".format(rn), "c_p"), ("=IF(Y{0}=1,V{0}/X{0},$B$10)".format(rn), "c_p"), ("=IF(Y{0}=1,W{0}/X{0},$B$11)".format(rn), "c_p"),
             ("=D{0}*$B$5*$B$6*$B$7*F{0}/1000000".format(rn), "c_n"), ("=D{0}*(Z{0}*$E$27+AA{0}*$F$27+AB{0}*$D$27)/1000".format(rn), "c_n"), (w.get("epr_any") or "", "text"),
-            ("=IF(Y{0}=1,C{0}*U{0}/X{0},0)".format(rn), "c_n"), ("=IF(Y{0}=1,C{0}*V{0}/X{0},0)".format(rn), "c_n"), ("=IF(Y{0}=1,C{0}*W{0}/X{0},0)".format(rn), "c_n")]
+            ("=IF(Y{0}=1,C{0}*U{0}/X{0},0)".format(rn), "c_n"), ("=IF(Y{0}=1,C{0}*V{0}/X{0},0)".format(rn), "c_n"), ("=IF(Y{0}=1,C{0}*W{0}/X{0},0)".format(rn), "c_n"),
+            ("=D{0}*%s!$B$9/1000".format(rn) % AD, "c_n"), ("=D{0}*%s!$B$10/1000".format(rn) % AD, "c_n"), ("=D{0}*%s!$B$11/1000".format(rn) % AD, "c_n"),
+            ("=D{0}*%s!$B$9*%s!$B$5/1000".format(rn) % (AD, PR), "c_n"), ("=D{0}*%s!$B$9*%s!$B$11*(1-%s!$B$13)/1000".format(rn) % (AD, PR, PR), "c_n"),
+            ("=D{0}*%s!$B$9*%s!$B$11*%s!$B$13/1000".format(rn) % (AD, PR, PR), "c_n"),
+            (w.get("epr_packaging") or "", "text"), (w.get("epr_weee") or "", "text"), (w.get("epr_batteries") or "", "text")]
     data.append(rec)
 rows += table(C_FIRST - 1, hdrc, data)
-sh_cn = (rows, [8, 30, 15, 15, 12, 10, 22] + [9] * 13 + [11, 11, 11, 11, 8, 11, 11, 11, 15, 15, 8, 14, 14, 14])
+rows.append((C_LAST + 2, [(1, "Total", "bold")] + [(c, "=SUM(%s%d:%s%d)" % (col_letter(c), C_FIRST, col_letter(c), C_LAST), "tot") for c in (3, 4, 29, 30, 35, 36, 37, 38, 39, 40)]))
+sh_cn = (rows, [8, 30, 15, 15, 12, 10, 22] + [9] * 13 + [11, 11, 11, 11, 8, 11, 11, 11, 15, 15, 8, 14, 14, 14, 14, 14, 14, 14, 14, 14, 10, 10, 10])
 
 # ---------- SCE Franchises ----------
 fr = [
@@ -621,7 +626,6 @@ s3 = [
  ("Category 12", "End of life of gifts, packaging and wrapping (by country)", "=%s!B12" % CN, "c_n", "gifts", "=I11/C11*1000", "c_g", "kg CO2e/gift", "=%s!B14" % CN, "Reported", D_, "Average data (country waste mix, EPA WARM based factors)", "SCE Countries; Session 2.9; reported as producer of the gifts"),
  ("Category 14", "Franchises: licensed mall Santas (North_Pole_8 LLC)", "=%s!B5" % FR, "c_n", "licensees", "=%s!B13" % FR, "c_g", "t CO2e/licensee", "=%s!B14" % FR, "Reported", D_, "Average data (energy per grotto)", "SCE Franchises; Session 2.9"),
  ("Category 11", "Use of gifts that use power (by country)", "=%s!B12*%s!B5" % (CN, CN), "c_n", "powered gifts", "=I13/C13*1000", "c_g", "kg CO2e/powered gift", "=%s!B13" % CN, "Reported", D_, "Average data (lifetime electricity x country grid)", "SCE Countries; Session 2.9; direct use phase emissions"),
- ("Category 11", "Coal distributed as a planned gift (if any)", "=%s!B28" % AD, "c_n", "short tons", "='Emission Factors'!E18", "c_g", "kgCO2/short ton", "=C14*F14/1000", "Reported", A, "Published default", "Standing rule: coal given as a gift is reported as use of a fuel product. Zero in 2026"),
 ]
 hdr = ["Scope 3 category", "Source", "Activity", "Unit", "", "Factor", "Factor unit", "", "t CO2e", "Reporting", "Status", "Data quality", "Note"]
 data = []
@@ -661,7 +665,7 @@ cs = [
  ("Check", "Procurement lines not reconciled to the ledger", "=%s!B68" % PR, "tot", "Must be 0 before launch"),
  ("Check", "Failed internal checks (fire, material mix, gifts, gift mass, herd)", "=" + CHK, "tot", "Must be 0 before launch"),
  ("Memo", "Inputs decided by Claude under delegation (for Robin's review)", "=" + DG, "c_n", "Status Delegated; see registers/SCE_MSI_Register_DecisionLog_v1.csv"),
- ("Check", "Inventory status", "=IF(C19+C20+C21+C22>0,\"NOT FINAL: placeholders or failed checks\",\"Complete: no placeholders, all checks pass\")", "bold", "Launch gate"),
+ ("Check", "Inventory status", "=IF(C19+C20+C21+C22+C57>0,\"NOT FINAL: placeholders or failed checks\",\"Complete: no placeholders, all checks pass\")", "bold", "Launch gate"),
 ]
 rows = [(1, [(1, "SCE Consolidated Summary", "title")]),
         (2, [(1, "Santa Claus Enterprises group, calendar year 2026 (base year), operational control. Metric tons CO2e, gross, AR5 GWPs.", "note")])]
@@ -682,10 +686,122 @@ rows.append((26, [(1, "Equity share comparison (GHG Protocol Corporate Standard,
 rows += table(27, ["Scope", "Line", "Value", "Unit or note"], [[(r[0], "text"), (r[1], "text"), (r[2], r[3]), (r[4], "text")] for r in eq])
 sh_cs = (rows, [12, 66, 30, 70])
 
+# ---------- SCE Gas Breakdown (v14) ----------
+GB = "'SCE Gas Breakdown'"
+STC, MOB, EFS2 = "'Stationary Combustion'", "'Mobile Sources'", "'Emission Factors'"
+SPS = "%s!$B$31/(%s!$B$31+%s!$B$32)" % (AD, AD, AD)
+SBL = "%s!$B$32/(%s!$B$31+%s!$B$32)" % (AD, AD, AD)
+gas_rows = [
+ ("Coal, power station", NP[2], "=%s!C104/1000*%s" % (STC, SPS), "=%s!D104/1000000*%s" % (STC, SPS), "=%s!E104/1000000*%s" % (STC, SPS), 0, 0, "EPA Stationary Combustion row 104, split by mmBtu"),
+ ("Coal, heating boilers", NP[1], "=%s!C104/1000*%s" % (STC, SBL), "=%s!D104/1000000*%s" % (STC, SBL), "=%s!E104/1000000*%s" % (STC, SBL), 0, 0, "EPA Stationary Combustion row 104, split by mmBtu"),
+ ("Wood fireplaces", NP[1], 0, "=%s!D131/1000000" % STC, "=%s!E131/1000000" % STC, 0, 0, "EPA Stationary Combustion row 131; CO2 is biogenic (memo)"),
+ ("Icebreakers (marine gas oil)", NP[6], "=%s!B25*%s!B48/1000" % (FL, EFS2), "=%s!D275/1000000" % MOB, "=%s!E275/1000000" % MOB, 0, 0, "EPA Mobile Sources row 275"),
+ ("Leased cargo aircraft (jet fuel)", NP[6], "=%s!B26*%s!B50/1000" % (FL, EFS2), "=%s!D277/1000000" % MOB, "=%s!E277/1000000" % MOB, 0, 0, "EPA Mobile Sources row 277"),
+ ("Mining equipment (diesel)", NP[3], "=%s!B28*%s!B48/1000" % (FL, EFS2), "=%s!D288/1000000" % MOB, "=%s!E288/1000000" % MOB, 0, 0, "EPA Mobile Sources row 288"),
+ ("Snowplows and snowmobiles (diesel)", NP[1], "=%s!B29*%s!B48/1000" % (FL, EFS2), "=%s!D300/1000000" % MOB, "=%s!E300/1000000" % MOB, 0, 0, "EPA Mobile Sources row 300"),
+ ("Coal mine methane", NP[3], 0, "='SCE Coal Mine Methane'!B12", 0, 0, 0, "SCE Coal Mine Methane B12"),
+ ("Fire suppression, data halls (HFC-227ea)", NP[4], 0, 0, 0, "=%s!B13/1000" % FS, 0, "SCE Fire and SF6 B13"),
+ ("Fire suppression, mine (CO2)", NP[3], "=%s!B15*%s!B12/1000" % (FS, FS), 0, 0, 0, 0, "SCE Fire and SF6 B15 x B12"),
+ ("Fire suppression, power station (CO2)", NP[2], "=%s!B16*%s!B12/1000" % (FS, FS), 0, 0, 0, 0, "SCE Fire and SF6 B16 x B12"),
+ ("SF6, power station switchgear", NP[2], 0, 0, 0, 0, "=%s!B23*%s!B25/1000" % (FS, FS), "SCE Fire and SF6"),
+ ("SF6, data center substation", NP[4], 0, 0, 0, 0, "=%s!B24*%s!B25/1000" % (FS, FS), "SCE Fire and SF6"),
+ ("Reindeer", NP[7], 0, "=('SCE Reindeer'!B13+'SCE Reindeer'!B14)*'SCE Reindeer'!B5", "='SCE Reindeer'!B16*'SCE Reindeer'!B5", 0, 0, "SCE Reindeer"),
+]
+G_FIRST = 6
+G_LAST = G_FIRST + len(gas_rows) - 1
+data = []
+for k, (src, ent_, co2, ch4, n2o, hfc, sf6, note) in enumerate(gas_rows):
+    rn = G_FIRST + k
+    data.append([(src, "text"), (ent_, "text"), (co2, "c_n"), (ch4, "c_g"), (n2o, "c_g"), (hfc, "c_g"), (sf6, "c_g"),
+                 ("=C{0}+D{0}*CH4_GWP+E{0}*N2O_GWP+F{0}*{1}!C385+G{0}*{1}!C393".format(rn, EFS2), "c_n"), (note, "text")])
+rows = [(1, [(1, "SCE Gas Breakdown", "title")]),
+        (2, [(1, "Scope 1 by greenhouse gas and by source, as required by the GHG Protocol Corporate Standard (chapter 9). Metric tons of each gas; CO2e with IPCC AR5 GWPs. PFCs and NF3: none in the group.", "note")])]
+rows += table(G_FIRST - 1, ["Source", "Entity", "CO2 (t)", "CH4 (t)", "N2O (t)", "HFC-227ea (t)", "SF6 (t)", "t CO2e", "Source cells"], data)
+GT = G_LAST + 2
+rows.append((GT, [(1, "Total, metric tons of gas", "bold")] + [(c, "=SUM(%s%d:%s%d)" % (col_letter(c), G_FIRST, col_letter(c), G_LAST), "tot") for c in range(3, 9)]))
+rows.append((GT + 1, [(1, "Total in t CO2e by gas", "bold"), (3, "=C%d" % GT, "c_n"), (4, "=D%d*CH4_GWP" % GT, "c_n"), (5, "=E%d*N2O_GWP" % GT, "c_n"), (6, "=F%d*%s!C385" % (GT, EFS2), "c_n"), (7, "=G%d*%s!C393" % (GT, EFS2), "c_n"), (8, "=SUM(C%d:G%d)" % (GT + 1, GT + 1), "tot")]))
+rows.append((GT + 2, [(1, "GWP used (AR5)", "bold"), (3, 1, "c_g"), (4, "=CH4_GWP", "c_g"), (5, "=N2O_GWP", "c_g"), (6, "=%s!C385" % EFS2, "c_g"), (7, "=%s!C393" % EFS2, "c_g")]))
+rows.append((GT + 3, [(1, "PFCs and NF3", "bold"), (3, "None: no aluminum smelting, semiconductor manufacturing or other source in the group", "note")]))
+rows.append((GT + 4, [(1, "Memo: biogenic CO2 (wood)", "bold"), (3, "=%s!C137/1000" % STC, "c_n")]))
+rows.append((GT + 5, [(1, "Check: total = Scope 1", "bold"), (2, '=IF(ABS(H%d-\'SCE Consolidated Summary\'!C9)<1,"OK","CHECK")' % GT, "bold")]))
+GCHK = GT + 5
+sh_gb = (rows, [40, 20, 15, 13, 12, 13, 11, 15, 50])
+
+# ---------- SCE Entity View (v14) ----------
+LGE = "%s!$C$%d:$C$%d" % (LG, L_FIRST, L_LAST)
+S3S = "'SCE Scope 3 Supplement'"
+ev = []
+for k, nm in enumerate(NP):
+    rn = 6 + k
+    er = 7 + k
+    s3x = "=%s!I11+%s!I13+%s!I14" % (S3S, S3S, S3S) if k == 1 else ("=%s!I12" % S3S if k == 8 else 0)
+    elec = "=%s!B5*%s!B9*%s!B12/1000" % (AD, AD, AD) if k == 1 else ("=%s!B5*%s!B13*%s!B14*%s!B19/1000" % (AD, AD, AD, AD) if k == 4 else 0)
+    ev.append([(nm, "text"), ("='SCE Entities'!B%d" % er, "text"), ("='SCE Entities'!C%d" % er, "c_p"),
+               ("=SUMIF(%s!$B$%d:$B$%d,A%d,%s!$H$%d:$H$%d)" % (GB, G_FIRST, G_LAST, rn, GB, G_FIRST, G_LAST), "c_n"),
+               ("=SUMIF(%s,A%d,%s)" % (LGE, rn, LQ), "c_n"), (s3x, "c_n"), ("=D%d+E%d+F%d" % (rn, rn, rn), "tot"),
+               (elec, "c_n"), ("=H%d*%s!$B$34" % (rn, AD), "c_n"),
+               ("='SCE Entities'!I%d" % er, "c_p"), ("='SCE Entities'!G%d" % er, "c_p"), ("='SCE Entities'!H%d" % er, "c_p")])
+rows = [(1, [(1, "SCE Entity View", "title")]),
+        (2, [(1, "Inventory by legal entity under operational control. Scope 3 categories 1 to 6 follow the receiving entity on each invoice; categories 11 and 12 belong to North_Pole_1 (producer of the gifts), category 14 to North_Pole_8 (licensor). Electricity from North_Pole_2 is internal (not Scope 2 under operational control).", "note")])]
+rows += table(5, ["Entity", "Function", "Santa ownership", "Scope 1", "Scope 3, categories 1 to 6", "Scope 3, categories 11, 12, 14", "Total", "Electricity from North_Pole_2 (MWh)", "Embedded at plant rate (t, internal)", "Inclusion: operational control", "Inclusion: equity share", "Inclusion: financial control"], ev)
+E_LAST = 6 + len(NP) - 1
+rows.append((E_LAST + 1, [(1, "Total", "bold")] + [(c, "=SUM(%s6:%s%d)" % (col_letter(c), col_letter(c), E_LAST), "tot") for c in (4, 5, 6, 7, 8, 9)]))
+rows.append((E_LAST + 2, [(1, "Check: entity totals = Scope 1 and Scope 3", "bold"), (2, '=IF(AND(ABS(D%d-\'SCE Consolidated Summary\'!C9)<1,ABS(E%d+F%d-\'SCE Consolidated Summary\'!C14)<1),"OK","CHECK")' % (E_LAST + 1, E_LAST + 1, E_LAST + 1), "bold")]))
+ECHK = E_LAST + 2
+sh_ev = (rows, [26, 40, 11, 15, 16, 16, 15, 16, 16, 13, 13, 13])
+
+# ---------- SCE Uncertainty (v14) ----------
+REG_U = _read("SCE_MSI_Register_Uncertainty_v1.csv")
+U_FIRST = 6
+data = []
+for k, r in enumerate(REG_U):
+    rn = U_FIRST + k
+    data.append([(r["id"], "text"), (r["line"], "text"), (r["link"], "c_n"), (float(r["lower_pct"]) / 100, "in_p"), (float(r["upper_pct"]) / 100, "in_p"),
+                 ("=C%d*D%d" % (rn, rn), "c_n"), ("=C%d*E%d" % (rn, rn), "c_n"), (r["data_quality"], "text"), (r["driver"], "text"), (r["improvement"], "text")])
+U_LAST = U_FIRST + len(REG_U) - 1
+rows = [(1, [(1, "SCE Uncertainty", "title")]),
+        (2, [(1, "Indicative uncertainty by line (expert judgment, about a 95% interval) from registers/SCE_MSI_Register_Uncertainty_v1.csv, combined by error propagation assuming independent lines (IPCC Approach 1). Not a statistical result.", "note")])]
+rows += table(U_FIRST - 1, ["ID", "Line", "t CO2e", "Lower (%)", "Upper (%)", "Lower (t)", "Upper (t)", "Data quality", "Main driver", "Improvement"], data)
+UC = U_LAST + 2
+S1R = "%d:%%s%d" % (U_FIRST, U_FIRST + 6)
+rows.append((UC, [(1, "Scope 1 combined", "bold"), (3, "=SUM(C%d:C%d)" % (U_FIRST, U_FIRST + 6), "c_n"), (4, "=SQRT(SUMSQ(F%d:F%d))/C%d" % (U_FIRST, U_FIRST + 6, UC), "c_p"), (5, "=SQRT(SUMSQ(G%d:G%d))/C%d" % (U_FIRST, U_FIRST + 6, UC), "c_p")]))
+rows.append((UC + 1, [(1, "Scope 3 combined", "bold"), (3, "=SUM(C%d:C%d)" % (U_FIRST + 7, U_LAST), "c_n"), (4, "=SQRT(SUMSQ(F%d:F%d))/C%d" % (U_FIRST + 7, U_LAST, UC + 1), "c_p"), (5, "=SQRT(SUMSQ(G%d:G%d))/C%d" % (U_FIRST + 7, U_LAST, UC + 1), "c_p")]))
+rows.append((UC + 2, [(1, "Gross total combined", "bold"), (3, "=SUM(C%d:C%d)" % (U_FIRST, U_LAST), "tot"), (4, "=SQRT(SUMSQ(F%d:F%d))/C%d" % (U_FIRST, U_LAST, UC + 2), "c_p"), (5, "=SQRT(SUMSQ(G%d:G%d))/C%d" % (U_FIRST, U_LAST, UC + 2), "c_p")]))
+rows.append((UC + 3, [(1, "Check: lines = gross total", "bold"), (2, '=IF(ABS(C%d-\'SCE Consolidated Summary\'!C15)<1,"OK","CHECK")' % (UC + 2), "bold")]))
+UCHK = UC + 3
+sh_un = (rows, [6, 40, 15, 10, 10, 14, 14, 34, 50, 44])
+
+# ---------- Consolidated Summary additions (v14): financial control and intensity ----------
+EVW = "'SCE Entity View'"
+GBW = "'SCE Gas Breakdown'"
+fc = [
+ ("Scope 1", "Scope 1, financial control", "=SUMPRODUCT(%s!D6:D%d,%s!L6:L%d)" % (EVW, E_LAST, EVW, E_LAST), "tot", "Entity Scope 1 x financial control inclusion: North_Pole_3 (no financial control) out, North_Pole_4 (joint) at 50%"),
+ ("Scope 2", "Scope 2, financial control", 0, "c_n", "Zero: the power station is fully consolidated; the mine buys no electricity"),
+ ("Scope 3", "Scope 3, financial control", "=C14+%s!D9" % EVW, "tot", "Operational Scope 3 plus the mine's Scope 1 as category 3 (upstream of coal bought from North_Pole_3)"),
+ ("Total", "Gross total, financial control", "=C40+C41+C42", "tot", ""),
+ ("Total", "Difference, financial control minus operational control", "=C43-C15", "c_n", "Only the partner's half of the data center leaves the inventory; the mine moves from Scope 1 to Scope 3"),
+]
+cs_rows = sh_cs[0]
+cs_rows.append((38, [(1, "Financial control comparison (GHG Protocol Corporate Standard, Chapter 3)", "bold")]))
+cs_rows += table(39, ["Scope", "Line", "Value", "Unit or note"], [[(r[0], "text"), (r[1], "text"), (r[2], r[3]), (r[4], "text")] for r in fc])
+inten = [
+ ("Intensity", "Gross emissions per gift", "=C15/%s!B5*1000" % AD, "c_g", "kg CO2e per gift"),
+ ("Intensity", "Scope 1 per gift", "=C9/%s!B5*1000" % AD, "c_g", "kg CO2e per gift"),
+ ("Intensity", "Gross emissions per elf", "=C15/%s!B8" % AD, "c_g", "t CO2e per elf"),
+ ("Intensity", "Power station rate (coal and geothermal mix)", "=%s!B34" % AD, "c_g", "t CO2e per MWh delivered"),
+ ("Intensity", "Naughty or Nice check per person", "=%s!B13*%s!B19*%s!B34*1000" % (AD, AD, AD), "c_g", "g CO2e per person per check"),
+ ("Intensity", "Fleet emissions per tonne of freight to the Pole", "=Summary!G33/%s!B12*1000" % FL, "c_g", "kg CO2e per tonne"),
+ ("Intensity", "Fleet emissions per tonne km", "=Summary!G33*1000000/(%s!B15*%s!B16+%s!B14*%s!B17)" % (FL, FL, FL, FL), "c_g", "g CO2e per tonne km"),
+ ("Intensity", "Categories 1 to 6 per USD spent", "=SUM('SCE Scope 3 Supplement'!I5:I10)/SUM('SCE Scope 3 Supplement'!C5:C10)*1000", "c_g", "kg CO2e per USD 2026"),
+]
+cs_rows.append((46, [(1, "Intensity metrics", "bold")]))
+cs_rows += table(47, ["Type", "Metric", "Value", "Unit"], [[(r[0], "text"), (r[1], "text"), (r[2], r[3]), (r[4], "text")] for r in inten])
+cs_rows.append((57, [(1, "Check", "bold"), (2, "v14 checks (gas breakdown, entity view, uncertainty)", "text"), (3, '=COUNTIF(%s!B%d,"CHECK")+COUNTIF(%s!B%d,"CHECK")+COUNTIF(\'SCE Uncertainty\'!B%d,"CHECK")+SUMPRODUCT(--ISERROR(\'SCE Uncertainty\'!C%d:G%d))' % (GBW, GCHK, EVW, ECHK, UCHK, U_FIRST, UCHK - 1), "tot"), (4, "Must be 0", "text")]))
+
 # ---------- SCE Mod Log ----------
 log_hdr = ["Mod ID", "Date", "Type", "Sheet or part", "What was added or changed", "Why (EPA calculator gap)", "Method and source", "Inputs", "Outputs feed into", "GHG Protocol note", "Status"]
 log = [
- ["M00", DATE, "File", "Whole workbook", "Copy of EPA calculator_tool.xlsm (September 2024). Every version (SCE_MSI_Calculator_EPAExtended_vN.xlsm) is rebuilt from the EPA original by the build script; current version in planning_v3.md. Original EPA file kept unchanged", "Keep the EPA original as the reference", "Package level XML edit (scripts/build_epa_extended_v13.py); EPA macros, ActiveX controls and validation lists untouched", "", "", "", "Done"],
+ ["M00", DATE, "File", "Whole workbook", "Copy of EPA calculator_tool.xlsm (September 2024). Every version (SCE_MSI_Calculator_EPAExtended_vN.xlsm) is rebuilt from the EPA original by the build script; current version in planning_v3.md. Original EPA file kept unchanged", "Keep the EPA original as the reference", "Package level XML edit (scripts/build_epa_extended_v14.py); EPA macros, ActiveX controls and validation lists untouched", "", "", "", "Done"],
  ["M01", DATE, "Workbook setting", "workbook.xml calcPr", "Set fullCalcOnLoad so Excel recalculates all formulas when the file opens", "New SCE sheets are written without cached values", "Workbook calculation property", "", "All sheets", "", "Done"],
  ["M02", DATE, "New sheet", "SCE Mod Log", "This log", "Document every change to the EPA tool", "", "", "", "", "Done"],
  ["M03", DATE, "New sheet", "SCE Activity Data", "Activity drivers: gifts, elves, electricity, data center, heat, efficiencies, geothermal share, coal energy and tonnage, stocking coal", "EPA tool takes final fuel quantities only; Santa's coal is derived from energy demand", "Bottom up energy model; links EPA Heat Content D15", "Orange cells", "EPA Stationary Combustion F16 and F17 (linked to B31 and B32), SCE Coal Mine Methane, SCE Scope 3 Supplement", "Supports completeness and transparency", "Done; placeholders flagged"],
@@ -717,6 +833,8 @@ log = [
  ["M30", "2026-12-02", "Sheet change", "SCE Consolidated Summary", "SF6 line in Scope 1; checks for reconciliation and internal checks; count of delegated inputs; equity share comparison (rows 26 to 37)", "Session 2.10", "GHG Protocol Corporate Standard, Chapter 3", "", "Inventory v3 and web page", "Operational control reported; equity share shown for comparison", "Done"],
  ["M31", "2026-12-02", "Convention", "EPA Fire Suppression Table 3", "Table 3 (screening) not used: F115 adds SUM(F69:F104), which is in lb, to kg values before dividing by 1,000, overstating results by a factor of 2.2. Option 2 used instead. EPA sheet not modified", "EPA tool unit issue found in Session 2.6", "", "", "", "Accuracy principle", "Done"],
  ["M32", "2026-12-02", "Data rule", "SCE Countries column E", "A grid intensity of zero in the source data (Central African Republic, 2023) is treated as missing and gap filled with the world average", "A lifecycle intensity of zero is not physically possible", "D-2.9-07", "Country data file", "SCE Countries category 11", "Accuracy principle", "Done"],
+ ["M33", "2026-12-02", "New sheets and sheet change", "SCE Gas Breakdown; SCE Entity View; SCE Uncertainty; SCE Consolidated Summary rows 38 to 57; SCE Countries columns AI to AQ", "Scope 1 by gas and source (seven gases); inventory by legal entity; uncertainty by line combined by error propagation (from registers/SCE_MSI_Register_Uncertainty_v1.csv); financial control comparison; intensity metrics; Extended Producer Responsibility quantities by country", "GHG Protocol Corporate Standard requires emissions by gas; completeness of the consolidation comparison; transparency", "EPA calculator source cells (Stationary rows 104 and 131, Mobile rows 275, 277, 288, 300); IPCC Approach 1", "Registers", "Inventory report, IMP, web site", "Corporate Standard chapters 3 and 9", "Done"],
+ ["M34", "2026-12-02", "Sheet change", "SCE Activity Data row 28; SCE Scope 3 Supplement row 14", "Coal as a gift removed (Robin, D-2.3-R1): coal is never a gift; row 28 renamed Coal leaving the group (zero, kept so the mass balance stays explicit); category 11 coal row deleted", "Revision by the inventory lead", "", "", "SCE Coal Mine Methane", "", "Done"],
  ["M10", DATE, "Check", "SCE Consolidated Summary", "Launch gate: count of placeholders in reported lines (C18) and inventory status (C19)", "Prevent publishing proof of concept values", "COUNTIF over Status columns", "Status columns", "Launch decision (December 14)", "", "Done"],
 ]
 rows = [(1, [(1, "SCE Mod Log", "title")]),
@@ -764,7 +882,7 @@ rows += table(4, ["EPA sheet", "Status", "Session", "Note", "Cells entered"], [[
 sh_cov = (rows, [26, 20, 10, 70, 14])
 
 NEW = [("SCE Mod Log", sh_log), ("SCE Entities", sh_en), ("SCE Boundary", sh_bd), ("SCE EPA Coverage", sh_cov), ("SCE Activity Data", sh_ad), ("SCE Coal Mine Methane", sh_cm),
-       ("SCE Reindeer", sh_rd), ("SCE Fleet", sh_fl), ("SCE Fire and SF6", sh_fs), ("SCE Procurement", sh_pr), ("SCE AP Ledger", sh_lg), ("SCE Countries", sh_cn), ("SCE Franchises", sh_fr), ("SCE Scope 3 Supplement", sh_s3), ("SCE Consolidated Summary", sh_cs), ("SCE EEIO Factors", sh_ef)]
+       ("SCE Reindeer", sh_rd), ("SCE Fleet", sh_fl), ("SCE Fire and SF6", sh_fs), ("SCE Procurement", sh_pr), ("SCE AP Ledger", sh_lg), ("SCE Countries", sh_cn), ("SCE Franchises", sh_fr), ("SCE Scope 3 Supplement", sh_s3), ("SCE Consolidated Summary", sh_cs), ("SCE Gas Breakdown", sh_gb), ("SCE Entity View", sh_ev), ("SCE Uncertainty", sh_un), ("SCE EEIO Factors", sh_ef)]
 
 # ---------- assemble ----------
 zin = zipfile.ZipFile(SRC)
