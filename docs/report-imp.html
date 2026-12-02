@@ -2,7 +2,7 @@
 <title>Santa Claus Enterprises Greenhouse Gas Inventory Management Plan | Santa Claus Enterprises GHG Inventory 2025</title><link rel="stylesheet" href="assets/site.css"></head><body>
 <div class="lights" id="lights"><svg viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true" id="bulbs"><path d="M0 8 Q 50 30 100 8 T 200 8 T 300 8 T 400 8 T 500 8 T 600 8 T 700 8 T 800 8 T 900 8 T 1000 8 T 1100 8 T 1200 8" fill="none" stroke="#0b2a19" stroke-width="2"/></svg><button class="toggle" id="lt" aria-pressed="true">Lights: on</button></div><nav class="topnav" aria-label="Site"><div class="wrap"><button class="burger" aria-expanded="false" aria-controls="navlinks"><span></span><span></span><span></span><b>Menu</b></button><div class="navlinks" id="navlinks"><a href="index.html">Overview</a><details class="dd"><summary>Results</summary><div class="ddm"><a href="index.html">Overview</a><a href="scope1.html">Scope 1</a><a href="scope2.html">Scope 2</a><a href="scope3.html">Scope 3</a><a href="gases.html">By gas</a><a href="entities.html">By company</a><a href="countries.html">Countries</a><a href="herd.html">The herd</a></div></details><details class="dd"><summary>How it was built</summary><div class="ddm"><a href="built.html">Who built it and how</a><a href="energy.html">Energy and fleet</a><a href="methods.html">Methods and boundary</a><a href="baseyear.html">Base year</a><a href="quality.html">Data quality and uncertainty</a><a href="judgment.html">Judgment calls</a><a href="decisions.html">Decisions and checks</a><a href="epr.html">Extended Producer Responsibility</a></div></details><details class="dd"><summary class=cur>Reports</summary><div class="ddm"><a href="report-imp.html" aria-current="page">Inventory Management Plan</a><a href="report-inventory.html">Inventory report</a><a href="report-netzero.html">Net zero memo</a></div></details><a href="report-imp.html" aria-current="page">IMP</a><a href="https://github.com/rbndchsn/Santa_GHG" class="gh">Source code</a></div></div></nav>
 <header class="band"><div class="snow"></div><div class="wrap"><span class="badge">Fictional company. Real accounting.</span><h1>Santa Claus Enterprises Greenhouse Gas Inventory Management Plan</h1><p>Corporate GHG inventory, base year 2025</p></div></header>
-<main class="wrap sub"><section><div class="report"><p class="note">version 5.0 | date 2026-12-02 | status draft for the 2025 base year cycle</p><h1>Version information</h1>
+<main class="wrap sub"><section><div class="report"><p class="note">version 5.1 | date 2026-12-02 | status draft for the 2025 base year cycle</p><h1>Version information</h1>
 <table>
 <thead>
 <tr>
@@ -13,7 +13,7 @@
 <tbody>
 <tr>
 <td>IMP version</td>
-<td>5.0</td>
+<td>5.1</td>
 </tr>
 <tr>
 <td>Date</td>
@@ -529,8 +529,38 @@
 <td>(6)</td>
 </tr>
 <tr>
-<td>Scope 3 categories 1 to 6</td>
-<td>Spend based: invoice value in USD, deflated to 2022 dollars, multiplied by the EPA supply chain factor with margins for the purchase's NAICS code. Purchases are mapped to the material bought, never to toy manufacturing, so the group's own manufacturing emissions are not counted twice. Invoice quantities follow the procurement requirement (material mix x gift mass x gifts with 5% scrap, elf food, fuels from the fleet model, freight and waste tonnages) and are reconciled line by line (SCE Procurement)</td>
+<td>Scope 3 categories 1 to 6, common method</td>
+<td>Spend based: invoice value in 2025 USD x CPI-U deflator 0.9090 (2022 average 292.655 / 2025 average 321.943) x the EPA supply chain factor with margins (kg CO₂e per 2022 USD) for the purchase's NAICS code. Purchases are mapped to the material bought, never to toy manufacturing, so the group's own manufacturing emissions are not counted twice. Each purchase line starts from a physical requirement in SCE Procurement (quantity x delivered price), is invoiced in the SCE AP Ledger (171 fictional invoices of North_Pole_5 LLC, dated in 2025, all in USD) and reconciled line by line with zero tolerance</td>
+<td>(9, 14)</td>
+</tr>
+<tr>
+<td>Scope 3 category 1, purchased goods and services</td>
+<td>26 purchase lines, 124 invoices. Gift materials from the material mix x 0.8 kg product mass x gifts, plus 5% production scrap: woven fabrics (NAICS 313210, 0.507 kg per 2022 USD), plastics resin (325211, 1.045), sawn lumber (321113, 0.264), paper (322121, 0.649), steel (331110, 0.787), paints (325510, 0.291), rechargeable batteries (335911, 0.337), semiconductors (334413, 0.215), printed circuit assemblies (334418, 0.101). Packaging and wrapping from 0.25 kg and 0.1 kg per gift: folding paperboard boxes (322212, 0.479), wrapping paper, ribbon and tags (322299, 0.343). Elf food at 0.4 t per elf (bakery 311812, milk 311511, vegetables 111219, prepared meals 311991, confectionery 311340); two uniforms per elf (315210); reindeer hay (111940); firewood (113310); fire suppression agent and SF₆ refills (325120). Services at fixed annual amounts: machinery maintenance (811310), software development (541511), backup hosting (518210), insurance (524126), legal (541110), accounting (541211)</td>
+<td>(9)</td>
+</tr>
+<tr>
+<td>Scope 3 category 2, capital goods</td>
+<td>5 purchase lines, 7 invoices, reported in full in the year of purchase (no depreciation): servers for the data center (0.5 kW per server, five year replacement cycle: 187,900 servers at USD 8,000; NAICS 334111), elf housing renovation (236118), icebreaker progress payment (336611), mining machinery (333131), turbine generator overhaul (333611)</td>
+<td>(9)</td>
+</tr>
+<tr>
+<td>Scope 3 category 3, fuel and energy related activities</td>
+<td>4 purchase lines, 16 invoices: upstream (well to tank) emissions of the purchased fuels, with fuel volumes taken from the fleet model and reconciled to the EPA Mobile Sources entries: jet fuel, marine gas oil and diesel for mining equipment and for snowplows and snowmobiles, all at the petroleum refineries factor (324110, 0.27). Coal is produced by the group, so its upstream emissions (mine methane, mining equipment) are already in Scope 1. No purchased electricity, so no transmission and distribution losses</td>
+<td>(9)</td>
+</tr>
+<tr>
+<td>Scope 3 category 4, upstream transportation and distribution</td>
+<td>3 purchase lines, 16 invoices: all inbound freight tonnage except fuels (11.88 Mt) priced per tonne for trucking from suppliers to ports of loading (484121), ocean freight to the Arctic drop off port (483111) and port handling and transshipment (488310). The last leg from the port to the Pole is in the group's own icebreakers and leased aircraft (Scope 1)</td>
+<td>(9)</td>
+</tr>
+<tr>
+<td>Scope 3 category 5, waste generated in operations</td>
+<td>3 purchase lines, 6 invoices, priced per tonne treated: production scrap (5% of gift materials), half recycled at a materials recovery facility (562920) and half landfilled (562212); elf village waste at 0.25 t per elf, landfilled (562212). Waste is shipped back on returning icebreakers to the drop off port. Coal ash is backfilled into the group's own mine (no category 5 line)</td>
+<td>(9)</td>
+</tr>
+<tr>
+<td>Scope 3 category 6, business travel</td>
+<td>2 purchase lines, 2 invoices: commercial airfare (481111) and hotels (721110) for elf supplier visits, at fixed annual amounts. The EPA Business Travel sheet is left empty to avoid double counting</td>
 <td>(9)</td>
 </tr>
 <tr>
@@ -725,7 +755,7 @@
 </tr>
 <tr>
 <td>Heat demand</td>
-<td>3 MWh per elf per year (homes and workshop share) plus warehouse heat (about 14.9 km² x 100 kWh per m²); heating by separate coal boilers</td>
+<td>3 MWh per elf per year (homes and workshop share) plus warehouse heat (about 14.8 km² x 100 kWh per m²); heating by separate coal boilers</td>
 <td>North_Pole_1 LLC</td>
 </tr>
 <tr>
@@ -827,7 +857,7 @@
 <h2>Publication and independent validation</h2>
 <ol>
 <li>The fully recalculated workbook is exported to data files (scripts/export_data.py): data/inventory.json and CSV tables for Scope 1, Scope 3, countries, the accounts payable ledger and the herd.</li>
-<li>An independent validation script (scripts/validate_inventory.py) recomputes every Scope 1 line, every Scope 3 category and all 236 countries from the registers and the source datasets, without the workbook, using emission factors re-keyed from their published sources. It also checks totals, the equity share comparison, the absence of placeholders and the launch gate. Base year result: 60 checks, all passing. Tolerances are 0.01% to 0.1%, except mobile combustion (2.5%, CO₂ only against CO₂e).</li>
+<li>An independent validation script (scripts/validate_inventory.py) recomputes every Scope 1 line, every Scope 3 category and all 236 countries from the registers and the source datasets, without the workbook, using emission factors re-keyed from their published sources. It also checks totals, the equity share comparison, the absence of placeholders and the publication gate. Base year result: 60 checks, all passing. Tolerances are 0.01% to 0.1%, except mobile combustion (2.5%, CO₂ only against CO₂e).</li>
 <li>The public web page (docs/index.html) is generated from the data files only (scripts/build_site.py); the build stops if any validation check fails.</li>
 <li>Repository: github.com/rbndchsn/Santa_GHG, published with GitHub Pages. A workflow reruns the validation on every change. Third party tools whose licenses do not allow distribution are excluded.</li>
 </ol>
@@ -1319,6 +1349,11 @@
 <td>1.1</td>
 <td>2026-12-02</td>
 <td>Status labels added after audit</td>
+</tr>
+<tr>
+<td>5.1</td>
+<td>2026-12-02</td>
+<td>Methods: Scope 3 categories 1 to 6 each documented separately (purchase lines, NAICS codes, factors, activity basis), under the common spend based method. Marketing dates removed from the inventory materials</td>
 </tr>
 <tr>
 <td>5.0</td>

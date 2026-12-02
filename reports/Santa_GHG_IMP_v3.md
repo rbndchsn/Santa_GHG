@@ -3,7 +3,7 @@ title: Santa Claus Enterprises Greenhouse Gas Inventory Management Plan
 subtitle: Corporate GHG inventory, base year 2025
 author: Robin Duchesneau
 date: 2026-12-02
-version: 5.0
+version: 5.1
 status: draft for the 2025 base year cycle
 source_files: Santa_GHG_IMP_v2.md, brainstorming.md, planning_v4.md, SCE_MSI_Calculator_EPAExtended_v15.xlsm, registers/, country_data_V2/
 ---
@@ -12,7 +12,7 @@ source_files: Santa_GHG_IMP_v2.md, brainstorming.md, planning_v4.md, SCE_MSI_Cal
 
 | Item | Value |
 |---|---|
-| IMP version | 5.0 |
+| IMP version | 5.1 |
 | Date | 2026-12-02 |
 | Scope of this plan | Corporate GHG inventory of Santa Claus Enterprises and its subsidiaries North_Pole_1 LLC to North_Pole_8 LLC |
 | Structure | US EPA Inventory Management Plan guidance and checklist (1, 2) |
@@ -192,7 +192,13 @@ The group purchases no electricity and holds no renewable energy certificates or
 | Fire suppression | EPA Fire Suppression Option 2 (simplified material balance): annual recharge of existing systems, estimated as installed quantity x the EPA leak rate for fixed systems (3.5%). Installed HFC-227ea from the data hall volume (IT load / power density x ceiling height) x design quantity | (6, 18) |
 | SF₆ | Nameplate capacity x annual leak rate x GWP; supplemental line, because the EPA calculator has no electrical equipment sheet | (13, 19) |
 | Wood fireplaces | EPA Stationary Combustion, wood and wood residuals (short tons): CH₄ and N₂O in Scope 1; biogenic CO₂ reported separately | (6) |
-| Scope 3 categories 1 to 6 | Spend based: invoice value in USD, deflated to 2022 dollars, multiplied by the EPA supply chain factor with margins for the purchase's NAICS code. Purchases are mapped to the material bought, never to toy manufacturing, so the group's own manufacturing emissions are not counted twice. Invoice quantities follow the procurement requirement (material mix x gift mass x gifts with 5% scrap, elf food, fuels from the fleet model, freight and waste tonnages) and are reconciled line by line (SCE Procurement) | (9) |
+| Scope 3 categories 1 to 6, common method | Spend based: invoice value in 2025 USD x CPI-U deflator 0.9090 (2022 average 292.655 / 2025 average 321.943) x the EPA supply chain factor with margins (kg CO₂e per 2022 USD) for the purchase's NAICS code. Purchases are mapped to the material bought, never to toy manufacturing, so the group's own manufacturing emissions are not counted twice. Each purchase line starts from a physical requirement in SCE Procurement (quantity x delivered price), is invoiced in the SCE AP Ledger (171 fictional invoices of North_Pole_5 LLC, dated in 2025, all in USD) and reconciled line by line with zero tolerance | (9, 14) |
+| Scope 3 category 1, purchased goods and services | 26 purchase lines, 124 invoices. Gift materials from the material mix x 0.8 kg product mass x gifts, plus 5% production scrap: woven fabrics (NAICS 313210, 0.507 kg per 2022 USD), plastics resin (325211, 1.045), sawn lumber (321113, 0.264), paper (322121, 0.649), steel (331110, 0.787), paints (325510, 0.291), rechargeable batteries (335911, 0.337), semiconductors (334413, 0.215), printed circuit assemblies (334418, 0.101). Packaging and wrapping from 0.25 kg and 0.1 kg per gift: folding paperboard boxes (322212, 0.479), wrapping paper, ribbon and tags (322299, 0.343). Elf food at 0.4 t per elf (bakery 311812, milk 311511, vegetables 111219, prepared meals 311991, confectionery 311340); two uniforms per elf (315210); reindeer hay (111940); firewood (113310); fire suppression agent and SF₆ refills (325120). Services at fixed annual amounts: machinery maintenance (811310), software development (541511), backup hosting (518210), insurance (524126), legal (541110), accounting (541211) | (9) |
+| Scope 3 category 2, capital goods | 5 purchase lines, 7 invoices, reported in full in the year of purchase (no depreciation): servers for the data center (0.5 kW per server, five year replacement cycle: 187,900 servers at USD 8,000; NAICS 334111), elf housing renovation (236118), icebreaker progress payment (336611), mining machinery (333131), turbine generator overhaul (333611) | (9) |
+| Scope 3 category 3, fuel and energy related activities | 4 purchase lines, 16 invoices: upstream (well to tank) emissions of the purchased fuels, with fuel volumes taken from the fleet model and reconciled to the EPA Mobile Sources entries: jet fuel, marine gas oil and diesel for mining equipment and for snowplows and snowmobiles, all at the petroleum refineries factor (324110, 0.27). Coal is produced by the group, so its upstream emissions (mine methane, mining equipment) are already in Scope 1. No purchased electricity, so no transmission and distribution losses | (9) |
+| Scope 3 category 4, upstream transportation and distribution | 3 purchase lines, 16 invoices: all inbound freight tonnage except fuels (11.88 Mt) priced per tonne for trucking from suppliers to ports of loading (484121), ocean freight to the Arctic drop off port (483111) and port handling and transshipment (488310). The last leg from the port to the Pole is in the group's own icebreakers and leased aircraft (Scope 1) | (9) |
+| Scope 3 category 5, waste generated in operations | 3 purchase lines, 6 invoices, priced per tonne treated: production scrap (5% of gift materials), half recycled at a materials recovery facility (562920) and half landfilled (562212); elf village waste at 0.25 t per elf, landfilled (562212). Waste is shipped back on returning icebreakers to the drop off port. Coal ash is backfilled into the group's own mine (no category 5 line) | (9) |
+| Scope 3 category 6, business travel | 2 purchase lines, 2 invoices: commercial airfare (481111) and hotels (721110) for elf supplier visits, at fixed annual amounts. The EPA Business Travel sheet is left empty to avoid double counting | (9) |
 | Scope 3 category 11 | By country: gifts (one per human, allocated by population) x share of gifts that use power (20%) x annual electricity use (4 kWh) x lifetime (3 years) x the country's grid emission factor (lifecycle). Direct use phase emissions over the product lifetime, reported in the year the gifts are delivered | (4, 10, 11) |
 | Scope 3 category 12 | By country: mass of gifts, packaging and wrapping by material x the country's treatment mix (grouped into landfill and other, combustion, recycling) x EPA WARM based treatment factors. Composting and digestion shares and factors marked NA use the landfilled factor; textiles use the EPA carpet factor as a synthetic fibre proxy; countries without waste data use the population weighted world mix | (6, 12) |
 | Scope 3 category 14 | Average data: licensed mall Santas x electricity per grotto (lighting and display load over the season plus a seasonal share of mall energy for the grotto floor area) x United States grid factor | (5, 11) |
@@ -246,7 +252,7 @@ Factors are reviewed at each inventory cycle against the latest releases of the 
 |---|---|---|
 | Gifts produced | One per human; world population (UN World Population Prospects) | North_Pole_1 LLC |
 | Elves (headcount) | Derived from production: one gift per elf hour, 2,000 hours a year | North_Pole_1 LLC |
-| Heat demand | 3 MWh per elf per year (homes and workshop share) plus warehouse heat (about 14.9 km² x 100 kWh per m²); heating by separate coal boilers | North_Pole_1 LLC |
+| Heat demand | 3 MWh per elf per year (homes and workshop share) plus warehouse heat (about 14.8 km² x 100 kWh per m²); heating by separate coal boilers | North_Pole_1 LLC |
 | Gift mass | 1.15 kg per gift: product 0.8 kg, packaging 0.25 kg, wrapping 0.1 kg. Used for workshop electricity, the purchase quantity check, end of life (category 12) and Extended Producer Responsibility reporting | North_Pole_1 LLC |
 | Workshop electricity | 1.5 kWh per kg of product x 0.8 kg x gifts | North_Pole_1 LLC |
 | Data center load | 0.25 kWh per person per check, two checks, power usage effectiveness 1.1 | North_Pole_4 LLC |
@@ -297,7 +303,7 @@ EPA Simplified GHG Emissions Calculator extended with group sheets; EPA Supply C
 ## Publication and independent validation
 
 1. The fully recalculated workbook is exported to data files (scripts/export_data.py): data/inventory.json and CSV tables for Scope 1, Scope 3, countries, the accounts payable ledger and the herd.
-2. An independent validation script (scripts/validate_inventory.py) recomputes every Scope 1 line, every Scope 3 category and all 236 countries from the registers and the source datasets, without the workbook, using emission factors re-keyed from their published sources. It also checks totals, the equity share comparison, the absence of placeholders and the launch gate. Base year result: 60 checks, all passing. Tolerances are 0.01% to 0.1%, except mobile combustion (2.5%, CO₂ only against CO₂e).
+2. An independent validation script (scripts/validate_inventory.py) recomputes every Scope 1 line, every Scope 3 category and all 236 countries from the registers and the source datasets, without the workbook, using emission factors re-keyed from their published sources. It also checks totals, the equity share comparison, the absence of placeholders and the publication gate. Base year result: 60 checks, all passing. Tolerances are 0.01% to 0.1%, except mobile combustion (2.5%, CO₂ only against CO₂e).
 3. The public web page (docs/index.html) is generated from the data files only (scripts/build_site.py); the build stops if any validation check fails.
 4. Repository: github.com/rbndchsn/Santa_GHG, published with GitHub Pages. A workflow reruns the validation on every change. Third party tools whose licenses do not allow distribution are excluded.
 
@@ -453,6 +459,7 @@ To be determined.
 |---|---|---|
 | 1.0 | 2026-12-02 | First draft on the EPA checklist |
 | 1.1 | 2026-12-02 | Status labels added after audit |
+| 5.1 | 2026-12-02 | Methods: Scope 3 categories 1 to 6 each documented separately (purchase lines, NAICS codes, factors, activity basis), under the common spend based method. Marketing dates removed from the inventory materials |
 | 5.0 | 2026-12-02 | Reporting year and base year changed from 2026 to calendar year 2025 (D-BY-01): 2026 is not complete at publication. Gifts follow the mid 2025 population, 8.23 billion (D-BY-02; country populations in country_data_V2); spend based factors deflated with the 2025 CPI-U, 0.9090 (D-BY-03). Workbook v15: Scope 1 15,923,649, Scope 3 31,699,490, gross 47,623,139 t CO₂e; 62 validation checks pass |
 | 4.3 | 2026-12-02 | Coal mass balance simplified: no coal leaves the group (D-2.3-R1). Emissions by gas, entity view, financial control comparison, intensity metrics, combined uncertainty, EPR quantities added (workbook v14) |
 | 4.2 | 2026-12-02 | Zero grid value rejected (Central African Republic, D-2.9-07); workbook v13; gross total 47,435,440 t CO₂e; full web site with Scope 1, Scope 3, countries, methods, decisions and reports pages |

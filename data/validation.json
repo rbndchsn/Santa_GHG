@@ -493,7 +493,7 @@
   },
   {
    "pass": true,
-   "check": "Workbook launch gate",
+   "check": "Workbook publication gate",
    "independent": 0,
    "reported": 0,
    "tolerance": 0,

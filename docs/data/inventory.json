@@ -15,8 +15,8 @@
   ],
   "calculator": "US EPA Simplified GHG Emissions Calculator (September 2024), extended",
   "workbook": "SCE_MSI_Calculator_EPAExtended_v15.xlsm",
-  "workbook_sha256": "18c18e7858bb6b2f0a325b2c1e89846bb0b460c3f576d73f1d9e2357e32b59b9",
-  "exported_utc": "2026-12-02T13:11:18Z",
+  "workbook_sha256": "49e3155bd6e3500790f988e0130a35e7817f35d50fd123f24e34a7274c6993ac",
+  "exported_utc": "2026-12-02T13:13:24Z",
   "inventory_status": "Complete: no placeholders, all checks pass"
  },
  "totals": {
@@ -6883,11 +6883,11 @@
    "Date": "2026-12-01",
    "Type": "Check",
    "Sheet or part": "SCE Consolidated Summary",
-   "What was added or changed": "Launch gate: count of placeholders in reported lines (C18) and inventory status (C19)",
+   "What was added or changed": "Publication gate: count of placeholders in reported lines (C18) and inventory status (C19)",
    "Why (EPA calculator gap)": "Prevent publishing proof of concept values",
    "Method and source": "COUNTIF over Status columns",
    "Inputs": "Status columns",
-   "Outputs feed into": "Launch decision",
+   "Outputs feed into": "Publication decision",
    "GHG Protocol note": null,
    "Status": "Done"
   },
@@ -7486,25 +7486,25 @@
    "scope": "Check",
    "line": "Placeholders remaining in reported input rows",
    "value": 0,
-   "note": "Must be 0 before launch"
+   "note": "Must be 0 before publication"
   },
   {
    "scope": "Check",
    "line": "Ledger lines still placeholder",
    "value": 0,
-   "note": "Must be 0 before launch"
+   "note": "Must be 0 before publication"
   },
   {
    "scope": "Check",
    "line": "Procurement lines not reconciled to the ledger",
    "value": 0,
-   "note": "Must be 0 before launch"
+   "note": "Must be 0 before publication"
   },
   {
    "scope": "Check",
    "line": "Failed internal checks (fire, material mix, gifts, gift mass, herd)",
    "value": 0,
-   "note": "Must be 0 before launch"
+   "note": "Must be 0 before publication"
   },
   {
    "scope": "Memo",
@@ -7516,7 +7516,7 @@
    "scope": "Check",
    "line": "Inventory status",
    "value": "Complete: no placeholders, all checks pass",
-   "note": "Launch gate"
+   "note": "Publication gate"
   }
  ],
  "equity_lines": [

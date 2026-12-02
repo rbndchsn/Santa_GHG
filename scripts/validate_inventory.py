@@ -196,7 +196,7 @@ check("Equity share Scope 1", eq1, inv["equity_share"]["scope1"], 0.001)
 check("Equity share Scope 2", rate * 0.4 * (e_work + e_dc * 0.5), inv["equity_share"]["scope2"], 0.001)
 placeholders = [k for k, r in REG.items() if r["status"] == "Placeholder"]
 check("No placeholder in the input register", len(placeholders), 0, 0)
-check("Workbook launch gate", 0 if str(inv["meta"]["inventory_status"]).startswith("Complete") else 1, 0, 0)
+check("Workbook publication gate", 0 if str(inv["meta"]["inventory_status"]).startswith("Complete") else 1, 0, 0)
 
 fails = [r for r in results if not r[0]]
 w = max(len(r[1]) for r in results)

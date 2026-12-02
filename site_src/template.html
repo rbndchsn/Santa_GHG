@@ -326,7 +326,7 @@ const L=[
 ['Your grid changes your gift','A powered gift charged in India (670 g/kWh) emits 1.7 times one charged in the United States (384 g/kWh). Category 11 is reported country by country.']];
 $('lessg').innerHTML=L.map(l=>`<div class="lesson"><h3>${esc(l[0])}</h3><p>${esc(l[1])}</p></div>`).join('');
 /* validation */
-const V=D.validation||{};$('val').innerHTML=`<p><b>${V.passed||0} of ${V.total||0}</b> independent checks pass (scripts/validate_inventory.py): every Scope 1 line, every Scope 3 category and all 236 countries recomputed from the registers and source data without the workbook, plus total, consolidation and launch gate checks.</p><p>Workbook status: <span class="pill">${esc(D.meta.inventory_status)}</span></p>`;
+const V=D.validation||{};$('val').innerHTML=`<p><b>${V.passed||0} of ${V.total||0}</b> independent checks pass (scripts/validate_inventory.py): every Scope 1 line, every Scope 3 category and all 236 countries recomputed from the registers and source data without the workbook, plus total, consolidation and publication gate checks.</p><p>Workbook status: <span class="pill">${esc(D.meta.inventory_status)}</span></p>`;
 $('meta').textContent=`Data exported ${D.meta.exported_utc} from ${D.meta.workbook} (SHA-256 ${D.meta.workbook_sha256.slice(0,16)}...).`;
 })();
 </script>

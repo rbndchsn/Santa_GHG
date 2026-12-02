@@ -668,12 +668,12 @@ cs = [
  ("Memo", "Biogenic CO2 (wood fireplaces)", "=Summary!G80+Summary!G81", "c_n", "Reported separately, outside the scopes"),
  ("Memo", "Disclosed only (outside the total)", "='SCE Scope 3 Supplement'!I17", "c_n", "None in 2025"),
  ("Memo", "Purchased offsets", "=Offsets!D27+Offsets!D28+SUM(Offsets!D30:D33)", "c_n", "Shown for transparency only; not deducted"),
- ("Check", "Placeholders remaining in reported input rows", "=" + PH, "tot", "Must be 0 before launch"),
- ("Check", "Ledger lines still placeholder", "=COUNTIF(%s,\"Placeholder\")" % LR, "tot", "Must be 0 before launch"),
- ("Check", "Procurement lines not reconciled to the ledger", "=%s!B68" % PR, "tot", "Must be 0 before launch"),
- ("Check", "Failed internal checks (fire, material mix, gifts, gift mass, herd)", "=" + CHK, "tot", "Must be 0 before launch"),
+ ("Check", "Placeholders remaining in reported input rows", "=" + PH, "tot", "Must be 0 before publication"),
+ ("Check", "Ledger lines still placeholder", "=COUNTIF(%s,\"Placeholder\")" % LR, "tot", "Must be 0 before publication"),
+ ("Check", "Procurement lines not reconciled to the ledger", "=%s!B68" % PR, "tot", "Must be 0 before publication"),
+ ("Check", "Failed internal checks (fire, material mix, gifts, gift mass, herd)", "=" + CHK, "tot", "Must be 0 before publication"),
  ("Memo", "Inputs decided by Claude under delegation (for Robin's review)", "=" + DG, "c_n", "Status Delegated; see registers/SCE_MSI_Register_DecisionLog_v1.csv"),
- ("Check", "Inventory status", "=IF(C19+C20+C21+C22+C57>0,\"NOT FINAL: placeholders or failed checks\",\"Complete: no placeholders, all checks pass\")", "bold", "Launch gate"),
+ ("Check", "Inventory status", "=IF(C19+C20+C21+C22+C57>0,\"NOT FINAL: placeholders or failed checks\",\"Complete: no placeholders, all checks pass\")", "bold", "Publication gate"),
 ]
 rows = [(1, [(1, "SCE Consolidated Summary", "title")]),
         (2, [(1, "Santa Claus Enterprises group, calendar year 2025 (base year), operational control. Metric tons CO2e, gross, AR5 GWPs.", "note")])]
@@ -844,7 +844,7 @@ log = [
  ["M33", "2026-12-02", "New sheets and sheet change", "SCE Gas Breakdown; SCE Entity View; SCE Uncertainty; SCE Consolidated Summary rows 38 to 57; SCE Countries columns AI to AQ", "Scope 1 by gas and source (seven gases); inventory by legal entity; uncertainty by line combined by error propagation (from registers/SCE_MSI_Register_Uncertainty_v1.csv); financial control comparison; intensity metrics; Extended Producer Responsibility quantities by country", "GHG Protocol Corporate Standard requires emissions by gas; completeness of the consolidation comparison; transparency", "EPA calculator source cells (Stationary rows 104 and 131, Mobile rows 275, 277, 288, 300); IPCC Approach 1", "Registers", "Inventory report, IMP, web site", "Corporate Standard chapters 3 and 9", "Done"],
  ["M34", "2026-12-02", "Sheet change", "SCE Activity Data row 28; SCE Scope 3 Supplement row 14", "Row 28 is Coal leaving the group, zero: every tonne mined is burned in group operations (D-2.3-R1); Scope 3 Supplement row 14 cleared", "Revision by the inventory lead", "", "", "SCE Coal Mine Methane", "", "Done"],
  ["M35", "2026-12-02", "Reporting year change", "EPA Summary E20, F21, H21; SCE EEIO Factors B5; SCE Activity Data (gifts); SCE Countries column C; SCE AP Ledger dates and invoice IDs; all SCE labels", "Reporting and base year changed from 2026 to calendar year 2025: CPI-U 2025 annual average 321.943 (deflator 0.9090, was 0.8795); gifts 8.23 billion from UN WPP 2024 mid 2025 population (was 8.3 billion, mid 2026); country populations mid 2025 (country_data_V2); ledger amounts unchanged, read as 2025 USD", "2026 is not complete at publication (D-BY-01 to D-BY-03)", "BLS CPI-U; UN WPP 2024 via Our World in Data", "Registers; country_data_V2", "Every result", "Corporate Standard chapter 5: base year is the earliest year with verifiable data", "Done"],
- ["M10", DATE, "Check", "SCE Consolidated Summary", "Launch gate: count of placeholders in reported lines (C18) and inventory status (C19)", "Prevent publishing proof of concept values", "COUNTIF over Status columns", "Status columns", "Launch decision", "", "Done"],
+ ["M10", DATE, "Check", "SCE Consolidated Summary", "Publication gate: count of placeholders in reported lines (C18) and inventory status (C19)", "Prevent publishing proof of concept values", "COUNTIF over Status columns", "Status columns", "Publication decision", "", "Done"],
 ]
 rows = [(1, [(1, "SCE Mod Log", "title")]),
         (2, [(1, "Record of all additions to the EPA Simplified GHG Emissions Calculator for the Santa Claus Enterprises 2025 base year inventory. No EPA sheet, formula, macro or validation was changed. SCE sheets have red tabs.", "note")])]
