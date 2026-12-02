@@ -72,7 +72,7 @@ def sv(sheet, param):
     raise KeyError(param)
 
 NAV = [("Results", [("index.html", "Overview"), ("scope1.html", "Scope 1"), ("scope2.html", "Scope 2"), ("scope3.html", "Scope 3"), ("gases.html", "By gas"), ("entities.html", "By company"), ("countries.html", "Countries"), ("herd.html", "The herd")]),
-       ("How it was built", [("energy.html", "Energy and fleet"), ("methods.html", "Methods and boundary"), ("baseyear.html", "Base year"), ("quality.html", "Data quality and uncertainty"), ("judgment.html", "Judgment calls"), ("decisions.html", "Decisions and checks"), ("epr.html", "Extended Producer Responsibility")]),
+       ("How it was built", [("built.html", "Who built it and how"), ("energy.html", "Energy and fleet"), ("methods.html", "Methods and boundary"), ("baseyear.html", "Base year"), ("quality.html", "Data quality and uncertainty"), ("judgment.html", "Judgment calls"), ("decisions.html", "Decisions and checks"), ("epr.html", "Extended Producer Responsibility")]),
        ("Reports", [("report-imp.html", "Inventory Management Plan"), ("report-inventory.html", "Inventory report"), ("report-netzero.html", "Net zero memo")])]
 def nav(active):
     out = ['<nav class="topnav" aria-label="Site"><div class="wrap"><button class="burger" aria-expanded="false" aria-controls="navlinks"><span></span><span></span><span></span><b>Menu</b></button><div class="navlinks" id="navlinks">']
@@ -186,6 +186,7 @@ cards = '''<section id="explore"><h2>Explore the details</h2><p class="lead">Eve
 <a href="countries.html"><b>236 countries</b><span>Gifts, grid intensity, waste treatment mix, category 11 and 12 emissions and EPR status for every country, sortable and searchable.</span></a>
 <a href="methods.html"><b>Methods and boundary</b><span>Entities and control, the EPA boundary questions, Scope 3 screening, every change to the EPA calculator, emission factors and data sources.</span></a>
 <a href="decisions.html"><b>Decisions and checks</b><span>Every decision with its date and status, the input register, and the 60 independent checks recomputing the inventory without the workbook.</span></a>
+<a href="built.html"><b>Who built it and how</b><span>An expert and an AI: what Robin brought, what Claude built, who made each call, how every number is checked and what the checks caught.</span></a>
 <a href="reports.html"><b>Reports</b><span>The inventory report, Santa Claus Enterprises' Inventory Management Plan and the net zero decision memo.</span></a></div></section>'''
 idx = idx.replace('''(function(){const s=$('bulbs');let h='';''', '''(function(){const s=$('bulbs');if(s.querySelector('.bulb'))return;let h='';''', 1)
 idx = idx.replace("</body>", '<script src="assets/site.js"></script></body>', 1)
@@ -581,6 +582,48 @@ body += section(f"Independent validation: {val['passed']} of {val['total']} chec
 body += section("Decision log", table(["ID", "Date", "Session", "Question", "Decision", "Value", "Status", "Applied in"], drows, tid="tdl", filt="Search decisions (for example: reindeer, Delegated, 2.9)"), "log")
 body += section("Input register", '<p class="lead">Every input value in the SCE sheets, read by the build script. The build stops if any line cannot be applied.</p>' + table(["Sheet", "Parameter", "Value", "Unit", "Status", "Data quality", "Source or note"], rrows, tid="tin", numeric={2}, filt="Search inputs"), "inputs")
 open(os.path.join(DOCS, "decisions.html"), "w", encoding="utf-8").write(page("decisions.html", "Decisions and checks", "Every decision behind the numbers, who made it and when, and the independent checks that recompute the inventory.", body))
+
+# ------------------------------------------------------------------ who built it and how
+nagr = sum(1 for r in reg if r["status"] == "Agreed")
+ddel = [d for d in dl if d["status"].startswith("Decided by Claude")]
+dagr = [d for d in dl if d["status"] == "Agreed"]
+jc = list(csv.DictReader(open(P("registers", "SCE_MSI_Register_JudgmentCalls_v1.csv"), encoding="utf-8")))
+body = section("Two authors, one inventory", f"""<p class="lead">This inventory was built by a human expert and an AI working together, and it says so openly. Robin Duchesneau set the brief, supplied the tools and the factors, made or approved the accounting calls and reviewed the results. Claude, an AI model made by Anthropic, did the modelling, wrote the code, drafted the documents and proposed the values Robin delegated. Every value says which of the two decided it.</p>
+<div class="cgrid"><div class="cstat"><b>{nagr}</b><span>inputs agreed with Robin</span></div><div class="cstat"><b>{ndel}</b><span>inputs delegated to Claude, pending review</span></div><div class="cstat"><b>{len(dagr)} / {len(ddel)}</b><span>logged decisions agreed / delegated</span></div><div class="cstat"><b>{val['passed']} / {val['total']}</b><span>independent checks passing</span></div></div>""", "team")
+brought = [("The brief", "A corporate GHG inventory for a fictional company with real methods: Santa Claus Enterprises, base year 2026, GHG Protocol Corporate, Scope 2 and Scope 3 standards."),
+ ("The EPA Simplified GHG Emissions Calculator", "The US EPA Excel workbook (September 2024) the whole inventory is built on. Its sheets, formulas and macros are kept intact; every addition is a documented SCE sheet."),
+ ("The EPA Supply Chain GHG Emission Factors", "Version 1.3, 1,016 commodities in kg CO₂e per 2022 USD: the factors behind every spend based Scope 3 figure."),
+ ("The rules of the work", "Spend based Scope 3 with a CPI-U deflator, one workbook, no value typed into the workbook by hand, decision registers, file naming and document standards, publication on GitHub."),
+ ("Review and judgment", "Approval of the boundary and the core method, review of results, and the final word on contested calls.")]
+built = [("Model design", "The energy model, coal mass balance, mine, fleet, reindeer herd, fire gases and SF₆, procurement reconciliation and the country model for use and end of life of gifts."),
+ ("Code", "The build script that writes the registers into the EPA workbook, the recalculation, the data export, the independent validation and this website."),
+ ("Data", "171 fictional invoices that reconcile to physical needs, and public country data on population, grid intensity and waste treatment."),
+ ("Documents", "The Inventory Management Plan, the inventory report and the net zero memo, for Robin's review."),
+ ("Delegated values", f"{ndel} of {len(reg)} inputs and {len(ddel)} of {len(dl)} logged decisions, each marked Delegated so it can be found and reviewed.")]
+body += section("What Robin brought", table(["Contribution", "Detail"], [[f"<b>{E(a)}</b>", E(b)] for a, b in brought]), "robin")
+body += section("What Claude built on top", table(["Contribution", "Detail"], [[f"<b>{E(a)}</b>", E(b)] for a, b in built]), "claude")
+steps = [("1. Decision", "Every value starts as a line in a register: the input, its unit, its source, its data quality and whether it was agreed or delegated."),
+ ("2. Build", "A script writes the registers into a fresh copy of the EPA calculator and the SCE sheets. It stops if any register line cannot be applied or any EPA cell is left pending."),
+ ("3. Recalculation", "The workbook is fully recalculated in LibreOffice, so every figure comes from the EPA formulas and the SCE formulas, not from the script."),
+ ("4. Export", "The recalculated results are exported to one data file, inventory.json, and CSV files."),
+ ("5. Independent check", f"A separate script recomputes the inventory from the registers and the source data, without the workbook, with emission factors re-keyed from their published sources: {val['total']} checks."),
+ ("6. Publication", "This website is generated from the same data file, so no figure on it is typed by hand. Every update to the repository reruns the checks automatically.")]
+body += section("How a number gets to this page", table(["Step", "What happens"], [[f"<b>{E(a)}</b>", E(b)] for a, b in steps]) + '<p class="note">Source files carry SHA-256 checksums verified after every transfer. The full trail of decisions, inputs and checks is on <a href="decisions.html">Decisions and checks</a>; every change to the EPA calculator is in the <a href="methods.html#modlog">Mod Log</a>.</p>', "pipeline")
+caught = [("Checks and build", "EPA Fire Suppression screening table", "It adds results in pounds to a total in metric tons without converting, overstating emissions 2.2 times. The inventory uses the material balance option instead."),
+ ("Checks and build", "Wood fuel unit", "The register said \"short tons\" where the EPA list expects \"short ton\", so the wood line would not have calculated; the unit was corrected."),
+ ("Checks and build", "A missing grid value", "The Central African Republic showed a grid intensity of zero in the source data; it is treated as missing and given the world average."),
+ ("Checks and build", "Uncertainty links", "Uncertainty lines pointed one row off in the gas table. They were fixed, and a check now counts broken links."),
+ ("Checks and build", "Protecting EPA text", "An annotation would have overwritten EPA instructions in the fire suppression sheet; it was moved to an empty cell."),
+ ("Robin's review", "Coal as a gift", "An early joke placeholder treated coal in stockings as a gift. Robin rejected it: Santa does not give coal. Every trace was removed from the calculations and the documents."),
+ ("Robin's review", "Cookies, milk and carrots", "Kept out of the inventory, with a firmer reason: they are gifts Santa does not order, choose or pay for."),
+ ("Robin's review", "Scope 3 screening", "Robin asked for a solid written reason for each of the six categories not counted; the weak ones (commuting, investments) were rewritten.")]
+body += section("What the checks and the review caught", table(["Caught by", "Issue", "What happened"], [[E(a), f"<b>{E(b)}</b>", E(c)] for a, b, c in caught]) + '<p class="note">Showing what went wrong is part of the method: a check that never fails proves little.</p>', "caught")
+body += section(f"The {len(ddel)} decisions delegated to Claude", '<p class="lead">Decided under Robin\'s delegation on 2026-12-02 and open for his review. The other inputs and decisions were agreed with him.</p>' + table(["ID", "Question", "Decision", "Value"], [[E(d["id"]), E(d["question"]), E(d["decision"]), E(" ".join(x for x in [d["value"], d["unit"]] if x))] for d in ddel], tid="tdd", filt="Search delegated decisions"), "delegated")
+body += section("What is still open", f"""<ul><li><b>Review of delegated values:</b> {ndel} inputs and {len(ddel)} decisions are marked Delegated until Robin reviews them.</li>
+<li><b>No external assurance:</b> the inventory has not been verified by a third party. The independent checks test the arithmetic and the method, not whether a fictional company's inputs are true.</li>
+<li><b>Judgment calls:</b> {len(jc)} calls where the standards leave room are written down on <a href="judgment.html">Judgment calls</a>, with the rule applied and the reason.</li>
+<li><b>Your input:</b> the repository is public. Challenges to any value, method or call are welcome as issues on <a href="{REPO}">GitHub</a>.</li></ul>""", "open")
+open(os.path.join(DOCS, "built.html"), "w", encoding="utf-8").write(page("built.html", "Who built it and how", "An expert and an AI built this inventory together. Here is who brought what, who decided what, how every number is made and checked, and what the checks caught.", body))
 
 # ------------------------------------------------------------------ reports
 REPORTS = [("report-inventory.html", "SCE_MSI_Inventory_BaseYear2026_v3.md", "Inventory report"), ("report-imp.html", "Santa_GHG_IMP_v2.md", "Inventory Management Plan"), ("report-netzero.html", "SCE_MSI_Memo_NetZero_v1.md", "Net zero decision memo")]
