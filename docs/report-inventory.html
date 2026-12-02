@@ -1,8 +1,8 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Santa Claus Enterprises Greenhouse Gas Inventory | Santa Claus Enterprises GHG Inventory 2026</title><link rel="stylesheet" href="assets/site.css"></head><body>
-<div class="lights" id="lights"><svg viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true" id="bulbs"><path d="M0 8 Q 50 30 100 8 T 200 8 T 300 8 T 400 8 T 500 8 T 600 8 T 700 8 T 800 8 T 900 8 T 1000 8 T 1100 8 T 1200 8" fill="none" stroke="#0b2a19" stroke-width="2"/></svg><button class="toggle" id="lt" aria-pressed="true">Lights: on</button></div><nav class="topnav" aria-label="Site"><div class="wrap"><a href="index.html">Overview</a><a href="scope1.html">Scope 1</a><a href="scope3.html">Scope 3</a><a href="countries.html">Countries</a><a href="methods.html">Methods</a><a href="decisions.html">Decisions and checks</a><a href="reports.html" aria-current="page">Reports</a><a href="https://github.com/rbndchsn/Santa_GHG" class="gh">GitHub</a></div></nav>
+<div class="lights" id="lights"><svg viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true" id="bulbs"><path d="M0 8 Q 50 30 100 8 T 200 8 T 300 8 T 400 8 T 500 8 T 600 8 T 700 8 T 800 8 T 900 8 T 1000 8 T 1100 8 T 1200 8" fill="none" stroke="#0b2a19" stroke-width="2"/></svg><button class="toggle" id="lt" aria-pressed="true">Lights: on</button></div><nav class="topnav" aria-label="Site"><div class="wrap"><button class="burger" aria-expanded="false" aria-controls="navlinks"><span></span><span></span><span></span><b>Menu</b></button><div class="navlinks" id="navlinks"><a href="index.html">Overview</a><a href="scope1.html">Scope 1</a><a href="scope2.html">Scope 2</a><a href="scope3.html">Scope 3</a><a href="countries.html">Countries</a><a href="report-imp.html">IMP</a><a href="methods.html">Methods</a><a href="decisions.html">Decisions and checks</a><a href="report-inventory.html" aria-current="page">Inventory report</a><a href="report-netzero.html">Net zero</a><a href="https://github.com/rbndchsn/Santa_GHG" class="gh">Source code</a></div></div></nav>
 <header class="band"><div class="snow"></div><div class="wrap"><span class="badge">Fictional company. Real accounting.</span><h1>Santa Claus Enterprises Greenhouse Gas Inventory</h1><p>Base year 2026, corporate inventory (Scope 1, 2 and 3)</p></div></header>
-<main class="wrap sub"><section><div class="report"><p class="note">version 3.0 | date 2026-12-02 | status complete; decisions of 2026-12-02 pending inventory lead review</p><h1>Read this first</h1>
+<main class="wrap sub"><section><div class="report"><p class="note">version 3.1 | date 2026-12-02 | status complete; decisions of 2026-12-02 pending inventory lead review</p><h1>Read this first</h1>
 <p>Santa Claus Enterprises is fictional. The accounting is not. Every rule applied here comes from the GHG Protocol Corporate Standard (1), the Scope 2 Guidance (2), the Scope 3 Standard and its Technical Guidance (3, 4), and every number is calculated in the US EPA Simplified GHG Emissions Calculator (5), extended with documented sheets for the sources the calculator does not cover. The activity data are invented but internally consistent: every coal ton, gallon, invoice and gift traces back to a written decision in the registers and reconciles with the rest of the model.</p>
 <p>All figures are metric tons of CO₂ equivalent (t CO₂e), gross, with IPCC AR5 100 year global warming potentials (6). Mt means million tonnes.</p>
 <h1>Headline results</h1>
@@ -32,12 +32,12 @@
 </tr>
 <tr>
 <td>Scope 3 (reported categories)</td>
-<td>31,372,198</td>
+<td>31,378,467</td>
 <td>66.1%</td>
 </tr>
 <tr>
 <td><strong>Gross total (Scope 1 + 2 + 3)</strong></td>
-<td><strong>47,429,170</strong></td>
+<td><strong>47,435,440</strong></td>
 <td><strong>100%</strong></td>
 </tr>
 <tr>
@@ -282,7 +282,7 @@
 </tr>
 <tr>
 <td>11 Use of products</td>
-<td>9,363,740</td>
+<td>9,370,010</td>
 <td>Average data by country: lifetime electricity of powered gifts x grid</td>
 <td>Reported</td>
 </tr>
@@ -312,7 +312,7 @@
 </tr>
 <tr>
 <td><strong>Total Scope 3</strong></td>
-<td><strong>31,372,198</strong></td>
+<td><strong>31,378,467</strong></td>
 <td></td>
 <td></td>
 </tr>
@@ -458,7 +458,7 @@
 <td>All 236 countries</td>
 <td>8,300</td>
 <td></td>
-<td>9,364</td>
+<td>9,370</td>
 <td>5,032</td>
 </tr>
 </tbody>
@@ -486,13 +486,13 @@
 </tr>
 <tr>
 <td>Scope 3</td>
-<td>31,372,198</td>
-<td>31,372,198</td>
+<td>31,378,467</td>
+<td>31,378,467</td>
 </tr>
 <tr>
 <td><strong>Gross total</strong></td>
-<td><strong>47,429,170</strong></td>
-<td><strong>45,827,772</strong></td>
+<td><strong>47,435,440</strong></td>
+<td><strong>45,834,042</strong></td>
 </tr>
 </tbody>
 </table>
@@ -578,6 +578,7 @@
 <li>Every value enters the workbook from a written register; nothing is typed by hand. The build stops on any missing or unapplied line.</li>
 <li>Every build is fully recalculated and checked: no placeholders, no formula errors, all procurement lines reconciled, fire suppression and material checks passing.</li>
 <li>Independent hand checks matched: stationary combustion (within 0.02%), mine methane, fleet, reindeer, fire suppression, SF₆, the full ledger recomputed from the EPA factor file, categories 12 and 14, and the equity share comparison.</li>
+<li><strong>Data correction.</strong> The grid dataset gives the Central African Republic 0 g CO₂e per kWh, which is impossible on a lifecycle basis; the value is treated as missing and replaced by the world average (category 11 +6,270 t).</li>
 <li><strong>Finding on the EPA tool.</strong> Table 3 (screening method) of the EPA Fire Suppression sheet sums results in pounds into a total in metric tons without converting pounds to kilograms, which overstates emissions 2.2 times. The inventory uses Option 2 (simplified material balance), which converts correctly. The EPA sheet was not modified.</li>
 </ul>
 <h1>Status of decisions</h1>

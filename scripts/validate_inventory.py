@@ -133,7 +133,7 @@ inv_c = {c["iso3"]: c for c in inv["countries"]}
 worst = 0.0
 for r in pg:
     gifts = float(r["population_2026"]) * g / pop
-    grid = float(r["grid_gco2e_per_kwh"]) if r["grid_gco2e_per_kwh"] else WORLD_GRID
+    grid = float(r["grid_gco2e_per_kwh"]) if r["grid_gco2e_per_kwh"] and float(r["grid_gco2e_per_kwh"]) > 0 else WORLD_GRID   # D-2.9-07
     a = gifts * R(CN, "Share of gifts that use electricity") * R(CN, "Electricity use per powered gift") * R(CN, "Powered gift lifetime") * grid / 1e6
     m = mix[r["iso3"]] or world
     b = gifts * (m[0] * kg[1] + m[1] * kg[2] + m[2] * kg[0]) / 1000

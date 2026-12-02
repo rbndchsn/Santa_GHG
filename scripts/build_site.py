@@ -71,11 +71,11 @@ def sv(sheet, param):
             return r["value"]
     raise KeyError(param)
 
-NAV = [("index.html", "Overview"), ("scope1.html", "Scope 1"), ("scope3.html", "Scope 3"), ("countries.html", "Countries"), ("methods.html", "Methods"),
-       ("decisions.html", "Decisions and checks"), ("reports.html", "Reports")]
+NAV = [("index.html", "Overview"), ("scope1.html", "Scope 1"), ("scope2.html", "Scope 2"), ("scope3.html", "Scope 3"), ("countries.html", "Countries"),
+       ("report-imp.html", "IMP"), ("methods.html", "Methods"), ("decisions.html", "Decisions and checks"), ("report-inventory.html", "Inventory report"), ("report-netzero.html", "Net zero")]
 def nav(active):
-    return '<nav class="topnav" aria-label="Site"><div class="wrap">' + "".join(
-        f'<a href="{h}"' + (' aria-current="page"' if h == active else "") + f'>{E(t)}</a>' for h, t in NAV) + f'<a href="{REPO}" class="gh">GitHub</a></div></nav>'
+    return '<nav class="topnav" aria-label="Site"><div class="wrap"><button class="burger" aria-expanded="false" aria-controls="navlinks"><span></span><span></span><span></span><b>Menu</b></button><div class="navlinks" id="navlinks">' + "".join(
+        f'<a href="{h}"' + (' aria-current="page"' if h == active else "") + f'>{E(t)}</a>' for h, t in NAV) + f'<a href="{REPO}" class="gh">Source code</a></div></div></nav>'
 
 LIGHTS = '''<div class="lights" id="lights"><svg viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true" id="bulbs"><path d="M0 8 Q 50 30 100 8 T 200 8 T 300 8 T 400 8 T 500 8 T 600 8 T 700 8 T 800 8 T 900 8 T 1000 8 T 1100 8 T 1200 8" fill="none" stroke="#0b2a19" stroke-width="2"/></svg><button class="toggle" id="lt" aria-pressed="true">Lights: on</button></div>'''
 FOOT = f'''<footer><div class="cane"></div><div class="wrap" style="padding-top:20px"><p><b>Santa Claus Enterprises is fictional.</b> No real company, person or brand is represented. Reindeer names come from the 1823 poem A Visit from St. Nicholas; all illustrations are original.</p>
@@ -101,6 +101,15 @@ css += '''
 .topnav a{font:600 14px "Trebuchet MS",sans-serif;color:var(--green-dk);text-decoration:none;padding:4px 0;border-bottom:3px solid transparent}
 .topnav a[aria-current=page]{border-bottom-color:var(--red);color:var(--red-dk)}
 .topnav a.gh{margin-left:auto;color:var(--ink2)}
+.navlinks{display:flex;flex-wrap:wrap;gap:4px 18px;width:100%;align-items:center}
+.burger{display:none;background:none;border:0;cursor:pointer;padding:6px 4px;align-items:center;gap:10px;font:600 15px "Trebuchet MS",sans-serif;color:var(--green-dk)}
+.burger span{display:block;width:22px;height:3px;background:var(--green-dk);border-radius:2px;margin:3px 0}
+.burger b{margin-left:8px}
+.burger{flex-direction:row}
+.burger span+span{margin-top:0}
+@media (max-width:980px){.burger{display:flex;flex-direction:column;align-items:flex-start}.burger b{position:absolute;left:52px;top:16px}.topnav .wrap{position:relative;display:block}.navlinks{display:none;flex-direction:column;align-items:flex-start;padding:8px 0}.navlinks.open{display:flex}.navlinks a{padding:8px 0;font-size:16px}.topnav a.gh{margin-left:0}}
+a.kpi{text-decoration:none;color:inherit;display:block;transition:transform .1s}a.kpi:hover{transform:translateY(-2px);box-shadow:0 4px 14px #0000002a}
+.kpi .go{font:600 12px "Trebuchet MS",sans-serif;color:var(--red-dk);margin-top:6px}
 header.band{background:radial-gradient(ellipse at 70% 20%,#245f40 0,var(--green-dk) 70%);color:#fff;padding:30px 0 34px;position:relative;overflow:hidden}
 header.band h1{font-size:clamp(28px,4vw,42px);margin:8px 0 8px}
 header.band p{color:#eef3ee;max-width:780px;font-size:17px;margin:0}
@@ -140,6 +149,7 @@ const b=document.getElementById('lt'),L=document.getElementById('lights');
 if(b&&L&&!b.dataset.bound){b.dataset.bound=1;const set=off=>{L.classList.toggle('off',off);b.textContent='Lights: '+(off?'off':'on');b.setAttribute('aria-pressed',String(!off));try{localStorage.setItem('sce-lights',off?'off':'on')}catch(e){}};
  let pref=null;try{pref=localStorage.getItem('sce-lights')}catch(e){}
  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||pref==='off')set(true);b.onclick=()=>set(!L.classList.contains('off'));}
+const bg=document.querySelector('.burger');if(bg){bg.addEventListener('click',()=>{const o=bg.getAttribute('aria-expanded')!=='true';bg.setAttribute('aria-expanded',String(o));document.getElementById('navlinks').classList.toggle('open',o);});}
 document.querySelectorAll('input.filter').forEach(inp=>{const t=document.getElementById(inp.dataset.filterFor);inp.addEventListener('input',()=>{const q=inp.value.toLowerCase();t.querySelectorAll('tbody tr').forEach(tr=>{tr.style.display=tr.textContent.toLowerCase().includes(q)?'':'none';});});});
 const parse=v=>{const n=parseFloat(v.replace(/[,%\s]/g,''));return isNaN(n)?null:n;};
 document.querySelectorAll('table.data').forEach(t=>{t.querySelectorAll('th').forEach((th,i)=>{let asc=true;th.title='Sort';th.addEventListener('click',()=>{const tb=t.tBodies[0];const rows=[...tb.rows];rows.sort((a,b)=>{const x=a.cells[i].textContent,y=b.cells[i].textContent;const nx=parse(x),ny=parse(y);const c=(nx!==null&&ny!==null)?nx-ny:x.localeCompare(y);return asc?c:-c;});asc=!asc;rows.forEach(r=>tb.appendChild(r));});});});
@@ -165,6 +175,15 @@ cards = '''<section id="explore"><h2>Explore the details</h2><p class="lead">Eve
 <a href="reports.html"><b>Reports</b><span>The inventory report, Santa Claus Enterprises' Inventory Management Plan and the net zero decision memo.</span></a></div></section>'''
 idx = idx.replace('''(function(){const s=$('bulbs');let h='';''', '''(function(){const s=$('bulbs');if(s.querySelector('.bulb'))return;let h='';''', 1)
 idx = idx.replace("</body>", '<script src="assets/site.js"></script></body>', 1)
+idx = idx.replace(""".map(k=>`<div class="kpi"><div class="lab">${k[0]}</div><div class="val">${k[1]}</div><div class="sub">${k[2]}</div></div>`).join('');""",
+ """.map((k,i)=>{const h=['scope1.html','scope2.html','scope3.html','#tree','countries.html'][i];return `<a class="kpi" href="${h}"><div class="lab">${k[0]}</div><div class="val">${k[1]}</div><div class="sub">${k[2]}</div><div class="go">${['See Scope 1 details','Why it is zero','See Scope 3 details','See the breakdown','By country'][i]} &rarr;</div></a>`;}).join('');""")
+idx = idx.replace("""orn.forEach(o=>{h+=`<line""", """const OL=['scope1.html','scope2.html','scope3.html'];orn.forEach((o,j)=>{h+=`<a href="${OL[j]}" aria-label="${o[2]} details"><line""").replace("""text-anchor="middle">${o[3]}</text>`;});""", """text-anchor="middle">${o[3]}</text></a>`;});""")
+idx = idx.replace('<h2>Scope 1: what Santa burns, mines and leaks</h2>', '<h2>Scope 1: what Santa burns, mines and leaks</h2><p><a href="scope1.html"><b>Open the full Scope 1 page &rarr;</b></a></p>')
+idx = idx.replace('<h2>Scope 2: zero, and here is why</h2>', '<h2>Scope 2: zero, and here is why</h2><p><a href="scope2.html"><b>Open the full Scope 2 page &rarr;</b></a></p>')
+idx = idx.replace('<h2>Scope 3: the value chain</h2>', '<h2>Scope 3: the value chain</h2><p><a href="scope3.html"><b>Open the full Scope 3 page and the ledger &rarr;</b></a></p>')
+idx = idx.replace("""<h2>Your country's share of Santa's footprint</h2>""", """<h2>Your country's share of Santa's footprint</h2><p><a href="countries.html"><b>All 236 countries with statistics and rankings &rarr;</b></a></p>""")
+idx = idx.replace('<h2>How the numbers were made and checked</h2>', '<h2>How the numbers were made and checked</h2><p><a href="report-imp.html"><b>Read the Inventory Management Plan &rarr;</b></a> &nbsp; <a href="decisions.html"><b>Decisions and the 45 checks &rarr;</b></a></p>')
+idx = idx.replace('<a href="reports.html"><b>Reports</b><span>Inventory report, Inventory Management Plan, net zero memo.</span></a>', '<a href="report-imp.html"><b>Inventory Management Plan</b><span>Santa Claus Enterprises\' IMP: boundary, methods, data management, QA, base year, roles, audit.</span></a><a href="report-inventory.html"><b>Inventory report</b><span>The full base year 2026 report with uncertainty.</span></a><a href="report-netzero.html"><b>Net zero memo</b><span>Can a coal mining toymaker commit to net zero?</span></a>')
 open(os.path.join(DOCS, "index.html"), "w", encoding="utf-8").write(idx)
 
 # ------------------------------------------------------------------ scope 1
@@ -201,6 +220,18 @@ body += section("6. Reindeer", f'''<p class="lead">Eight reindeer from A Visit f
 body += section("7. Scope 1 by entity", table(["Line", "Value", "Unit or note"], [[E(r["line"]), num(r["value"]), E(r["note"] or "")] for r in inv["equity_lines"]], numeric={1}) +
   '<p class="note">Entity lines feed the equity share comparison: partners keep 40% of North_Pole_2, 51% of North_Pole_3 and 50% of North_Pole_4.</p>', "entities")
 open(os.path.join(DOCS, "scope1.html"), "w", encoding="utf-8").write(page("scope1.html", "Scope 1: source by source", f"Direct emissions of {num(T['scope1'],0)} t CO₂e in 2026: every input, every formula result and the chain from activity to emissions.", body))
+
+# ------------------------------------------------------------------ scope 2
+imp_txt = open(P("reports", "Santa_GHG_IMP_v2.md"), encoding="utf-8").read()
+a = imp_txt.index("### Scope 2 indirect sources"); b = imp_txt.index("### Scope 3 indirect sources")
+s2md = imp_txt[a:b].replace("### Scope 2 indirect sources", "").replace("####", "###")
+eqrows = [[E(r["line"]), num(r["value"]), E(r["note"] or "")] for r in inv["equity_lines"]]
+body = section("The result", f'''<div class="cgrid"><div class="cstat"><b>0</b><span>t CO₂e, location based</span></div><div class="cstat"><b>0</b><span>t CO₂e, market based</span></div>
+<div class="cstat"><b>{num(dr["plant_rate_t_per_mwh"])}</b><span>t CO₂e per MWh, internal supply from North_Pole_2 (plant average)</span></div><div class="cstat"><b>{num(inv["equity_share"]["scope2"],0)}</b><span>t CO₂e Scope 2 under the equity share approach</span></div></div>
+<p class="lead" style="margin-top:14px">There is no grid at 90° North. All electricity and heat the group uses is produced inside the boundary, by the coal and geothermal plant of North_Pole_2 and the boilers of North_Pole_1, so it is Scope 1. No electricity, heat, steam or cooling is bought anywhere, including at the drop off port, where cargo moves straight from ship to icebreaker. No certificates or power purchase agreements exist.</p>''')
+body += section("Why ownership changes the answer", f'''<p class="lead">Under operational control Santa reports 100% of the power station. Under equity share he reports only his 60%; the workshop and the data center then buy electricity from the 40% owned by the Mrs. Claus Family Trust, and that purchase becomes Scope 2 at the plant average rate.</p>{table(["Line", "Value", "Unit or note"], eqrows, numeric={1})}''')
+body += section("Scope 2 policy (from the Inventory Management Plan)", '<div class="report">' + markdown.markdown(s2md, extensions=["tables", "sane_lists"]) + '</div>')
+open(os.path.join(DOCS, "scope2.html"), "w", encoding="utf-8").write(page("scope2.html", "Scope 2: zero, and why", "Off grid at the Pole: how self generation, the direct line rule, equity share and contractual instruments were handled.", body))
 
 # ------------------------------------------------------------------ scope 3
 s3rows = [[str(c["category"]), E(c["name"]), E(c["status"]), E(c["basis"]), num(c["tco2e"], 0), f'{100*c["tco2e"]/T["scope3"]:.1f}%' if c["tco2e"] else "", E(c["method"] or "")] for c in inv["scope3"]]
@@ -335,7 +366,7 @@ for slug, fn, label in REPORTS:
     htmlbody = markdown.markdown(bodymd, extensions=["tables", "sane_lists"])
     info = " | ".join(f"{k} {E(meta.get(k, ''))}" for k in ["version", "date", "status"] if meta.get(k))
     content = f'<section><div class="report"><p class="note">{info}</p>{htmlbody}</div></section>'
-    open(os.path.join(DOCS, slug), "w", encoding="utf-8").write(page("reports.html", meta.get("title", label), E(meta.get("subtitle", "")), content))
+    open(os.path.join(DOCS, slug), "w", encoding="utf-8").write(page(slug, meta.get("title", label), E(meta.get("subtitle", "")), content))
     cards.append(f'<a href="{slug}"><b>{E(meta.get("title", label))}</b><span>{E(meta.get("subtitle", ""))}. {info}</span></a>')
 open(os.path.join(DOCS, "reports.html"), "w", encoding="utf-8").write(page("reports.html", "Reports", "The documents behind the inventory, rendered from the markdown files in the repository.", '<section><div class="cards">' + "".join(cards) + "</div></section>"))
 open(os.path.join(DOCS, ".nojekyll"), "w").close()

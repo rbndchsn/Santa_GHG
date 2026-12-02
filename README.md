@@ -17,8 +17,8 @@ The first corporate greenhouse gas inventory of Santa Claus Enterprises, base ye
 |---|---|
 | Scope 1 | 16,056,973 |
 | Scope 2 | 0 |
-| Scope 3 | 31,372,198 |
-| Gross total | 47,429,170 |
+| Scope 3 | 31,378,467 |
+| Gross total | 47,435,440 |
 
 # Repository
 
@@ -26,7 +26,7 @@ The first corporate greenhouse gas inventory of Santa Claus Enterprises, base ye
 |---|---|
 | docs/ | The web page (GitHub Pages), generated from data/ |
 | data/ | Published figures: inventory.json, scope1.csv, scope3.csv, countries.csv, ledger.csv (171 fictional invoices), herd.csv, validation.json |
-| workbook/ | The extended EPA calculator (SCE_MSI_Calculator_EPAExtended_v12.xlsm, with the SCE Mod Log) and the unmodified EPA original |
+| workbook/ | The extended EPA calculator (SCE_MSI_Calculator_EPAExtended_v13.xlsm, with the SCE Mod Log) and the unmodified EPA original |
 | registers/ | Every decision: inputs, EPA cells entered, EPA sheet coverage, decision log |
 | scripts/ | Build, recalculation, export, independent validation, page build |
 | reports/ | Inventory report, Inventory Management Plan, net zero memo |
@@ -35,7 +35,7 @@ The first corporate greenhouse gas inventory of Santa Claus Enterprises, base ye
 # Reproduce
 
 ```
-python3 scripts/build_epa_extended_v12.py workbook/calculator_tool.xlsm workbook/rebuilt.xlsm emission_factor_V1/SupplyChainGHGEmissionFactors_v1.3.0_NAICS_CO2e_USD2022.csv registers country_data_V1
+python3 scripts/build_epa_extended_v13.py workbook/calculator_tool.xlsm workbook/rebuilt.xlsm emission_factor_V1/SupplyChainGHGEmissionFactors_v1.3.0_NAICS_CO2e_USD2022.csv registers country_data_V1
 libreoffice-python scripts/recalc_libreoffice.py workbook/rebuilt.xlsm rebuilt_recalc.xlsx
 python3 scripts/export_data.py rebuilt_recalc.xlsx workbook/rebuilt.xlsm registers data
 python3 scripts/validate_inventory.py --write

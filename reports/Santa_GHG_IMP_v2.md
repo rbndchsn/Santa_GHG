@@ -3,16 +3,16 @@ title: Santa Claus Enterprises Greenhouse Gas Inventory Management Plan
 subtitle: Corporate GHG inventory, base year 2026
 author: Robin Duchesneau
 date: 2026-12-02
-version: 4.1
+version: 4.2
 status: draft for the 2026 base year cycle
-source_files: Santa_GHG_IMP_v1.md, brainstorming.md, planning_v3.md, SCE_MSI_Calculator_EPAExtended_v12.xlsm, registers/
+source_files: Santa_GHG_IMP_v1.md, brainstorming.md, planning_v3.md, SCE_MSI_Calculator_EPAExtended_v13.xlsm, registers/
 ---
 
 # Version information
 
 | Item | Value |
 |---|---|
-| IMP version | 4.1 |
+| IMP version | 4.2 |
 | Date | 2026-12-02 |
 | Scope of this plan | Corporate GHG inventory of Santa Claus Enterprises and its subsidiaries North_Pole_1 LLC to North_Pole_8 LLC |
 | Structure | US EPA Inventory Management Plan guidance and checklist (1, 2) |
@@ -225,7 +225,7 @@ Calculations are performed in the EPA Simplified GHG Emissions Calculator, exten
 | Reindeer | Enteric CH₄ 19.9 kg per head per year (Finland national inventory factor for reindeer, IPCC Emission Factor Database); manure CH₄ 0.22 kg per head per year (IPCC deer default, no reindeer default); manure N₂O: 0.23 kg N per 1,000 kg live weight per day (IPCC, reindeer), 100 kg live weight, 0.005 kg N₂O-N per kg N (solid storage) | (8, 17) |
 | Spend based factors | 1,016 commodities, kg CO₂e per 2022 USD, purchaser price, with margins | (9) |
 | Price deflator | CPI-U 2022 annual average divided by CPI-U 2026 average: 0.8795. Updated with the full 2026 average when published | (14) |
-| Grid emission factors | Lifecycle g CO₂e/kWh by country, latest available year; world average for countries without data | (11) |
+| Grid emission factors | Lifecycle g CO₂e/kWh by country, latest available year; world average for countries without data and for values of zero, which are not valid (Central African Republic) | (11) |
 | Waste treatment mix | Share of municipal solid waste by treatment route, by country | (12) |
 | Fire suppression | HFC-227ea GWP 3,350, CO₂ 1; design quantity 0.55 kg per m³ (7% at 20°C); recharge 3.5% a year | (6, 18) |
 | SF₆ | GWP 23,500; leak rate 1% a year (standard rate for older equipment) | (13, 19) |
@@ -448,6 +448,7 @@ To be determined.
 |---|---|---|
 | 1.0 | 2026-12-02 | First draft on the EPA checklist |
 | 1.1 | 2026-12-02 | Status labels added after audit |
+| 4.2 | 2026-12-02 | Zero grid value rejected (Central African Republic, D-2.9-07); workbook v13; gross total 47,435,440 t CO₂e; full web site with Scope 1, Scope 3, countries, methods, decisions and reports pages |
 | 4.1 | 2026-12-02 | Steps 3 to 5: data export, independent validation (45 checks pass), public web page and repository, net zero memo; publication section added |
 | 4.0 | 2026-12-02 | Sessions 2.6 to 2.10 closed: HFC-227ea and CO₂ fire suppression (EPA Option 2; Table 3 unit issue recorded), SF₆, wood fireplaces; Scope 2 confirmed zero; accounts payable ledger rebuilt from the procurement requirement in USD with reconciliation; categories 11, 12 and 14 methods and parameters; equity share comparison; previous open items closed, new open items listed; independent checks recorded |
 | 3.5 | 2026-12-02 | Session 2.5 closed: eight named reindeer, reindeer specific enteric factor, manure CH₄ and N₂O; independent check recorded |

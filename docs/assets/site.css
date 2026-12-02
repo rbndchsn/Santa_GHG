@@ -90,6 +90,15 @@ footer a{color:#ffe08a}
 .topnav a{font:600 14px "Trebuchet MS",sans-serif;color:var(--green-dk);text-decoration:none;padding:4px 0;border-bottom:3px solid transparent}
 .topnav a[aria-current=page]{border-bottom-color:var(--red);color:var(--red-dk)}
 .topnav a.gh{margin-left:auto;color:var(--ink2)}
+.navlinks{display:flex;flex-wrap:wrap;gap:4px 18px;width:100%;align-items:center}
+.burger{display:none;background:none;border:0;cursor:pointer;padding:6px 4px;align-items:center;gap:10px;font:600 15px "Trebuchet MS",sans-serif;color:var(--green-dk)}
+.burger span{display:block;width:22px;height:3px;background:var(--green-dk);border-radius:2px;margin:3px 0}
+.burger b{margin-left:8px}
+.burger{flex-direction:row}
+.burger span+span{margin-top:0}
+@media (max-width:980px){.burger{display:flex;flex-direction:column;align-items:flex-start}.burger b{position:absolute;left:52px;top:16px}.topnav .wrap{position:relative;display:block}.navlinks{display:none;flex-direction:column;align-items:flex-start;padding:8px 0}.navlinks.open{display:flex}.navlinks a{padding:8px 0;font-size:16px}.topnav a.gh{margin-left:0}}
+a.kpi{text-decoration:none;color:inherit;display:block;transition:transform .1s}a.kpi:hover{transform:translateY(-2px);box-shadow:0 4px 14px #0000002a}
+.kpi .go{font:600 12px "Trebuchet MS",sans-serif;color:var(--red-dk);margin-top:6px}
 header.band{background:radial-gradient(ellipse at 70% 20%,#245f40 0,var(--green-dk) 70%);color:#fff;padding:30px 0 34px;position:relative;overflow:hidden}
 header.band h1{font-size:clamp(28px,4vw,42px);margin:8px 0 8px}
 header.band p{color:#eef3ee;max-width:780px;font-size:17px;margin:0}

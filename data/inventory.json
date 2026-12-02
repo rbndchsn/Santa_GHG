@@ -13,17 +13,17 @@
    "GHG Protocol Scope 3 Standard"
   ],
   "calculator": "US EPA Simplified GHG Emissions Calculator (September 2024), extended",
-  "workbook": "SCE_MSI_Calculator_EPAExtended_v12.xlsm",
-  "workbook_sha256": "a833edc6cb18edee009ed432e1850d033de26f3c4167dc865d5e09e6c9465db5",
-  "exported_utc": "2026-12-02T11:10:13Z",
+  "workbook": "SCE_MSI_Calculator_EPAExtended_v13.xlsm",
+  "workbook_sha256": "f4d044f31f55ff856506127d8c0bbfac27074b48dbf25b236c1637efde4c01f4",
+  "exported_utc": "2026-12-02T11:15:46Z",
   "inventory_status": "Complete: no placeholders, all checks pass"
  },
  "totals": {
   "scope1": 16056972.651127,
   "scope2_location": 0,
   "scope2_market": 0,
-  "scope3": 31372197.5353882,
-  "gross": 47429170.1865152,
+  "scope3": 31378467.4469675,
+  "gross": 47435440.0980945,
   "biogenic_co2_memo": 85075,
   "offsets_memo": 0,
   "gifts": 8300000000
@@ -243,14 +243,14 @@
    "name": "Use of sold products",
    "status": "Relevant, reported",
    "basis": "Santa is the producer; gifts that use power, by country (Session 2.9)",
-   "tco2e": 9363739.91354549,
+   "tco2e": 9370009.8251248,
    "method": "Average data (lifetime electricity x country grid)",
    "lines": [
     {
      "source": "Use of gifts that use power (by country)",
      "activity": 1660000000,
      "unit": "powered gifts",
-     "tco2e": 9363739.91354549,
+     "tco2e": 9370009.8251248,
      "data_quality": "Average data (lifetime electricity x country grid)"
     },
     {
@@ -318,8 +318,8 @@
  "equity_share": {
   "scope1": 11409037.206949,
   "scope2": 3046537.48803586,
-  "scope3": 31372197.5353882,
-  "gross": 45827772.2303731,
+  "scope3": 31378467.4469675,
+  "gross": 45834042.1419524,
   "difference_vs_operational": -1601397.95614217
  },
  "entities": [
@@ -1380,13 +1380,13 @@
    "country": "Central African Republic",
    "population": 5698990,
    "gifts": 5700458.56999366,
-   "grid_g_per_kwh": 0,
-   "grid_source": "Ember lifecycle 2023",
+   "grid_g_per_kwh": 458.29,
+   "grid_source": "World average (source value 0 rejected)",
    "waste_data": false,
    "share_landfill_other": 0.740588230619294,
    "share_combustion": 0.189068853726563,
    "share_recycling": 0.0703429156541436,
-   "cat11_tco2e": 0,
+   "cat11_tco2e": 6269.91157930175,
    "cat12_tco2e": 3456.02601142436,
    "epr": ""
   },
@@ -5926,7 +5926,7 @@
    },
    {
     "parameter": "Category 11, use of powered gifts",
-    "value": 9363739.91354549,
+    "value": 9370009.8251248,
     "unit": "t CO2e",
     "status": "Calculated",
     "data_quality": "",
@@ -6761,7 +6761,7 @@
    "Sheet or part": "Whole workbook",
    "What was added or changed": "Copy of EPA calculator_tool.xlsm (September 2024). Every version (SCE_MSI_Calculator_EPAExtended_vN.xlsm) is rebuilt from the EPA original by the build script; current version in planning_v3.md. Original EPA file kept unchanged",
    "Why (EPA calculator gap)": "Keep the EPA original as the reference",
-   "Method and source": "Package level XML edit (scripts/build_epa_extended_v12.py); EPA macros, ActiveX controls and validation lists untouched",
+   "Method and source": "Package level XML edit (scripts/build_epa_extended_v13.py); EPA macros, ActiveX controls and validation lists untouched",
    "Inputs": null,
    "Outputs feed into": null,
    "GHG Protocol note": null,
@@ -7169,6 +7169,19 @@
    "Outputs feed into": null,
    "GHG Protocol note": "Accuracy principle",
    "Status": "Done"
+  },
+  {
+   "Mod ID": "M32",
+   "Date": "2026-12-02",
+   "Type": "Data rule",
+   "Sheet or part": "SCE Countries column E",
+   "What was added or changed": "A grid intensity of zero in the source data (Central African Republic, 2023) is treated as missing and gap filled with the world average",
+   "Why (EPA calculator gap)": "A lifecycle intensity of zero is not physically possible",
+   "Method and source": "D-2.9-07",
+   "Inputs": "Country data file",
+   "Outputs feed into": "SCE Countries category 11",
+   "GHG Protocol note": "Accuracy principle",
+   "Status": "Done"
   }
  ],
  "epa_coverage": [
@@ -7403,19 +7416,19 @@
   {
    "scope": "Scope 3",
    "line": "SCE supplement, reported",
-   "value": 31372197.5353882,
+   "value": 31378467.4469675,
    "note": "Categories 1 to 6, 11, 12, 14"
   },
   {
    "scope": "Scope 3",
    "line": "Total Scope 3",
-   "value": 31372197.5353882,
+   "value": 31378467.4469675,
    "note": null
   },
   {
    "scope": "Total",
    "line": "Gross total (Scope 1 + Scope 2 location based + Scope 3)",
-   "value": 47429170.1865152,
+   "value": 47435440.0980945,
    "note": "Gross. Offsets are never netted"
   },
   {
@@ -7519,13 +7532,13 @@
   {
    "scope": "Scope 3",
    "line": "Scope 3, equity share",
-   "value": 31372197.5353882,
+   "value": 31378467.4469675,
    "note": "Kept equal to operational control (simplification)"
   },
   {
    "scope": "Total",
    "line": "Gross total, equity share",
-   "value": 45827772.2303731,
+   "value": 45834042.1419524,
    "note": null
   },
   {

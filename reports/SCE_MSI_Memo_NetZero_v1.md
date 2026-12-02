@@ -28,11 +28,11 @@ Concretely:
 | of which coal mine methane | 1,877,824 | 4.0% |
 | of which fleet | 1,482,891 | 3.1% |
 | Scope 2 | 0 | 0.0% |
-| Scope 3 | 31,372,198 | 66.1% |
+| Scope 3 | 31,378,467 | 66.1% |
 | of which category 1 (purchases) | 15,086,839 | 31.8% |
-| of which category 11 (use of powered gifts) | 9,363,740 | 19.7% |
+| of which category 11 (use of powered gifts) | 9,370,010 | 19.7% |
 | of which category 12 (end of life) | 5,032,054 | 10.6% |
-| **Gross total** | **47,429,170** | **100%** |
+| **Gross total** | **47,435,440** | **100%** |
 
 Coal and everything attached to it (combustion, mine methane, mining equipment, the mine's fire suppression) is about 14.5 Mt, or 91% of Scope 1.
 

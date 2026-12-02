@@ -262,8 +262,8 @@
   {
    "pass": true,
    "check": "Scope 3 category 11 (236 countries)",
-   "independent": 9363739.913545491,
-   "reported": 9363739.91354549,
+   "independent": 9370009.825124793,
+   "reported": 9370009.8251248,
    "tolerance": 0.0001,
    "note": ""
   },
@@ -302,16 +302,16 @@
   {
    "pass": true,
    "check": "Scope 3 total = sum of categories",
-   "independent": 31372197.535388164,
-   "reported": 31372197.5353882,
+   "independent": 31378467.446967475,
+   "reported": 31378467.4469675,
    "tolerance": 1e-09,
    "note": ""
   },
   {
    "pass": true,
    "check": "Gross = Scope 1 + Scope 2 location + Scope 3",
-   "independent": 47429170.1865152,
-   "reported": 47429170.1865152,
+   "independent": 47435440.0980945,
+   "reported": 47435440.0980945,
    "tolerance": 1e-09,
    "note": ""
   },

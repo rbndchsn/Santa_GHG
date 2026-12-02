@@ -3,9 +3,9 @@ title: Santa Claus Enterprises Greenhouse Gas Inventory
 subtitle: Base year 2026, corporate inventory (Scope 1, 2 and 3)
 author: Robin Duchesneau
 date: 2026-12-02
-version: 3.0
+version: 3.1
 status: complete; decisions of 2026-12-02 pending inventory lead review
-source_files: ghg_estimation_tool/SCE_MSI_Calculator_EPAExtended_v12.xlsm, Santa_GHG_IMP_v2.md (version 4.0), registers/SCE_MSI_Register_DecisionLog_v1.csv
+source_files: ghg_estimation_tool/SCE_MSI_Calculator_EPAExtended_v13.xlsm, Santa_GHG_IMP_v2.md (version 4.0), registers/SCE_MSI_Register_DecisionLog_v1.csv
 ---
 
 # Read this first
@@ -21,8 +21,8 @@ All figures are metric tons of CO₂ equivalent (t CO₂e), gross, with IPCC AR5
 | Scope 1 | 16,056,973 | 33.9% |
 | Scope 2, location based | 0 | 0.0% |
 | Scope 2, market based | 0 | 0.0% |
-| Scope 3 (reported categories) | 31,372,198 | 66.1% |
-| **Gross total (Scope 1 + 2 + 3)** | **47,429,170** | **100%** |
+| Scope 3 (reported categories) | 31,378,467 | 66.1% |
+| **Gross total (Scope 1 + 2 + 3)** | **47,435,440** | **100%** |
 | Memo: biogenic CO₂ (wood fireplaces) | 85,075 | Outside the scopes |
 | Memo: offsets purchased | 0 | Never deducted |
 
@@ -91,12 +91,12 @@ Zero under both methods. There is no grid at 90° North, and the group buys no e
 | 8 Upstream leased assets | | Leased aircraft are operated by the group (Scope 1) | Not applicable |
 | 9 Downstream transportation | | Delivery by the group's own sleigh (Scope 1) | Not applicable |
 | 10 Processing of sold products | | Gifts are finished products | Not applicable |
-| 11 Use of products | 9,363,740 | Average data by country: lifetime electricity of powered gifts x grid | Reported |
+| 11 Use of products | 9,370,010 | Average data by country: lifetime electricity of powered gifts x grid | Reported |
 | 12 End of life treatment | 5,032,054 | Average data by country: material mass x treatment mix x EPA WARM based factors | Reported |
 | 13 Downstream leased assets | | None | Not applicable |
 | 14 Franchises | 29,414 | Average data: energy per mall Santa grotto | Reported |
 | 15 Investments | | All entities consolidated | Not relevant |
-| **Total Scope 3** | **31,372,198** | | |
+| **Total Scope 3** | **31,378,467** | | |
 
 Santa does not sell the gifts, yet categories 11 and 12 are reported: the group is the producer, and the use and disposal of what it makes are part of its value chain (3).
 
@@ -133,7 +133,7 @@ Gifts follow population (UN World Population Prospects 2024 (12)). Category 11 a
 | Philippines | 118 | 588 | 166 | 62 |
 | Russia | 143 | 450 | 155 | 74 |
 | Japan | 122 | 477 | 140 | 110 |
-| All 236 countries | 8,300 | | 9,364 | 5,032 |
+| All 236 countries | 8,300 | | 9,370 | 5,032 |
 
 End of life ranges from 0.37 to 1.06 kg CO₂e per gift depending on how a country treats its waste. Countries that burn more waste score higher, because plastics and synthetic textiles release fossil CO₂ when burned. 144 countries, receiving 91% of the gifts, have an Extended Producer Responsibility scheme; the same country data serve Santa's separate EPR reporting.
 
@@ -143,8 +143,8 @@ End of life ranges from 0.37 to 1.06 kg CO₂e per gift depending on how a count
 |---|---|---|
 | Scope 1 | 16,056,973 | 11,409,037 |
 | Scope 2 | 0 | 3,046,537 |
-| Scope 3 | 31,372,198 | 31,372,198 |
-| **Gross total** | **47,429,170** | **45,827,772** |
+| Scope 3 | 31,378,467 | 31,378,467 |
+| **Gross total** | **47,435,440** | **45,834,042** |
 
 Under equity share, the partners keep their shares of the power station (40%), the mine (51%) and the data center (50%). Scope 2 appears because the workshop and the data center then buy electricity from the 40% of the power station that belongs to the Mrs. Claus Family Trust. Scope 3 is kept equal to operational control for simplicity.
 
@@ -177,6 +177,7 @@ The uncertainty ranges are qualitative judgments, not statistical results; no Mo
 - Every value enters the workbook from a written register; nothing is typed by hand. The build stops on any missing or unapplied line.
 - Every build is fully recalculated and checked: no placeholders, no formula errors, all procurement lines reconciled, fire suppression and material checks passing.
 - Independent hand checks matched: stationary combustion (within 0.02%), mine methane, fleet, reindeer, fire suppression, SF₆, the full ledger recomputed from the EPA factor file, categories 12 and 14, and the equity share comparison.
+- **Data correction.** The grid dataset gives the Central African Republic 0 g CO₂e per kWh, which is impossible on a lifecycle basis; the value is treated as missing and replaced by the world average (category 11 +6,270 t).
 - **Finding on the EPA tool.** Table 3 (screening method) of the EPA Fire Suppression sheet sums results in pounds into a total in metric tons without converting pounds to kilograms, which overstates emissions 2.2 times. The inventory uses Option 2 (simplified material balance), which converts correctly. The EPA sheet was not modified.
 
 # Status of decisions

@@ -2,7 +2,7 @@
 
 Edits the .xlsm package at the XML level so EPA macros, ActiveX controls and
 data validation lists are preserved byte for byte. Usage:
-    python3 build_epa_extended_v12.py <source.xlsm> <target.xlsm> <EPA CO2e factors CSV> <registers folder> <country data folder>
+    python3 build_epa_extended_v13.py <source.xlsm> <target.xlsm> <EPA CO2e factors CSV> <registers folder> <country data folder>
 
 Decisions are read from the registers folder:
   SCE_MSI_Register_Inputs_v1.csv         every input value, status and note of the SCE sheets
@@ -512,8 +512,10 @@ for k, r in enumerate(pg):
     rn = C_FIRST + k
     w = wd.get(r["iso3"], {})
     grid = _f(r["grid_gco2e_per_kwh"])
+    if grid == 0:
+        grid = None   # D-2.9-07: a lifecycle intensity of zero is not valid; treated as missing
     rec = [(r["iso3"], "text"), (r["country"], "text"), (int(float(r["population_2026"])), "in_n"), ("=C%d*%s!$B$5/SUM(%s)" % (rn, AD, CR("C")), "c_n"),
-           (grid, "in_d"), ('=IF(E%d="",$B$8,E%d)' % (rn, rn), "c_d"), (("Ember lifecycle " + r["grid_year"]) if grid is not None else "World average (gap fill)", "text")]
+           (grid, "in_d"), ('=IF(E%d="",$B$8,E%d)' % (rn, rn), "c_d"), (("Ember lifecycle " + r["grid_year"]) if grid is not None else ("World average (source value 0 rejected)" if r["grid_gco2e_per_kwh"] in ("0", "0.0") else "World average (gap fill)"), "text")]
     rec += [(_f(w.get(c)), "in_g") for c in WCOLS]
     rec += [("=SUM(H{0}:M{0})+P{0}+SUM(R{0}:T{0})".format(rn), "c_g"), ("=O{0}+Q{0}".format(rn), "c_g"), ("=N%d" % rn, "c_g"), ("=U{0}+V{0}+W{0}".format(rn), "c_g"),
             ("=IF(X%d>0,1,0)" % rn, "c_g"), ("=IF(Y{0}=1,U{0}/X{0},$B$9)".format(rn), "c_p"), ("=IF(Y{0}=1,V{0}/X{0},$B$10)".format(rn), "c_p"), ("=IF(Y{0}=1,W{0}/X{0},$B$11)".format(rn), "c_p"),
@@ -683,7 +685,7 @@ sh_cs = (rows, [12, 66, 30, 70])
 # ---------- SCE Mod Log ----------
 log_hdr = ["Mod ID", "Date", "Type", "Sheet or part", "What was added or changed", "Why (EPA calculator gap)", "Method and source", "Inputs", "Outputs feed into", "GHG Protocol note", "Status"]
 log = [
- ["M00", DATE, "File", "Whole workbook", "Copy of EPA calculator_tool.xlsm (September 2024). Every version (SCE_MSI_Calculator_EPAExtended_vN.xlsm) is rebuilt from the EPA original by the build script; current version in planning_v3.md. Original EPA file kept unchanged", "Keep the EPA original as the reference", "Package level XML edit (scripts/build_epa_extended_v12.py); EPA macros, ActiveX controls and validation lists untouched", "", "", "", "Done"],
+ ["M00", DATE, "File", "Whole workbook", "Copy of EPA calculator_tool.xlsm (September 2024). Every version (SCE_MSI_Calculator_EPAExtended_vN.xlsm) is rebuilt from the EPA original by the build script; current version in planning_v3.md. Original EPA file kept unchanged", "Keep the EPA original as the reference", "Package level XML edit (scripts/build_epa_extended_v13.py); EPA macros, ActiveX controls and validation lists untouched", "", "", "", "Done"],
  ["M01", DATE, "Workbook setting", "workbook.xml calcPr", "Set fullCalcOnLoad so Excel recalculates all formulas when the file opens", "New SCE sheets are written without cached values", "Workbook calculation property", "", "All sheets", "", "Done"],
  ["M02", DATE, "New sheet", "SCE Mod Log", "This log", "Document every change to the EPA tool", "", "", "", "", "Done"],
  ["M03", DATE, "New sheet", "SCE Activity Data", "Activity drivers: gifts, elves, electricity, data center, heat, efficiencies, geothermal share, coal energy and tonnage, stocking coal", "EPA tool takes final fuel quantities only; Santa's coal is derived from energy demand", "Bottom up energy model; links EPA Heat Content D15", "Orange cells", "EPA Stationary Combustion F16 and F17 (linked to B31 and B32), SCE Coal Mine Methane, SCE Scope 3 Supplement", "Supports completeness and transparency", "Done; placeholders flagged"],
@@ -714,6 +716,7 @@ log = [
  ["M29", "2026-12-02", "New sheets", "SCE Countries; SCE Franchises; SCE Scope 3 Supplement rows 11 to 13", "Category 11 (lifetime electricity of powered gifts x country grid) and category 12 (gift, packaging and wrapping mass x country treatment mix x EPA WARM based factors) for 236 countries with gap fill rules; category 14 average data for licensed mall Santas", "Session 2.9", "UN WPP 2024, Ember via OWID, World Bank What a Waste, EPA Emission Factors rows 303 to 339", "Country data files (SHA-256 in country_data_V1.md)", "SCE Scope 3 Supplement I11 to I13", "Scope 3 categories 11, 12 and 14", "Done"],
  ["M30", "2026-12-02", "Sheet change", "SCE Consolidated Summary", "SF6 line in Scope 1; checks for reconciliation and internal checks; count of delegated inputs; equity share comparison (rows 26 to 37)", "Session 2.10", "GHG Protocol Corporate Standard, Chapter 3", "", "Inventory v3 and web page", "Operational control reported; equity share shown for comparison", "Done"],
  ["M31", "2026-12-02", "Convention", "EPA Fire Suppression Table 3", "Table 3 (screening) not used: F115 adds SUM(F69:F104), which is in lb, to kg values before dividing by 1,000, overstating results by a factor of 2.2. Option 2 used instead. EPA sheet not modified", "EPA tool unit issue found in Session 2.6", "", "", "", "Accuracy principle", "Done"],
+ ["M32", "2026-12-02", "Data rule", "SCE Countries column E", "A grid intensity of zero in the source data (Central African Republic, 2023) is treated as missing and gap filled with the world average", "A lifecycle intensity of zero is not physically possible", "D-2.9-07", "Country data file", "SCE Countries category 11", "Accuracy principle", "Done"],
  ["M10", DATE, "Check", "SCE Consolidated Summary", "Launch gate: count of placeholders in reported lines (C18) and inventory status (C19)", "Prevent publishing proof of concept values", "COUNTIF over Status columns", "Status columns", "Launch decision (December 14)", "", "Done"],
 ]
 rows = [(1, [(1, "SCE Mod Log", "title")]),

@@ -9,7 +9,7 @@ category,name,status,basis,tco2e,method
 8,Upstream leased assets,Not applicable,"Leased aircraft are operated by Santa, so Scope 1 under operational control",0.0,
 9,Downstream transportation and distribution,Not applicable,"Delivery by Santa's owned sleigh: reindeer methane in Scope 1, feed in category 1",0.0,
 10,Processing of sold products,Not applicable,Gifts are finished products,0.0,
-11,Use of sold products,"Relevant, reported","Santa is the producer; gifts that use power, by country (Session 2.9)",9363739.91354549,Average data (lifetime electricity x country grid)
+11,Use of sold products,"Relevant, reported","Santa is the producer; gifts that use power, by country (Session 2.9)",9370009.8251248,Average data (lifetime electricity x country grid)
 12,End of life treatment of sold products,"Relevant, reported","Gifts, packaging and wrapping, by country waste treatment mix (Session 2.9)",5032054.09575569,"Average data (country waste mix, EPA WARM based factors)"
 13,Downstream leased assets,Not applicable,No assets leased out,0.0,
 14,Franchises,"Relevant, reported",Mall Santas licensed by North_Pole_8 (Session 2.9),29414.498630137,Average data (energy per grotto)
