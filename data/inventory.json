@@ -15,7 +15,7 @@
   "calculator": "US EPA Simplified GHG Emissions Calculator (September 2024), extended",
   "workbook": "SCE_MSI_Calculator_EPAExtended_v12.xlsm",
   "workbook_sha256": "a833edc6cb18edee009ed432e1850d033de26f3c4167dc865d5e09e6c9465db5",
-  "exported_utc": "2026-12-02T08:28:01Z",
+  "exported_utc": "2026-12-02T11:10:13Z",
   "inventory_status": "Complete: no placeholders, all checks pass"
  },
  "totals": {
@@ -4404,6 +4404,3135 @@
    "cat11_tco2e": 15924.2666058783,
    "cat12_tco2e": 10475.1816750904,
    "epr": "Yes"
+  }
+ ],
+ "sheets": {
+  "SCE Activity Data": [
+   {
+    "parameter": "Gifts per year",
+    "value": 8300000000,
+    "unit": "gifts",
+    "status": "Agreed",
+    "data_quality": "Published statistic",
+    "note": "One gift per human (agreed 2026-12-01). UN World Population Prospects 2024, medium variant, mid 2026"
+   },
+   {
+    "parameter": "Gifts per elf hour",
+    "value": 1,
+    "unit": "gifts/elf hour",
+    "status": "Agreed",
+    "data_quality": "Specification",
+    "note": "Agreed 2026-12-02: handcrafted with coal powered machinery"
+   },
+   {
+    "parameter": "Working hours per elf per year",
+    "value": 2000,
+    "unit": "hours",
+    "status": "Agreed",
+    "data_quality": "Specification",
+    "note": "Agreed 2026-12-02"
+   },
+   {
+    "parameter": "Elves",
+    "value": 4150000,
+    "unit": "elves",
+    "status": "Calculated",
+    "data_quality": "",
+    "note": "Gifts / (rate x hours)"
+   },
+   {
+    "parameter": "Product mass per gift",
+    "value": 0.8,
+    "unit": "kg",
+    "status": "Agreed",
+    "data_quality": "Estimate",
+    "note": "Agreed 2026-12-02: all ages gift basket"
+   },
+   {
+    "parameter": "Packaging mass per gift",
+    "value": 0.25,
+    "unit": "kg",
+    "status": "Agreed",
+    "data_quality": "Estimate",
+    "note": "Agreed 2026-12-02: mostly paperboard"
+   },
+   {
+    "parameter": "Wrapping mass per gift",
+    "value": 0.1,
+    "unit": "kg",
+    "status": "Agreed",
+    "data_quality": "Estimate",
+    "note": "Agreed 2026-12-02: paper, ribbon, tag"
+   },
+   {
+    "parameter": "Workshop electricity per kg of product",
+    "value": 1.5,
+    "unit": "kWh/kg",
+    "status": "Agreed",
+    "data_quality": "Estimate",
+    "note": "Agreed 2026-12-02: molding, machining, sewing, assembly, lighting; none on packaging and wrapping"
+   },
+   {
+    "parameter": "Data center IT energy per person per check",
+    "value": 0.25,
+    "unit": "kWh/person/check",
+    "status": "Agreed",
+    "data_quality": "Estimate",
+    "note": "Agreed 2026-12-02"
+   },
+   {
+    "parameter": "Checks per year",
+    "value": 2,
+    "unit": "checks",
+    "status": "Agreed",
+    "data_quality": "Specification",
+    "note": "Making a list, checking it twice"
+   },
+   {
+    "parameter": "Heat demand per elf",
+    "value": 3,
+    "unit": "MWh/elf/year",
+    "status": "Agreed",
+    "data_quality": "Estimate",
+    "note": "Agreed 2026-12-02: 24 MWh per attached 8 elf dwelling plus workshop share"
+   },
+   {
+    "parameter": "Power station efficiency",
+    "value": 0.33,
+    "unit": "fraction",
+    "status": "Agreed",
+    "data_quality": "Default",
+    "note": "Agreed 2026-12-02: older subcritical plant, HHV basis"
+   },
+   {
+    "parameter": "Boiler efficiency (heat)",
+    "value": 0.8,
+    "unit": "fraction",
+    "status": "Agreed",
+    "data_quality": "Default",
+    "note": "Agreed 2026-12-02: older coal boilers, HHV basis"
+   },
+   {
+    "parameter": "Geothermal share of energy demand",
+    "value": 0.36,
+    "unit": "fraction",
+    "status": "Agreed",
+    "data_quality": "Specification",
+    "note": "Agreed 2026-12-01"
+   },
+   {
+    "parameter": "Data center PUE",
+    "value": 1.1,
+    "unit": "ratio",
+    "status": "Agreed",
+    "data_quality": "Estimate",
+    "note": "Agreed 2026-12-02: free polar cooling"
+   },
+   {
+    "parameter": "Electricity demand",
+    "value": 14525000,
+    "unit": "MWh",
+    "status": "Calculated",
+    "data_quality": "",
+    "note": "Workshop (gifts x product kg x kWh/kg) plus data center (IT x PUE)"
+   },
+   {
+    "parameter": "Heat demand",
+    "value": 13944000,
+    "unit": "MWh",
+    "status": "Calculated",
+    "data_quality": "",
+    "note": "Elves x heat per elf, plus warehouse heat (B41)"
+   },
+   {
+    "parameter": "Fuel energy before geothermal",
+    "value": 61445151.5151515,
+    "unit": "MWh",
+    "status": "Calculated",
+    "data_quality": "",
+    "note": "Electricity / plant efficiency + heat / boiler efficiency"
+   },
+   {
+    "parameter": "Coal energy after geothermal",
+    "value": 39324896.969697,
+    "unit": "MWh",
+    "status": "Calculated",
+    "data_quality": "",
+    "note": "Fuel energy x (1 minus geothermal share)"
+   },
+   {
+    "parameter": "Coal energy",
+    "value": 134182132.595976,
+    "unit": "mmBtu",
+    "status": "Calculated",
+    "data_quality": "",
+    "note": "1 MWh = 3.412142 mmBtu. Sum of B31 and B32"
+   },
+   {
+    "parameter": "Bituminous coal heat content",
+    "value": 0.0401123144805455,
+    "unit": "short ton/mmBtu",
+    "status": "Agreed",
+    "data_quality": "Published default",
+    "note": "EPA Heat Content sheet, cell D15"
+   },
+   {
+    "parameter": "Coal burned",
+    "value": 5382355.90036004,
+    "unit": "short tons",
+    "status": "Calculated",
+    "data_quality": "",
+    "note": "Coal energy x heat content"
+   },
+   {
+    "parameter": "Change in coal stockpile",
+    "value": 0,
+    "unit": "short tons",
+    "status": "Agreed",
+    "data_quality": "Specification",
+    "note": "Agreed 2026-12-02: no stockpile change in 2026"
+   },
+   {
+    "parameter": "Coal sold or given away",
+    "value": 0,
+    "unit": "short tons",
+    "status": "Agreed",
+    "data_quality": "Specification",
+    "note": "Agreed 2026-12-02: all coal is used in group operations; coal leaves the group only as a planned gift (then Scope 3 categories 11 and 12)"
+   },
+   {
+    "parameter": "Coal mined but not burned in group operations",
+    "value": 0,
+    "unit": "short tons",
+    "status": "Calculated",
+    "data_quality": "",
+    "note": "Stockpile change plus coal sold or given"
+   },
+   {
+    "parameter": "Total coal mined",
+    "value": 5382355.90036004,
+    "unit": "short tons",
+    "status": "Calculated",
+    "data_quality": "",
+    "note": "Mass balance: coal burned + stockpile change + coal sold or given. Feeds SCE Coal Mine Methane"
+   },
+   {
+    "parameter": "Coal for power station (North_Pole_2)",
+    "value": 96119006.1575757,
+    "unit": "mmBtu",
+    "status": "Calculated",
+    "data_quality": "",
+    "note": "Linked to EPA Stationary Combustion F16"
+   },
+   {
+    "parameter": "Coal for heating boilers (North_Pole_1)",
+    "value": 38063126.4384,
+    "unit": "mmBtu",
+    "status": "Calculated",
+    "data_quality": "",
+    "note": "Elf village, workshop, bakery and warehouses. Linked to EPA Stationary Combustion F17"
+   },
+   {
+    "parameter": "Bituminous coal emission factor, CO2e",
+    "value": 94.012,
+    "unit": "kg CO2e/mmBtu",
+    "status": "Calculated",
+    "data_quality": "",
+    "note": "EPA factors (CO2, CH4, N2O) with AR5 GWPs"
+   },
+   {
+    "parameter": "Plant average emission rate (North_Pole_2)",
+    "value": 0.622123236274424,
+    "unit": "t CO2e/MWh",
+    "status": "Calculated",
+    "data_quality": "",
+    "note": "Power station Scope 1 / electricity delivered (coal and geothermal). For entity level reports and equity share comparison"
+   },
+   {
+    "parameter": "Gift mass, total",
+    "value": 1.15,
+    "unit": "kg",
+    "status": "Calculated",
+    "data_quality": "",
+    "note": "Product plus packaging plus wrapping"
+   },
+   {
+    "parameter": "Packaged gift volume",
+    "value": 0.009,
+    "unit": "m3/gift",
+    "status": "Agreed",
+    "data_quality": "Estimate",
+    "note": "Agreed 2026-12-02: about 30 x 20 x 15 cm"
+   },
+   {
+    "parameter": "Warehouse rack height",
+    "value": 10,
+    "unit": "m",
+    "status": "Agreed",
+    "data_quality": "Estimate",
+    "note": "Agreed 2026-12-02"
+   },
+   {
+    "parameter": "Usable share of warehouse floor",
+    "value": 0.5,
+    "unit": "fraction",
+    "status": "Agreed",
+    "data_quality": "Estimate",
+    "note": "Agreed 2026-12-02: aisles and handling"
+   },
+   {
+    "parameter": "Warehouse floor area",
+    "value": 14940000,
+    "unit": "m2",
+    "status": "Calculated",
+    "data_quality": "",
+    "note": "Sized for the pre Christmas peak (full year of output in storage); about 15 km2"
+   },
+   {
+    "parameter": "Warehouse heat intensity",
+    "value": 100,
+    "unit": "kWh/m2/year",
+    "status": "Agreed",
+    "data_quality": "Estimate",
+    "note": "Agreed 2026-12-02: frost protection at +5 C; about 0.5 W per m2 of floor per K x about 8,400 degree days (annual mean about -18 C)"
+   },
+   {
+    "parameter": "Warehouse heat demand",
+    "value": 1494000,
+    "unit": "MWh",
+    "status": "Calculated",
+    "data_quality": "",
+    "note": "Supplied by the coal boilers (EPA source NP1-BLR); included in heat demand B21"
+   },
+   {
+    "parameter": "Elves per dwelling",
+    "value": 8,
+    "unit": "elves/dwelling",
+    "status": "Delegated",
+    "data_quality": "Specification",
+    "note": "D-2.6-03: attached eight elf dwellings, the basis of heat demand per elf"
+   },
+   {
+    "parameter": "Elf dwellings",
+    "value": 518750,
+    "unit": "dwellings",
+    "status": "Calculated",
+    "data_quality": "",
+    "note": "Elves / elves per dwelling"
+   },
+   {
+    "parameter": "Firewood per dwelling",
+    "value": 0.1,
+    "unit": "short tons/dwelling/year",
+    "status": "Delegated",
+    "data_quality": "Estimate",
+    "note": "D-2.6-03: Yule logs over the Christmas season; ambiance only, no heat credit taken against coal"
+   },
+   {
+    "parameter": "Firewood burned",
+    "value": 51875,
+    "unit": "short tons",
+    "status": "Calculated",
+    "data_quality": "",
+    "note": "Linked to EPA Stationary Combustion F18 (NP1-WOOD). Biogenic CO2 reported outside the scopes"
+   },
+   {
+    "parameter": "Elf village waste per elf",
+    "value": 0.25,
+    "unit": "t/elf/year",
+    "status": "Delegated",
+    "data_quality": "Estimate",
+    "note": "D-2.8-05: household and kitchen waste, shipped back on returning icebreakers and landfilled at the drop off port"
+   }
+  ],
+  "SCE Coal Mine Methane": [
+   {
+    "parameter": "Coal mined",
+    "value": 5382355.90036004,
+    "unit": "short tons",
+    "status": "Calculated",
+    "data_quality": "",
+    "note": "SCE Activity Data B30"
+   },
+   {
+    "parameter": "Coal mined",
+    "value": 4882791.13805559,
+    "unit": "metric tons",
+    "status": "Calculated",
+    "data_quality": "",
+    "note": "Short tons to metric tons"
+   },
+   {
+    "parameter": "Mining emission factor (underground)",
+    "value": 18,
+    "unit": "m3 CH4/t",
+    "status": "Agreed",
+    "data_quality": "Published default",
+    "note": "Agreed 2026-12-02 (Session 2.3): IPCC 2006 V2 Ch4, Tier 1 underground average (range 10 to 25); depth unknown (secret location)"
+   },
+   {
+    "parameter": "Post mining emission factor (underground)",
+    "value": 2.5,
+    "unit": "m3 CH4/t",
+    "status": "Agreed",
+    "data_quality": "Published default",
+    "note": "Agreed 2026-12-02 (Session 2.3): IPCC 2006 V2 Ch4, Tier 1 underground average (range 0.9 to 4)"
+   },
+   {
+    "parameter": "CH4 density",
+    "value": 0.00067,
+    "unit": "t/m3",
+    "status": "Agreed",
+    "data_quality": "Published default",
+    "note": "IPCC conversion factor at 20 C and 1 atm"
+   },
+   {
+    "parameter": "CH4 from mining",
+    "value": 58886.4611249504,
+    "unit": "t CH4",
+    "status": "Calculated",
+    "data_quality": "",
+    "note": ""
+   },
+   {
+    "parameter": "CH4 from post mining",
+    "value": 8178.67515624311,
+    "unit": "t CH4",
+    "status": "Calculated",
+    "data_quality": "",
+    "note": ""
+   },
+   {
+    "parameter": "Total CH4",
+    "value": 67065.1362811935,
+    "unit": "t CH4",
+    "status": "Calculated",
+    "data_quality": "",
+    "note": "No recovery, flaring or utilization in 2026 (agreed 2026-12-02). Santa intends to capture mine methane when conditions allow"
+   },
+   {
+    "parameter": "GWP CH4",
+    "value": 28,
+    "unit": "",
+    "status": "Agreed",
+    "data_quality": "Published default",
+    "note": "EPA workbook named range CH4_GWP (AR5)"
+   },
+   {
+    "parameter": "Coal mine methane",
+    "value": 1877823.81587342,
+    "unit": "t CO2e",
+    "status": "Calculated",
+    "data_quality": "",
+    "note": "Scope 1 fugitive. Feeds SCE Consolidated Summary"
+   }
+  ],
+  "SCE Fleet": [
+   {
+    "parameter": "Gift materials freight",
+    "value": 9545000,
+    "unit": "t",
+    "status": "Calculated",
+    "data_quality": "",
+    "note": "Gifts x gift mass (product, packaging, wrapping)"
+   },
+   {
+    "parameter": "Production scrap share",
+    "value": 0.05,
+    "unit": "fraction",
+    "status": "Agreed",
+    "data_quality": "Estimate",
+    "note": "Agreed 2026-12-02 (D-2.4-02): offcuts and rejects"
+   },
+   {
+    "parameter": "Production scrap freight",
+    "value": 477250,
+    "unit": "t",
+    "status": "Calculated",
+    "data_quality": "",
+    "note": "Extra material bought, shipped and later wasted"
+   },
+   {
+    "parameter": "Elf food per elf",
+    "value": 0.4,
+    "unit": "t/elf/year",
+    "status": "Agreed",
+    "data_quality": "Estimate",
+    "note": "Agreed 2026-12-02 (D-2.4-02)"
+   },
+   {
+    "parameter": "Elf food freight",
+    "value": 1660000,
+    "unit": "t",
+    "status": "Calculated",
+    "data_quality": "",
+    "note": "Elves x food per elf"
+   },
+   {
+    "parameter": "Ground diesel freight",
+    "value": 70000,
+    "unit": "t",
+    "status": "Agreed",
+    "data_quality": "Estimate",
+    "note": "Agreed 2026-12-02 (D-2.4-02, D-2.4-05)"
+   },
+   {
+    "parameter": "Other supplies freight",
+    "value": 300000,
+    "unit": "t",
+    "status": "Agreed",
+    "data_quality": "Estimate",
+    "note": "Agreed 2026-12-02 (D-2.4-02): construction materials, machinery, servers, uniforms, hay"
+   },
+   {
+    "parameter": "Total freight, port to Pole",
+    "value": 12052250,
+    "unit": "t",
+    "status": "Calculated",
+    "data_quality": "",
+    "note": "Coal is not freight: mined at the Pole"
+   },
+   {
+    "parameter": "Electronics and batteries share of product mass",
+    "value": 0.1,
+    "unit": "fraction",
+    "status": "Agreed",
+    "data_quality": "Estimate",
+    "note": "Agreed 2026-12-02 (product material mix); carried by air (D-2.4-04)"
+   },
+   {
+    "parameter": "Air freight (electronics and batteries)",
+    "value": 664000,
+    "unit": "t",
+    "status": "Calculated",
+    "data_quality": "",
+    "note": "Gifts x product mass x electronics share"
+   },
+   {
+    "parameter": "Sea freight (icebreakers)",
+    "value": 11388250,
+    "unit": "t",
+    "status": "Calculated",
+    "data_quality": "",
+    "note": "Total freight minus air freight"
+   },
+   {
+    "parameter": "Icebreaker route distance",
+    "value": 1500,
+    "unit": "km",
+    "status": "Agreed",
+    "data_quality": "Estimate",
+    "note": "Agreed 2026-12-02 (D-2.4-03)"
+   },
+   {
+    "parameter": "Air route distance",
+    "value": 1300,
+    "unit": "km",
+    "status": "Agreed",
+    "data_quality": "Estimate",
+    "note": "Agreed 2026-12-02 (D-2.4-03)"
+   },
+   {
+    "parameter": "Icebreaker fuel intensity",
+    "value": 10,
+    "unit": "g fuel/tonne km",
+    "status": "Agreed",
+    "data_quality": "Estimate",
+    "note": "Agreed 2026-12-02 (D-2.4-04): ice class cargo, round trip"
+   },
+   {
+    "parameter": "Aircraft fuel intensity",
+    "value": 0.25,
+    "unit": "kg fuel/tonne km",
+    "status": "Agreed",
+    "data_quality": "Estimate",
+    "note": "Agreed 2026-12-02 (D-2.4-04): laden leg plus empty return"
+   },
+   {
+    "parameter": "Icebreaker fuel (marine gas oil)",
+    "value": 170823.75,
+    "unit": "t",
+    "status": "Calculated",
+    "data_quality": "",
+    "note": "Sea freight x distance x intensity"
+   },
+   {
+    "parameter": "Aircraft fuel (jet fuel)",
+    "value": 215800,
+    "unit": "t",
+    "status": "Calculated",
+    "data_quality": "",
+    "note": "Air freight x distance x intensity"
+   },
+   {
+    "parameter": "Marine gas oil density",
+    "value": 3.22,
+    "unit": "kg/gallon",
+    "status": "Agreed",
+    "data_quality": "Published default",
+    "note": "Typical marine gas oil, about 0.85 kg per liter"
+   },
+   {
+    "parameter": "Jet fuel density",
+    "value": 3.03,
+    "unit": "kg/gallon",
+    "status": "Agreed",
+    "data_quality": "Published default",
+    "note": "Typical kerosene type jet fuel, about 0.80 kg per liter"
+   },
+   {
+    "parameter": "Diesel density",
+    "value": 3.18,
+    "unit": "kg/gallon",
+    "status": "Agreed",
+    "data_quality": "Published default",
+    "note": "Typical diesel, about 0.84 kg per liter"
+   },
+   {
+    "parameter": "Icebreaker fuel",
+    "value": 53050854.0372671,
+    "unit": "gallons",
+    "status": "Calculated",
+    "data_quality": "",
+    "note": "Linked to EPA Mobile Sources F23 (NP6-ICE)"
+   },
+   {
+    "parameter": "Aircraft fuel",
+    "value": 71221122.1122112,
+    "unit": "gallons",
+    "status": "Calculated",
+    "data_quality": "",
+    "note": "Linked to EPA Mobile Sources F24 (NP6-AIR)"
+   },
+   {
+    "parameter": "Mining equipment share of ground diesel",
+    "value": 0.3,
+    "unit": "fraction",
+    "status": "Agreed",
+    "data_quality": "Estimate",
+    "note": "Agreed 2026-12-02 (D-2.4-05)"
+   },
+   {
+    "parameter": "Mining equipment diesel",
+    "value": 6603773.58490566,
+    "unit": "gallons",
+    "status": "Calculated",
+    "data_quality": "",
+    "note": "Linked to EPA Mobile Sources F25 (NP3-MIN)"
+   },
+   {
+    "parameter": "Snowplows and snowmobiles diesel",
+    "value": 15408805.0314465,
+    "unit": "gallons",
+    "status": "Calculated",
+    "data_quality": "",
+    "note": "Linked to EPA Mobile Sources F26 (NP1-SNW)"
+   }
+  ],
+  "SCE Fire and SF6": [
+   {
+    "parameter": "Data center IT load",
+    "value": 473.744292237443,
+    "unit": "MW",
+    "status": "Calculated",
+    "data_quality": "",
+    "note": "IT energy (people x kWh per person per check x checks) / 8,760 hours"
+   },
+   {
+    "parameter": "IT power density of data halls",
+    "value": 1.5,
+    "unit": "kW/m2",
+    "status": "Delegated",
+    "data_quality": "Estimate",
+    "note": "D-2.6-01: typical air cooled data hall"
+   },
+   {
+    "parameter": "Data hall floor area",
+    "value": 315829.528158295,
+    "unit": "m2",
+    "status": "Calculated",
+    "data_quality": "",
+    "note": ""
+   },
+   {
+    "parameter": "Data hall ceiling height",
+    "value": 4,
+    "unit": "m",
+    "status": "Delegated",
+    "data_quality": "Estimate",
+    "note": "D-2.6-01"
+   },
+   {
+    "parameter": "Protected volume",
+    "value": 1263318.11263318,
+    "unit": "m3",
+    "status": "Calculated",
+    "data_quality": "",
+    "note": "Total flooding of all data halls"
+   },
+   {
+    "parameter": "HFC-227ea design quantity",
+    "value": 0.55,
+    "unit": "kg/m3",
+    "status": "Delegated",
+    "data_quality": "Published default",
+    "note": "D-2.6-01: 7% design concentration at 20 C (NFPA 2001 flooding factor about 0.549 kg/m3). Sprinklers are not used: pipes crossing unheated corridors freeze"
+   },
+   {
+    "parameter": "HFC-227ea installed",
+    "value": 694824.96194825,
+    "unit": "kg",
+    "status": "Calculated",
+    "data_quality": "",
+    "note": ""
+   },
+   {
+    "parameter": "Annual recharge rate, fixed systems",
+    "value": 0.035,
+    "unit": "fraction/year",
+    "status": "Agreed",
+    "data_quality": "Published default",
+    "note": "EPA Fire Suppression B108 (EPA leak rate for fixed systems), used as the annual recharge"
+   },
+   {
+    "parameter": "HFC-227ea recharge",
+    "value": 24318.8736681887,
+    "unit": "kg",
+    "status": "Calculated",
+    "data_quality": "",
+    "note": ""
+   },
+   {
+    "parameter": "HFC-227ea recharge (lb)",
+    "value": 53613.037187365,
+    "unit": "lb",
+    "status": "Calculated",
+    "data_quality": "",
+    "note": "Linked to EPA Fire Suppression E52 (Option 2, existing units recharge)"
+   },
+   {
+    "parameter": "Mine CO2 system capacity",
+    "value": 50000,
+    "unit": "kg",
+    "status": "Delegated",
+    "data_quality": "Estimate",
+    "note": "D-2.6-01: total flooding CO2 for underground conveyor drives and substations"
+   },
+   {
+    "parameter": "Power station CO2 system capacity",
+    "value": 20000,
+    "unit": "kg",
+    "status": "Delegated",
+    "data_quality": "Estimate",
+    "note": "D-2.6-01: total flooding CO2 for turbine enclosures"
+   },
+   {
+    "parameter": "CO2 recharge",
+    "value": 2450,
+    "unit": "kg",
+    "status": "Calculated",
+    "data_quality": "",
+    "note": ""
+   },
+   {
+    "parameter": "CO2 recharge (lb)",
+    "value": 5401.23456790124,
+    "unit": "lb",
+    "status": "Calculated",
+    "data_quality": "",
+    "note": "Linked to EPA Fire Suppression E48"
+   },
+   {
+    "parameter": "Fire suppression emissions (EPA)",
+    "value": 81470.6767884323,
+    "unit": "t CO2e",
+    "status": "Calculated",
+    "data_quality": "",
+    "note": "EPA Fire Suppression F115, included in EPA Summary G35 and G40"
+   },
+   {
+    "parameter": "of which data center (North_Pole_4)",
+    "value": 81468.2267884323,
+    "unit": "t CO2e",
+    "status": "Calculated",
+    "data_quality": "",
+    "note": "HFC-227ea GWP 3,350 (EPA Emission Factors C385, AR5)"
+   },
+   {
+    "parameter": "of which mine (North_Pole_3)",
+    "value": 1.75,
+    "unit": "t CO2e",
+    "status": "Calculated",
+    "data_quality": "",
+    "note": ""
+   },
+   {
+    "parameter": "of which power station (North_Pole_2)",
+    "value": 0.7,
+    "unit": "t CO2e",
+    "status": "Calculated",
+    "data_quality": "",
+    "note": ""
+   },
+   {
+    "parameter": "SF6 nameplate, power station switchgear",
+    "value": 5000,
+    "unit": "kg",
+    "status": "Delegated",
+    "data_quality": "Estimate",
+    "note": "D-2.6-02: gas insulated switchgear of the coal power station"
+   },
+   {
+    "parameter": "SF6 nameplate, data center substation",
+    "value": 1000,
+    "unit": "kg",
+    "status": "Delegated",
+    "data_quality": "Estimate",
+    "note": "D-2.6-02"
+   },
+   {
+    "parameter": "SF6 annual leak rate",
+    "value": 0.01,
+    "unit": "fraction/year",
+    "status": "Delegated",
+    "data_quality": "Published default",
+    "note": "D-2.6-02: IEC 62271-1 standard relative leakage rate for older equipment (0.5% for new equipment)"
+   },
+   {
+    "parameter": "GWP SF6",
+    "value": 23500,
+    "unit": "",
+    "status": "Agreed",
+    "data_quality": "Published default",
+    "note": "EPA Emission Factors C393 (AR5)"
+   },
+   {
+    "parameter": "SF6, power station (North_Pole_2)",
+    "value": 1175,
+    "unit": "t CO2e",
+    "status": "Calculated",
+    "data_quality": "",
+    "note": ""
+   },
+   {
+    "parameter": "SF6, data center (North_Pole_4)",
+    "value": 235,
+    "unit": "t CO2e",
+    "status": "Calculated",
+    "data_quality": "",
+    "note": ""
+   },
+   {
+    "parameter": "SF6 from electrical equipment",
+    "value": 1410,
+    "unit": "t CO2e",
+    "status": "Calculated",
+    "data_quality": "",
+    "note": "Scope 1 fugitive; no SF6 equipment sheet in the EPA calculator. Feeds SCE Consolidated Summary"
+   },
+   {
+    "parameter": "Agent and SF6 refill purchased",
+    "value": 24378.8736681887,
+    "unit": "kg",
+    "status": "Calculated",
+    "data_quality": "",
+    "note": "HFC-227ea recharge plus SF6 top up; reconciled to the SCE AP Ledger (SCE Procurement line L20)"
+   },
+   {
+    "parameter": "Check: EPA total = sum of sources",
+    "value": "OK",
+    "unit": "",
+    "status": "Calculated",
+    "data_quality": "",
+    "note": ""
+   }
+  ],
+  "SCE Reindeer": [
+   {
+    "parameter": "Reindeer herd",
+    "value": 8,
+    "unit": "head",
+    "status": "Agreed",
+    "data_quality": "Specification",
+    "note": "Agreed 2026-12-02 (D-2.5-01): Dasher, Dancer, Prancer, Vixen, Comet, Cupid, Donder, Blitzen (A Visit from St. Nicholas, 1823); no breeding stock in the base year"
+   },
+   {
+    "parameter": "Enteric fermentation emission factor",
+    "value": 19.9,
+    "unit": "kg CH4/head/yr",
+    "status": "Agreed",
+    "data_quality": "Country specific (reindeer)",
+    "note": "Agreed 2026-12-02 (D-2.5-02): Finland national inventory factor for reindeer, IPCC Emission Factor Database"
+   },
+   {
+    "parameter": "Manure management CH4 emission factor",
+    "value": 0.22,
+    "unit": "kg CH4/head/yr",
+    "status": "Agreed",
+    "data_quality": "Proxy",
+    "note": "Agreed 2026-12-02 (D-2.5-03): IPCC 2006 Tier 1 default for deer; no reindeer default"
+   },
+   {
+    "parameter": "Average live weight",
+    "value": 100,
+    "unit": "kg",
+    "status": "Agreed",
+    "data_quality": "Estimate",
+    "note": "Agreed 2026-12-02 (D-2.5-04): eight tiny reindeer"
+   },
+   {
+    "parameter": "Nitrogen excretion rate",
+    "value": 0.23,
+    "unit": "kg N/1000 kg animal mass/day",
+    "status": "Agreed",
+    "data_quality": "Published default",
+    "note": "Agreed 2026-12-02 (D-2.5-04): IPCC 2006 Volume 4 Table 10.19, reindeer"
+   },
+   {
+    "parameter": "Direct N2O emission factor, solid storage",
+    "value": 0.005,
+    "unit": "kg N2O-N/kg N",
+    "status": "Agreed",
+    "data_quality": "Published default",
+    "note": "Agreed 2026-12-02 (D-2.5-04): IPCC 2006 Volume 4, manure management, solid storage (stabled at the Pole)"
+   },
+   {
+    "parameter": "GWP CH4",
+    "value": 28,
+    "unit": "",
+    "status": "Agreed",
+    "data_quality": "Published default",
+    "note": "EPA workbook named range CH4_GWP (AR5)"
+   },
+   {
+    "parameter": "GWP N2O",
+    "value": 265,
+    "unit": "",
+    "status": "Agreed",
+    "data_quality": "Published default",
+    "note": "EPA workbook named range N2O_GWP (AR5)"
+   },
+   {
+    "parameter": "Enteric CH4 per reindeer",
+    "value": 0.0199,
+    "unit": "t CH4",
+    "status": "Calculated",
+    "data_quality": "",
+    "note": ""
+   },
+   {
+    "parameter": "Manure CH4 per reindeer",
+    "value": 0.00022,
+    "unit": "t CH4",
+    "status": "Calculated",
+    "data_quality": "",
+    "note": ""
+   },
+   {
+    "parameter": "Nitrogen excreted per reindeer",
+    "value": 8.395,
+    "unit": "kg N/yr",
+    "status": "Calculated",
+    "data_quality": "",
+    "note": "Live weight x excretion rate x 365"
+   },
+   {
+    "parameter": "Manure N2O per reindeer",
+    "value": 6.59607142857143e-05,
+    "unit": "t N2O",
+    "status": "Calculated",
+    "data_quality": "",
+    "note": "N excreted x EF x 44/28"
+   },
+   {
+    "parameter": "Footprint per reindeer",
+    "value": 0.580839589285714,
+    "unit": "t CO2e",
+    "status": "Calculated",
+    "data_quality": "",
+    "note": "Enteric and manure CH4, manure N2O"
+   },
+   {
+    "parameter": "Reindeer emissions",
+    "value": 4.64671671428571,
+    "unit": "t CO2e",
+    "status": "Calculated",
+    "data_quality": "",
+    "note": "Scope 1 (owned livestock, North_Pole_7 LLC). Feeds SCE Consolidated Summary. Feed is Scope 3 category 1"
+   }
+  ],
+  "SCE Procurement": [
+   {
+    "parameter": "Plastics share of product mass",
+    "value": 0.3,
+    "unit": "fraction",
+    "status": "Agreed",
+    "data_quality": "Estimate",
+    "note": "Agreed 2026-12-02 (product material mix, IMP assumptions)"
+   },
+   {
+    "parameter": "Wood share of product mass",
+    "value": 0.2,
+    "unit": "fraction",
+    "status": "Agreed",
+    "data_quality": "Estimate",
+    "note": "Agreed 2026-12-02 (product material mix, IMP assumptions)"
+   },
+   {
+    "parameter": "Textiles share of product mass",
+    "value": 0.2,
+    "unit": "fraction",
+    "status": "Agreed",
+    "data_quality": "Estimate",
+    "note": "Agreed 2026-12-02 (product material mix, IMP assumptions)"
+   },
+   {
+    "parameter": "Paper share of product mass",
+    "value": 0.15,
+    "unit": "fraction",
+    "status": "Agreed",
+    "data_quality": "Estimate",
+    "note": "Agreed 2026-12-02 (product material mix, IMP assumptions)"
+   },
+   {
+    "parameter": "Metal share of product mass",
+    "value": 0.03,
+    "unit": "fraction",
+    "status": "Agreed",
+    "data_quality": "Estimate",
+    "note": "Agreed 2026-12-02 (product material mix, IMP assumptions)"
+   },
+   {
+    "parameter": "Paint share of product mass",
+    "value": 0.02,
+    "unit": "fraction",
+    "status": "Agreed",
+    "data_quality": "Estimate",
+    "note": "Agreed 2026-12-02 (product material mix, IMP assumptions)"
+   },
+   {
+    "parameter": "Electronics and batteries share of product mass",
+    "value": 0.1,
+    "unit": "fraction",
+    "status": "Agreed",
+    "data_quality": "Estimate",
+    "note": "SCE Fleet B13 (agreed product material mix)"
+   },
+   {
+    "parameter": "Check: material shares sum to 1",
+    "value": "OK",
+    "unit": "",
+    "status": "Calculated",
+    "data_quality": "",
+    "note": ""
+   },
+   {
+    "parameter": "Batteries share of electronics mass",
+    "value": 0.4,
+    "unit": "fraction",
+    "status": "Delegated",
+    "data_quality": "Estimate",
+    "note": "D-2.8-01"
+   },
+   {
+    "parameter": "Printed circuit assemblies share of electronics mass",
+    "value": 0.5,
+    "unit": "fraction",
+    "status": "Delegated",
+    "data_quality": "Estimate",
+    "note": "D-2.8-01"
+   },
+   {
+    "parameter": "Semiconductors share of electronics mass",
+    "value": 0.1,
+    "unit": "fraction",
+    "status": "Delegated",
+    "data_quality": "Estimate",
+    "note": "D-2.8-01"
+   },
+   {
+    "parameter": "Bakery share of elf food",
+    "value": 0.25,
+    "unit": "fraction",
+    "status": "Delegated",
+    "data_quality": "Estimate",
+    "note": "D-2.8-02"
+   },
+   {
+    "parameter": "Dairy share of elf food",
+    "value": 0.25,
+    "unit": "fraction",
+    "status": "Delegated",
+    "data_quality": "Estimate",
+    "note": "D-2.8-02"
+   },
+   {
+    "parameter": "Vegetables share of elf food",
+    "value": 0.2,
+    "unit": "fraction",
+    "status": "Delegated",
+    "data_quality": "Estimate",
+    "note": "D-2.8-02"
+   },
+   {
+    "parameter": "Prepared meals share of elf food",
+    "value": 0.2,
+    "unit": "fraction",
+    "status": "Delegated",
+    "data_quality": "Estimate",
+    "note": "D-2.8-02"
+   },
+   {
+    "parameter": "Confectionery share of elf food",
+    "value": 0.1,
+    "unit": "fraction",
+    "status": "Delegated",
+    "data_quality": "Estimate",
+    "note": "D-2.8-02: elves like candy"
+   },
+   {
+    "parameter": "Uniforms per elf per year",
+    "value": 2,
+    "unit": "uniforms/elf/year",
+    "status": "Delegated",
+    "data_quality": "Estimate",
+    "note": "D-2.8-02"
+   },
+   {
+    "parameter": "Reindeer feed per head per day",
+    "value": 5,
+    "unit": "kg/head/day",
+    "status": "Delegated",
+    "data_quality": "Estimate",
+    "note": "D-2.8-02: hay and feed pellets; lichen grazing is free"
+   },
+   {
+    "parameter": "Server power",
+    "value": 0.5,
+    "unit": "kW/server",
+    "status": "Delegated",
+    "data_quality": "Estimate",
+    "note": "D-2.8-03"
+   },
+   {
+    "parameter": "Server replacement cycle",
+    "value": 5,
+    "unit": "years",
+    "status": "Delegated",
+    "data_quality": "Estimate",
+    "note": "D-2.8-03"
+   },
+   {
+    "parameter": "Share of production scrap recycled",
+    "value": 0.5,
+    "unit": "fraction",
+    "status": "Delegated",
+    "data_quality": "Estimate",
+    "note": "D-2.8-05"
+   },
+   {
+    "parameter": "Price: plastics resin",
+    "value": 1500,
+    "unit": "USD/t",
+    "status": "Delegated",
+    "data_quality": "Estimate",
+    "note": "D-2.8-04: 2026 delivered price, order of magnitude"
+   },
+   {
+    "parameter": "Price: sawn lumber",
+    "value": 900,
+    "unit": "USD/t",
+    "status": "Delegated",
+    "data_quality": "Estimate",
+    "note": "D-2.8-04: 2026 delivered price, order of magnitude"
+   },
+   {
+    "parameter": "Price: woven fabrics",
+    "value": 6000,
+    "unit": "USD/t",
+    "status": "Delegated",
+    "data_quality": "Estimate",
+    "note": "D-2.8-04: 2026 delivered price, order of magnitude"
+   },
+   {
+    "parameter": "Price: paper",
+    "value": 1100,
+    "unit": "USD/t",
+    "status": "Delegated",
+    "data_quality": "Estimate",
+    "note": "D-2.8-04: 2026 delivered price, order of magnitude"
+   },
+   {
+    "parameter": "Price: batteries",
+    "value": 15000,
+    "unit": "USD/t",
+    "status": "Delegated",
+    "data_quality": "Estimate",
+    "note": "D-2.8-04: 2026 delivered price, order of magnitude"
+   },
+   {
+    "parameter": "Price: printed circuit assemblies",
+    "value": 25000,
+    "unit": "USD/t",
+    "status": "Delegated",
+    "data_quality": "Estimate",
+    "note": "D-2.8-04: 2026 delivered price, order of magnitude"
+   },
+   {
+    "parameter": "Price: semiconductors",
+    "value": 60000,
+    "unit": "USD/t",
+    "status": "Delegated",
+    "data_quality": "Estimate",
+    "note": "D-2.8-04: 2026 delivered price, order of magnitude"
+   },
+   {
+    "parameter": "Price: steel",
+    "value": 1000,
+    "unit": "USD/t",
+    "status": "Delegated",
+    "data_quality": "Estimate",
+    "note": "D-2.8-04: 2026 delivered price, order of magnitude"
+   },
+   {
+    "parameter": "Price: paints",
+    "value": 3000,
+    "unit": "USD/t",
+    "status": "Delegated",
+    "data_quality": "Estimate",
+    "note": "D-2.8-04: 2026 delivered price, order of magnitude"
+   },
+   {
+    "parameter": "Price: folding paperboard boxes",
+    "value": 1800,
+    "unit": "USD/t",
+    "status": "Delegated",
+    "data_quality": "Estimate",
+    "note": "D-2.8-04: 2026 delivered price, order of magnitude"
+   },
+   {
+    "parameter": "Price: wrapping paper and ribbon",
+    "value": 2500,
+    "unit": "USD/t",
+    "status": "Delegated",
+    "data_quality": "Estimate",
+    "note": "D-2.8-04: 2026 delivered price, order of magnitude"
+   },
+   {
+    "parameter": "Price: bakery products",
+    "value": 4000,
+    "unit": "USD/t",
+    "status": "Delegated",
+    "data_quality": "Estimate",
+    "note": "D-2.8-04: 2026 delivered price, order of magnitude"
+   },
+   {
+    "parameter": "Price: fluid milk",
+    "value": 1200,
+    "unit": "USD/t",
+    "status": "Delegated",
+    "data_quality": "Estimate",
+    "note": "D-2.8-04: 2026 delivered price, order of magnitude"
+   },
+   {
+    "parameter": "Price: fresh vegetables",
+    "value": 1500,
+    "unit": "USD/t",
+    "status": "Delegated",
+    "data_quality": "Estimate",
+    "note": "D-2.8-04: 2026 delivered price, order of magnitude"
+   },
+   {
+    "parameter": "Price: prepared meals",
+    "value": 5000,
+    "unit": "USD/t",
+    "status": "Delegated",
+    "data_quality": "Estimate",
+    "note": "D-2.8-04: 2026 delivered price, order of magnitude"
+   },
+   {
+    "parameter": "Price: confectionery",
+    "value": 6000,
+    "unit": "USD/t",
+    "status": "Delegated",
+    "data_quality": "Estimate",
+    "note": "D-2.8-04: 2026 delivered price, order of magnitude"
+   },
+   {
+    "parameter": "Price: elf uniform",
+    "value": 60,
+    "unit": "USD/uniform",
+    "status": "Delegated",
+    "data_quality": "Estimate",
+    "note": "D-2.8-04: 2026 delivered price, order of magnitude"
+   },
+   {
+    "parameter": "Price: reindeer hay and feed",
+    "value": 250,
+    "unit": "USD/t",
+    "status": "Delegated",
+    "data_quality": "Estimate",
+    "note": "D-2.8-04: 2026 delivered price, order of magnitude"
+   },
+   {
+    "parameter": "Price: firewood",
+    "value": 150,
+    "unit": "USD/t",
+    "status": "Delegated",
+    "data_quality": "Estimate",
+    "note": "D-2.8-04: 2026 delivered price, order of magnitude"
+   },
+   {
+    "parameter": "Price: fire suppression agent and SF6",
+    "value": 35,
+    "unit": "USD/kg",
+    "status": "Delegated",
+    "data_quality": "Estimate",
+    "note": "D-2.8-04: 2026 delivered price, order of magnitude"
+   },
+   {
+    "parameter": "Price: marine gas oil",
+    "value": 3.2,
+    "unit": "USD/gallon",
+    "status": "Delegated",
+    "data_quality": "Estimate",
+    "note": "D-2.8-04: 2026 delivered price, order of magnitude"
+   },
+   {
+    "parameter": "Price: jet fuel",
+    "value": 2.8,
+    "unit": "USD/gallon",
+    "status": "Delegated",
+    "data_quality": "Estimate",
+    "note": "D-2.8-04: 2026 delivered price, order of magnitude"
+   },
+   {
+    "parameter": "Price: diesel",
+    "value": 3.5,
+    "unit": "USD/gallon",
+    "status": "Delegated",
+    "data_quality": "Estimate",
+    "note": "D-2.8-04: 2026 delivered price, order of magnitude"
+   },
+   {
+    "parameter": "Price: server",
+    "value": 8000,
+    "unit": "USD/server",
+    "status": "Delegated",
+    "data_quality": "Estimate",
+    "note": "D-2.8-04: 2026 delivered price, order of magnitude"
+   },
+   {
+    "parameter": "Price: ocean freight",
+    "value": 90,
+    "unit": "USD/t",
+    "status": "Delegated",
+    "data_quality": "Estimate",
+    "note": "D-2.8-04: 2026 delivered price, order of magnitude"
+   },
+   {
+    "parameter": "Price: trucking to port",
+    "value": 35,
+    "unit": "USD/t",
+    "status": "Delegated",
+    "data_quality": "Estimate",
+    "note": "D-2.8-04: 2026 delivered price, order of magnitude"
+   },
+   {
+    "parameter": "Price: port handling",
+    "value": 12,
+    "unit": "USD/t",
+    "status": "Delegated",
+    "data_quality": "Estimate",
+    "note": "D-2.8-04: 2026 delivered price, order of magnitude"
+   },
+   {
+    "parameter": "Price: materials recovery",
+    "value": 40,
+    "unit": "USD/t",
+    "status": "Delegated",
+    "data_quality": "Estimate",
+    "note": "D-2.8-04: 2026 delivered price, order of magnitude"
+   },
+   {
+    "parameter": "Price: landfill",
+    "value": 60,
+    "unit": "USD/t",
+    "status": "Delegated",
+    "data_quality": "Estimate",
+    "note": "D-2.8-04: 2026 delivered price, order of magnitude"
+   },
+   {
+    "parameter": "Spend: Legal services",
+    "value": 50000000,
+    "unit": "USD",
+    "status": "Delegated",
+    "data_quality": "Estimate",
+    "note": "D-2.8-04"
+   },
+   {
+    "parameter": "Spend: Property and casualty insurance",
+    "value": 120000000,
+    "unit": "USD",
+    "status": "Delegated",
+    "data_quality": "Estimate",
+    "note": "D-2.8-04"
+   },
+   {
+    "parameter": "Spend: Accounting services",
+    "value": 15000000,
+    "unit": "USD",
+    "status": "Delegated",
+    "data_quality": "Estimate",
+    "note": "D-2.8-04"
+   },
+   {
+    "parameter": "Spend: Naughty or Nice software development",
+    "value": 200000000,
+    "unit": "USD",
+    "status": "Delegated",
+    "data_quality": "Estimate",
+    "note": "D-2.8-04"
+   },
+   {
+    "parameter": "Spend: Off site backup hosting",
+    "value": 80000000,
+    "unit": "USD",
+    "status": "Delegated",
+    "data_quality": "Estimate",
+    "note": "D-2.8-04"
+   },
+   {
+    "parameter": "Spend: Machinery maintenance and spare parts",
+    "value": 600000000,
+    "unit": "USD",
+    "status": "Delegated",
+    "data_quality": "Estimate",
+    "note": "D-2.8-04"
+   },
+   {
+    "parameter": "Spend: Mining machinery",
+    "value": 800000000,
+    "unit": "USD",
+    "status": "Delegated",
+    "data_quality": "Estimate",
+    "note": "D-2.8-04"
+   },
+   {
+    "parameter": "Spend: Elf housing renovation",
+    "value": 1000000000,
+    "unit": "USD",
+    "status": "Delegated",
+    "data_quality": "Estimate",
+    "note": "D-2.8-04"
+   },
+   {
+    "parameter": "Spend: Turbine generator overhaul",
+    "value": 500000000,
+    "unit": "USD",
+    "status": "Delegated",
+    "data_quality": "Estimate",
+    "note": "D-2.8-04"
+   },
+   {
+    "parameter": "Spend: New icebreaker progress payment",
+    "value": 900000000,
+    "unit": "USD",
+    "status": "Delegated",
+    "data_quality": "Estimate",
+    "note": "D-2.8-04"
+   },
+   {
+    "parameter": "Spend: Commercial airfare",
+    "value": 8000000,
+    "unit": "USD",
+    "status": "Delegated",
+    "data_quality": "Estimate",
+    "note": "D-2.8-04"
+   },
+   {
+    "parameter": "Spend: Hotels",
+    "value": 4000000,
+    "unit": "USD",
+    "status": "Delegated",
+    "data_quality": "Estimate",
+    "note": "D-2.8-04"
+   }
+  ],
+  "SCE Countries": [
+   {
+    "parameter": "Share of gifts that use electricity",
+    "value": 0.2,
+    "unit": "fraction",
+    "status": "Delegated",
+    "data_quality": "Estimate",
+    "note": "D-2.9-01: battery and plug in gifts (toys with rechargeable batteries, lights, gadgets)"
+   },
+   {
+    "parameter": "Electricity use per powered gift",
+    "value": 4,
+    "unit": "kWh/year",
+    "status": "Delegated",
+    "data_quality": "Estimate",
+    "note": "D-2.9-01: mostly battery charging; no game consoles in the elf product line"
+   },
+   {
+    "parameter": "Powered gift lifetime",
+    "value": 3,
+    "unit": "years",
+    "status": "Delegated",
+    "data_quality": "Estimate",
+    "note": "D-2.9-01"
+   },
+   {
+    "parameter": "World average grid intensity (gap fill)",
+    "value": 458.29,
+    "unit": "g CO2e/kWh",
+    "status": "Agreed",
+    "data_quality": "Published statistic",
+    "note": "Ember via Our World in Data, World (country_data_V1.md); used where a country has no value"
+   },
+   {
+    "parameter": "World waste mix, landfill and other (gap fill)",
+    "value": 0.740588230619294,
+    "unit": "fraction",
+    "status": "Calculated",
+    "data_quality": "",
+    "note": "Population weighted over countries with World Bank data"
+   },
+   {
+    "parameter": "World waste mix, combustion (gap fill)",
+    "value": 0.189068853726563,
+    "unit": "fraction",
+    "status": "Calculated",
+    "data_quality": "",
+    "note": ""
+   },
+   {
+    "parameter": "World waste mix, recycling (gap fill)",
+    "value": 0.0703429156541436,
+    "unit": "fraction",
+    "status": "Calculated",
+    "data_quality": "",
+    "note": ""
+   },
+   {
+    "parameter": "Gifts delivered",
+    "value": 8300000000,
+    "unit": "gifts",
+    "status": "Calculated",
+    "data_quality": "",
+    "note": "One gift per human, allocated by 2026 population"
+   },
+   {
+    "parameter": "Category 11, use of powered gifts",
+    "value": 9363739.91354549,
+    "unit": "t CO2e",
+    "status": "Calculated",
+    "data_quality": "",
+    "note": "Lifetime use phase electricity of powered gifts delivered in 2026. Feeds SCE Scope 3 Supplement"
+   },
+   {
+    "parameter": "Category 12, end of life",
+    "value": 5032054.09575569,
+    "unit": "t CO2e",
+    "status": "Calculated",
+    "data_quality": "",
+    "note": "Gifts, packaging and wrapping. Feeds SCE Scope 3 Supplement"
+   },
+   {
+    "parameter": "Check: gifts = SCE Activity Data B5",
+    "value": "OK",
+    "unit": "",
+    "status": "Calculated",
+    "data_quality": "",
+    "note": ""
+   }
+  ],
+  "SCE Franchises": [
+   {
+    "parameter": "Licensed mall Santas",
+    "value": 20000,
+    "unit": "licensees",
+    "status": "Delegated",
+    "data_quality": "Specification",
+    "note": "D-2.9-04: North_Pole_8 LLC license register"
+   },
+   {
+    "parameter": "Grotto lighting and display load",
+    "value": 5,
+    "unit": "kW",
+    "status": "Delegated",
+    "data_quality": "Estimate",
+    "note": "D-2.9-04: lights, animated displays, photo equipment"
+   },
+   {
+    "parameter": "Opening hours per day",
+    "value": 10,
+    "unit": "hours",
+    "status": "Delegated",
+    "data_quality": "Estimate",
+    "note": "D-2.9-04"
+   },
+   {
+    "parameter": "Season length",
+    "value": 42,
+    "unit": "days",
+    "status": "Delegated",
+    "data_quality": "Estimate",
+    "note": "D-2.9-04: mid November to Christmas Eve"
+   },
+   {
+    "parameter": "Grotto floor area",
+    "value": 50,
+    "unit": "m2",
+    "status": "Delegated",
+    "data_quality": "Estimate",
+    "note": "D-2.9-04"
+   },
+   {
+    "parameter": "Mall energy intensity",
+    "value": 300,
+    "unit": "kWh/m2/year",
+    "status": "Delegated",
+    "data_quality": "Estimate",
+    "note": "D-2.9-04: enclosed mall, all energy treated as electricity"
+   },
+   {
+    "parameter": "Electricity per grotto",
+    "value": 3826.02739726027,
+    "unit": "kWh",
+    "status": "Calculated",
+    "data_quality": "",
+    "note": "Grotto load plus a seasonal share of mall energy for the grotto floor area"
+   },
+   {
+    "parameter": "Grid intensity, United States",
+    "value": 384.4,
+    "unit": "g CO2e/kWh",
+    "status": "Calculated",
+    "data_quality": "",
+    "note": "SCE Countries (Ember lifecycle); licensees operate mostly in North American malls"
+   },
+   {
+    "parameter": "Emissions per grotto",
+    "value": 1.47072493150685,
+    "unit": "t CO2e",
+    "status": "Calculated",
+    "data_quality": "",
+    "note": ""
+   },
+   {
+    "parameter": "Category 14, franchises",
+    "value": 29414.498630137,
+    "unit": "t CO2e",
+    "status": "Calculated",
+    "data_quality": "",
+    "note": "Franchisees' Scope 1 and 2, average data method. Feeds SCE Scope 3 Supplement"
+   }
+  ]
+ },
+ "procurement": [
+  {
+   "key": "L01",
+   "description": "Polypropylene and ABS resin",
+   "naics": "325211",
+   "category": 1,
+   "entity": "North_Pole_1 LLC",
+   "unit": "t",
+   "required_quantity": 2091600,
+   "price_usd": 1500,
+   "required_spend_usd": 3137400000,
+   "ledger_quantity": 2091600,
+   "ledger_usd": 3137400000,
+   "difference": 0,
+   "check": "OK"
+  },
+  {
+   "key": "L02",
+   "description": "Sawn lumber (birch, pine)",
+   "naics": "321113",
+   "category": 1,
+   "entity": "North_Pole_1 LLC",
+   "unit": "t",
+   "required_quantity": 1394400,
+   "price_usd": 900,
+   "required_spend_usd": 1254960000,
+   "ledger_quantity": 1394400,
+   "ledger_usd": 1254960000,
+   "difference": 0,
+   "check": "OK"
+  },
+  {
+   "key": "L03",
+   "description": "Woven fabrics (plush, felt, cotton)",
+   "naics": "313210",
+   "category": 1,
+   "entity": "North_Pole_1 LLC",
+   "unit": "t",
+   "required_quantity": 1394400,
+   "price_usd": 6000,
+   "required_spend_usd": 8366400000,
+   "ledger_quantity": 1394400,
+   "ledger_usd": 8366400000,
+   "difference": 0,
+   "check": "OK"
+  },
+  {
+   "key": "L04",
+   "description": "Paper for books, games and puzzles",
+   "naics": "322121",
+   "category": 1,
+   "entity": "North_Pole_1 LLC",
+   "unit": "t",
+   "required_quantity": 1045800,
+   "price_usd": 1100,
+   "required_spend_usd": 1150380000,
+   "ledger_quantity": 1045800,
+   "ledger_usd": 1150380000,
+   "difference": 0,
+   "check": "OK"
+  },
+  {
+   "key": "L05",
+   "description": "Rechargeable batteries",
+   "naics": "335911",
+   "category": 1,
+   "entity": "North_Pole_1 LLC",
+   "unit": "t",
+   "required_quantity": 278880,
+   "price_usd": 15000,
+   "required_spend_usd": 4183200000,
+   "ledger_quantity": 278880,
+   "ledger_usd": 4183200000,
+   "difference": 0,
+   "check": "OK"
+  },
+  {
+   "key": "L06",
+   "description": "Printed circuit assemblies",
+   "naics": "334418",
+   "category": 1,
+   "entity": "North_Pole_1 LLC",
+   "unit": "t",
+   "required_quantity": 348600,
+   "price_usd": 25000,
+   "required_spend_usd": 8715000000,
+   "ledger_quantity": 348600,
+   "ledger_usd": 8715000000,
+   "difference": 0,
+   "check": "OK"
+  },
+  {
+   "key": "L07",
+   "description": "Semiconductors for electronic toys",
+   "naics": "334413",
+   "category": 1,
+   "entity": "North_Pole_1 LLC",
+   "unit": "t",
+   "required_quantity": 69720,
+   "price_usd": 60000,
+   "required_spend_usd": 4183200000,
+   "ledger_quantity": 69720,
+   "ledger_usd": 4183200000,
+   "difference": 0,
+   "check": "OK"
+  },
+  {
+   "key": "L08",
+   "description": "Steel (axles, springs, fasteners)",
+   "naics": "331110",
+   "category": 1,
+   "entity": "North_Pole_1 LLC",
+   "unit": "t",
+   "required_quantity": 209160,
+   "price_usd": 1000,
+   "required_spend_usd": 209160000,
+   "ledger_quantity": 209160,
+   "ledger_usd": 209160000,
+   "difference": 0,
+   "check": "OK"
+  },
+  {
+   "key": "L09",
+   "description": "Paints and coatings (non toxic)",
+   "naics": "325510",
+   "category": 1,
+   "entity": "North_Pole_1 LLC",
+   "unit": "t",
+   "required_quantity": 139440,
+   "price_usd": 3000,
+   "required_spend_usd": 418320000,
+   "ledger_quantity": 139440,
+   "ledger_usd": 418320000,
+   "difference": 0,
+   "check": "OK"
+  },
+  {
+   "key": "L10",
+   "description": "Folding paperboard gift boxes",
+   "naics": "322212",
+   "category": 1,
+   "entity": "North_Pole_1 LLC",
+   "unit": "t",
+   "required_quantity": 2178750,
+   "price_usd": 1800,
+   "required_spend_usd": 3921750000,
+   "ledger_quantity": 2178750.4,
+   "ledger_usd": 3921750720,
+   "difference": 1.83591508884362e-07,
+   "check": "OK"
+  },
+  {
+   "key": "L11",
+   "description": "Wrapping paper, ribbon and tags",
+   "naics": "322299",
+   "category": 1,
+   "entity": "North_Pole_1 LLC",
+   "unit": "t",
+   "required_quantity": 871500,
+   "price_usd": 2500,
+   "required_spend_usd": 2178750000,
+   "ledger_quantity": 871500,
+   "ledger_usd": 2178750000,
+   "difference": 0,
+   "check": "OK"
+  },
+  {
+   "key": "L12",
+   "description": "Bakery products for elf kitchens",
+   "naics": "311812",
+   "category": 1,
+   "entity": "North_Pole_1 LLC",
+   "unit": "t",
+   "required_quantity": 415000,
+   "price_usd": 4000,
+   "required_spend_usd": 1660000000,
+   "ledger_quantity": 415000,
+   "ledger_usd": 1660000000,
+   "difference": 0,
+   "check": "OK"
+  },
+  {
+   "key": "L13",
+   "description": "Fluid milk for elf kitchens",
+   "naics": "311511",
+   "category": 1,
+   "entity": "North_Pole_1 LLC",
+   "unit": "t",
+   "required_quantity": 415000,
+   "price_usd": 1200,
+   "required_spend_usd": 498000000,
+   "ledger_quantity": 415000,
+   "ledger_usd": 498000000,
+   "difference": 0,
+   "check": "OK"
+  },
+  {
+   "key": "L14",
+   "description": "Fresh vegetables",
+   "naics": "111219",
+   "category": 1,
+   "entity": "North_Pole_1 LLC",
+   "unit": "t",
+   "required_quantity": 332000,
+   "price_usd": 1500,
+   "required_spend_usd": 498000000,
+   "ledger_quantity": 332000,
+   "ledger_usd": 498000000,
+   "difference": 0,
+   "check": "OK"
+  },
+  {
+   "key": "L15",
+   "description": "Prepared meals for elf kitchens",
+   "naics": "311991",
+   "category": 1,
+   "entity": "North_Pole_1 LLC",
+   "unit": "t",
+   "required_quantity": 332000,
+   "price_usd": 5000,
+   "required_spend_usd": 1660000000,
+   "ledger_quantity": 332000,
+   "ledger_usd": 1660000000,
+   "difference": 0,
+   "check": "OK"
+  },
+  {
+   "key": "L16",
+   "description": "Candy and confectionery",
+   "naics": "311340",
+   "category": 1,
+   "entity": "North_Pole_1 LLC",
+   "unit": "t",
+   "required_quantity": 166000,
+   "price_usd": 6000,
+   "required_spend_usd": 996000000,
+   "ledger_quantity": 166000,
+   "ledger_usd": 996000000,
+   "difference": 0,
+   "check": "OK"
+  },
+  {
+   "key": "L17",
+   "description": "Elf uniforms and red suits",
+   "naics": "315210",
+   "category": 1,
+   "entity": "North_Pole_1 LLC",
+   "unit": "uniforms",
+   "required_quantity": 8300000,
+   "price_usd": 60,
+   "required_spend_usd": 498000000,
+   "ledger_quantity": 8300000,
+   "ledger_usd": 498000000,
+   "difference": 0,
+   "check": "OK"
+  },
+  {
+   "key": "L18",
+   "description": "Hay and feed pellets for reindeer",
+   "naics": "111940",
+   "category": 1,
+   "entity": "North_Pole_7 LLC",
+   "unit": "t",
+   "required_quantity": 14.6,
+   "price_usd": 250,
+   "required_spend_usd": 3650,
+   "ledger_quantity": 14.6,
+   "ledger_usd": 3650,
+   "difference": 0,
+   "check": "OK"
+  },
+  {
+   "key": "L19",
+   "description": "Firewood (Yule logs)",
+   "naics": "113310",
+   "category": 1,
+   "entity": "North_Pole_1 LLC",
+   "unit": "t",
+   "required_quantity": 47060.2083875,
+   "price_usd": 150,
+   "required_spend_usd": 7059031.258125,
+   "ledger_quantity": 47060.2,
+   "ledger_usd": 7059030,
+   "difference": -1.7822913012111e-07,
+   "check": "OK"
+  },
+  {
+   "key": "L20",
+   "description": "Fire suppression agent (HFC-227ea) and SF6 refills",
+   "naics": "325120",
+   "category": 1,
+   "entity": "North_Pole_4 LLC",
+   "unit": "kg",
+   "required_quantity": 24378.8736681887,
+   "price_usd": 35,
+   "required_spend_usd": 853260.578386606,
+   "ledger_quantity": 24378.9,
+   "ledger_usd": 853261.5,
+   "difference": 1.08010778587797e-06,
+   "check": "OK"
+  },
+  {
+   "key": "L21",
+   "description": "Legal services (letters are not contracts opinion)",
+   "naics": "541110",
+   "category": 1,
+   "entity": "Santa Claus Enterprises",
+   "unit": "USD",
+   "required_quantity": 50000000,
+   "price_usd": 1,
+   "required_spend_usd": 50000000,
+   "ledger_quantity": 0,
+   "ledger_usd": 50000000,
+   "difference": 0,
+   "check": "OK"
+  },
+  {
+   "key": "L22",
+   "description": "Property and casualty insurance (sleigh, mine)",
+   "naics": "524126",
+   "category": 1,
+   "entity": "Santa Claus Enterprises",
+   "unit": "USD",
+   "required_quantity": 120000000,
+   "price_usd": 1,
+   "required_spend_usd": 120000000,
+   "ledger_quantity": 0,
+   "ledger_usd": 120000000,
+   "difference": 0,
+   "check": "OK"
+  },
+  {
+   "key": "L23",
+   "description": "Accounting services",
+   "naics": "541211",
+   "category": 1,
+   "entity": "Santa Claus Enterprises",
+   "unit": "USD",
+   "required_quantity": 15000000,
+   "price_usd": 1,
+   "required_spend_usd": 15000000,
+   "ledger_quantity": 0,
+   "ledger_usd": 15000000,
+   "difference": 0,
+   "check": "OK"
+  },
+  {
+   "key": "L24",
+   "description": "Naughty or Nice software development",
+   "naics": "541511",
+   "category": 1,
+   "entity": "North_Pole_4 LLC",
+   "unit": "USD",
+   "required_quantity": 200000000,
+   "price_usd": 1,
+   "required_spend_usd": 200000000,
+   "ledger_quantity": 0,
+   "ledger_usd": 200000000,
+   "difference": 0,
+   "check": "OK"
+  },
+  {
+   "key": "L25",
+   "description": "Off site backup hosting",
+   "naics": "518210",
+   "category": 1,
+   "entity": "North_Pole_4 LLC",
+   "unit": "USD",
+   "required_quantity": 80000000,
+   "price_usd": 1,
+   "required_spend_usd": 80000000,
+   "ledger_quantity": 0,
+   "ledger_usd": 80000000,
+   "difference": 0,
+   "check": "OK"
+  },
+  {
+   "key": "L26",
+   "description": "Machinery maintenance and spare parts",
+   "naics": "811310",
+   "category": 1,
+   "entity": "North_Pole_2 LLC",
+   "unit": "USD",
+   "required_quantity": 600000000,
+   "price_usd": 1,
+   "required_spend_usd": 600000000,
+   "ledger_quantity": 0,
+   "ledger_usd": 600000000,
+   "difference": 0,
+   "check": "OK"
+  },
+  {
+   "key": "L27",
+   "description": "Servers for the Naughty or Nice data center",
+   "naics": "334111",
+   "category": 2,
+   "entity": "North_Pole_4 LLC",
+   "unit": "servers",
+   "required_quantity": 189497.716894977,
+   "price_usd": 8000,
+   "required_spend_usd": 1515981735.15982,
+   "ledger_quantity": 189498,
+   "ledger_usd": 1515984000,
+   "difference": 1.4939759034327e-06,
+   "check": "OK"
+  },
+  {
+   "key": "L28",
+   "description": "Mining machinery",
+   "naics": "333131",
+   "category": 2,
+   "entity": "North_Pole_3 LLC",
+   "unit": "USD",
+   "required_quantity": 800000000,
+   "price_usd": 1,
+   "required_spend_usd": 800000000,
+   "ledger_quantity": 0,
+   "ledger_usd": 800000000,
+   "difference": 0,
+   "check": "OK"
+  },
+  {
+   "key": "L29",
+   "description": "Elf housing renovation",
+   "naics": "236118",
+   "category": 2,
+   "entity": "North_Pole_1 LLC",
+   "unit": "USD",
+   "required_quantity": 1000000000,
+   "price_usd": 1,
+   "required_spend_usd": 1000000000,
+   "ledger_quantity": 0,
+   "ledger_usd": 1000000000,
+   "difference": 0,
+   "check": "OK"
+  },
+  {
+   "key": "L30",
+   "description": "Turbine generator overhaul",
+   "naics": "333611",
+   "category": 2,
+   "entity": "North_Pole_2 LLC",
+   "unit": "USD",
+   "required_quantity": 500000000,
+   "price_usd": 1,
+   "required_spend_usd": 500000000,
+   "ledger_quantity": 0,
+   "ledger_usd": 500000000,
+   "difference": 0,
+   "check": "OK"
+  },
+  {
+   "key": "L31",
+   "description": "New icebreaker (progress payment)",
+   "naics": "336611",
+   "category": 2,
+   "entity": "North_Pole_6 LLC",
+   "unit": "USD",
+   "required_quantity": 900000000,
+   "price_usd": 1,
+   "required_spend_usd": 900000000,
+   "ledger_quantity": 0,
+   "ledger_usd": 900000000,
+   "difference": 0,
+   "check": "OK"
+  },
+  {
+   "key": "L32",
+   "description": "Marine gas oil for icebreakers",
+   "naics": "324110",
+   "category": 3,
+   "entity": "North_Pole_6 LLC",
+   "unit": "gallons",
+   "required_quantity": 53050854.0372671,
+   "price_usd": 3.2,
+   "required_spend_usd": 169762732.919255,
+   "ledger_quantity": 53050854,
+   "ledger_usd": 169762732.8,
+   "difference": -7.02478519798433e-10,
+   "check": "OK"
+  },
+  {
+   "key": "L33",
+   "description": "Jet fuel for leased cargo aircraft",
+   "naics": "324110",
+   "category": 3,
+   "entity": "North_Pole_6 LLC",
+   "unit": "gallons",
+   "required_quantity": 71221122.1122112,
+   "price_usd": 2.8,
+   "required_spend_usd": 199419141.914191,
+   "ledger_quantity": 71221122,
+   "ledger_usd": 199419141.6,
+   "difference": -1.5755329263456e-09,
+   "check": "OK"
+  },
+  {
+   "key": "L34",
+   "description": "Diesel for mining equipment",
+   "naics": "324110",
+   "category": 3,
+   "entity": "North_Pole_3 LLC",
+   "unit": "gallons",
+   "required_quantity": 6603773.58490566,
+   "price_usd": 3.5,
+   "required_spend_usd": 23113207.5471698,
+   "ledger_quantity": 6603773.6,
+   "ledger_usd": 23113207.6,
+   "difference": 2.28571450655579e-09,
+   "check": "OK"
+  },
+  {
+   "key": "L35",
+   "description": "Diesel for snowplows and snowmobiles",
+   "naics": "324110",
+   "category": 3,
+   "entity": "North_Pole_1 LLC",
+   "unit": "gallons",
+   "required_quantity": 15408805.0314465,
+   "price_usd": 3.5,
+   "required_spend_usd": 53930817.6100629,
+   "ledger_quantity": 15408805.2,
+   "ledger_usd": 53930818.2,
+   "difference": 1.09387756630497e-08,
+   "check": "OK"
+  },
+  {
+   "key": "L36",
+   "description": "Ocean freight to the Arctic drop off port",
+   "naics": "483111",
+   "category": 4,
+   "entity": "North_Pole_5 LLC",
+   "unit": "t",
+   "required_quantity": 11982250,
+   "price_usd": 90,
+   "required_spend_usd": 1078402500,
+   "ledger_quantity": 11982250.4,
+   "ledger_usd": 1078402536,
+   "difference": 3.33827117060537e-08,
+   "check": "OK"
+  },
+  {
+   "key": "L37",
+   "description": "Trucking from suppliers to ports of loading",
+   "naics": "484121",
+   "category": 4,
+   "entity": "North_Pole_5 LLC",
+   "unit": "t",
+   "required_quantity": 11982250,
+   "price_usd": 35,
+   "required_spend_usd": 419378750,
+   "ledger_quantity": 11982250,
+   "ledger_usd": 419378750,
+   "difference": 0,
+   "check": "OK"
+  },
+  {
+   "key": "L38",
+   "description": "Port handling and transshipment at the drop off port",
+   "naics": "488310",
+   "category": 4,
+   "entity": "North_Pole_5 LLC",
+   "unit": "t",
+   "required_quantity": 11982250,
+   "price_usd": 12,
+   "required_spend_usd": 143787000,
+   "ledger_quantity": 11982250,
+   "ledger_usd": 143787000,
+   "difference": 0,
+   "check": "OK"
+  },
+  {
+   "key": "L39",
+   "description": "Recycling of production scrap",
+   "naics": "562920",
+   "category": 5,
+   "entity": "North_Pole_5 LLC",
+   "unit": "t",
+   "required_quantity": 238625,
+   "price_usd": 40,
+   "required_spend_usd": 9545000,
+   "ledger_quantity": 238625,
+   "ledger_usd": 9545000,
+   "difference": 0,
+   "check": "OK"
+  },
+  {
+   "key": "L40",
+   "description": "Landfill of production scrap",
+   "naics": "562212",
+   "category": 5,
+   "entity": "North_Pole_5 LLC",
+   "unit": "t",
+   "required_quantity": 238625,
+   "price_usd": 60,
+   "required_spend_usd": 14317500,
+   "ledger_quantity": 238625,
+   "ledger_usd": 14317500,
+   "difference": 0,
+   "check": "OK"
+  },
+  {
+   "key": "L41",
+   "description": "Landfill of elf village waste",
+   "naics": "562212",
+   "category": 5,
+   "entity": "North_Pole_5 LLC",
+   "unit": "t",
+   "required_quantity": 1037500,
+   "price_usd": 60,
+   "required_spend_usd": 62250000,
+   "ledger_quantity": 1037500,
+   "ledger_usd": 62250000,
+   "difference": 0,
+   "check": "OK"
+  },
+  {
+   "key": "L42",
+   "description": "Commercial airfare (elf supplier visits)",
+   "naics": "481111",
+   "category": 6,
+   "entity": "North_Pole_5 LLC",
+   "unit": "USD",
+   "required_quantity": 8000000,
+   "price_usd": 1,
+   "required_spend_usd": 8000000,
+   "ledger_quantity": 0,
+   "ledger_usd": 8000000,
+   "difference": 0,
+   "check": "OK"
+  },
+  {
+   "key": "L43",
+   "description": "Hotels (elf supplier visits)",
+   "naics": "721110",
+   "category": 6,
+   "entity": "North_Pole_5 LLC",
+   "unit": "USD",
+   "required_quantity": 4000000,
+   "price_usd": 1,
+   "required_spend_usd": 4000000,
+   "ledger_quantity": 0,
+   "ledger_usd": 4000000,
+   "difference": 0,
+   "check": "OK"
+  }
+ ],
+ "materials": [
+  {
+   "material": "Plastics",
+   "kg_per_gift": 0.24,
+   "epa_material": "Mixed Plastics (EPA Emission Factors row 327)",
+   "recycled": 0.22,
+   "landfilled": 0.02,
+   "combusted": 2.34
+  },
+  {
+   "material": "Wood",
+   "kg_per_gift": 0.16,
+   "epa_material": "Dimensional Lumber (EPA Emission Factors row 309)",
+   "recycled": 0.17,
+   "landfilled": 0.17,
+   "combusted": 0.05
+  },
+  {
+   "material": "Textiles",
+   "kg_per_gift": 0.16,
+   "epa_material": "Carpet (proxy for synthetic fibre) (EPA Emission Factors row 332)",
+   "recycled": 0.02,
+   "landfilled": 0.02,
+   "combusted": 1.68
+  },
+  {
+   "material": "Paper (product)",
+   "kg_per_gift": 0.12,
+   "epa_material": "Mixed Paper (general) (EPA Emission Factors row 323)",
+   "recycled": 0.07,
+   "landfilled": 0.89,
+   "combusted": 0.05
+  },
+  {
+   "material": "Electronics and batteries",
+   "kg_per_gift": 0.08,
+   "epa_material": "Mixed Electronics (EPA Emission Factors row 339)",
+   "recycled": 0.02,
+   "landfilled": 0.02,
+   "combusted": 0.96
+  },
+  {
+   "material": "Metal",
+   "kg_per_gift": 0.024,
+   "epa_material": "Mixed Metals (EPA Emission Factors row 326)",
+   "recycled": 0.23,
+   "landfilled": 0.02,
+   "combusted": 0.01
+  },
+  {
+   "material": "Paint",
+   "kg_per_gift": 0.016,
+   "epa_material": "Mixed Plastics (dried paint film) (EPA Emission Factors row 327)",
+   "recycled": 0.22,
+   "landfilled": 0.02,
+   "combusted": 2.34
+  },
+  {
+   "material": "Packaging (paperboard)",
+   "kg_per_gift": 0.25,
+   "epa_material": "Corrugated Containers (EPA Emission Factors row 303)",
+   "recycled": 0.11,
+   "landfilled": 1,
+   "combusted": 0.05
+  },
+  {
+   "material": "Wrapping paper",
+   "kg_per_gift": 0.1,
+   "epa_material": "Mixed Paper (primarily residential) (EPA Emission Factors row 324)",
+   "recycled": 0.07,
+   "landfilled": 0.86,
+   "combusted": 0.05
+  }
+ ],
+ "mod_log": [
+  {
+   "Mod ID": "M00",
+   "Date": "2026-12-01",
+   "Type": "File",
+   "Sheet or part": "Whole workbook",
+   "What was added or changed": "Copy of EPA calculator_tool.xlsm (September 2024). Every version (SCE_MSI_Calculator_EPAExtended_vN.xlsm) is rebuilt from the EPA original by the build script; current version in planning_v3.md. Original EPA file kept unchanged",
+   "Why (EPA calculator gap)": "Keep the EPA original as the reference",
+   "Method and source": "Package level XML edit (scripts/build_epa_extended_v12.py); EPA macros, ActiveX controls and validation lists untouched",
+   "Inputs": null,
+   "Outputs feed into": null,
+   "GHG Protocol note": null,
+   "Status": "Done"
+  },
+  {
+   "Mod ID": "M01",
+   "Date": "2026-12-01",
+   "Type": "Workbook setting",
+   "Sheet or part": "workbook.xml calcPr",
+   "What was added or changed": "Set fullCalcOnLoad so Excel recalculates all formulas when the file opens",
+   "Why (EPA calculator gap)": "New SCE sheets are written without cached values",
+   "Method and source": "Workbook calculation property",
+   "Inputs": null,
+   "Outputs feed into": "All sheets",
+   "GHG Protocol note": null,
+   "Status": "Done"
+  },
+  {
+   "Mod ID": "M02",
+   "Date": "2026-12-01",
+   "Type": "New sheet",
+   "Sheet or part": "SCE Mod Log",
+   "What was added or changed": "This log",
+   "Why (EPA calculator gap)": "Document every change to the EPA tool",
+   "Method and source": null,
+   "Inputs": null,
+   "Outputs feed into": null,
+   "GHG Protocol note": null,
+   "Status": "Done"
+  },
+  {
+   "Mod ID": "M03",
+   "Date": "2026-12-01",
+   "Type": "New sheet",
+   "Sheet or part": "SCE Activity Data",
+   "What was added or changed": "Activity drivers: gifts, elves, electricity, data center, heat, efficiencies, geothermal share, coal energy and tonnage, stocking coal",
+   "Why (EPA calculator gap)": "EPA tool takes final fuel quantities only; Santa's coal is derived from energy demand",
+   "Method and source": "Bottom up energy model; links EPA Heat Content D15",
+   "Inputs": "Orange cells",
+   "Outputs feed into": "EPA Stationary Combustion F16 and F17 (linked to B31 and B32), SCE Coal Mine Methane, SCE Scope 3 Supplement",
+   "GHG Protocol note": "Supports completeness and transparency",
+   "Status": "Done; placeholders flagged"
+  },
+  {
+   "Mod ID": "M04",
+   "Date": "2026-12-01",
+   "Type": "New sheet",
+   "Sheet or part": "SCE Coal Mine Methane",
+   "What was added or changed": "Fugitive CH4 from underground coal mining and post mining",
+   "Why (EPA calculator gap)": "No fugitive mining emissions sheet in the EPA tool",
+   "Method and source": "IPCC 2006 Volume 2 Chapter 4, Tier 1 underground; GWP from EPA named range CH4_GWP",
+   "Inputs": "Coal mined (Activity Data B30)",
+   "Outputs feed into": "SCE Consolidated Summary C6",
+   "GHG Protocol note": "Scope 1 fugitive; owned mine",
+   "Status": "Done"
+  },
+  {
+   "Mod ID": "M05",
+   "Date": "2026-12-01",
+   "Type": "New sheet",
+   "Sheet or part": "SCE Reindeer",
+   "What was added or changed": "Enteric fermentation and manure CH4 from owned reindeer",
+   "Why (EPA calculator gap)": "No livestock sheet in the EPA tool",
+   "Method and source": "IPCC 2006 Volume 4 Chapter 10, Tier 1 (deer as proxy); GWP from CH4_GWP",
+   "Inputs": "Herd size, emission factors",
+   "Outputs feed into": "SCE Consolidated Summary C7",
+   "GHG Protocol note": "Scope 1 (owned livestock)",
+   "Status": "Done; manure factor to source"
+  },
+  {
+   "Mod ID": "M06",
+   "Date": "2026-12-01",
+   "Type": "New sheet",
+   "Sheet or part": "SCE Scope 3 Supplement",
+   "What was added or changed": "Scope 3 categories 1, 2, 12 (reported) and 11 (disclosed only)",
+   "Why (EPA calculator gap)": "EPA tool covers only business travel, commuting, upstream transport and waste",
+   "Method and source": "Placeholders; default method is spend based with EPA Supply Chain GHG Emission Factors v1.3 and CPI-U deflator 0.8795",
+   "Inputs": "Gifts, wrapping, stocking coal",
+   "Outputs feed into": "SCE Consolidated Summary C12 and C16",
+   "GHG Protocol note": "Gifts not sold: category 11 disclosed, not reported",
+   "Status": "Done; spend based method in Session 2.8"
+  },
+  {
+   "Mod ID": "M07",
+   "Date": "2026-12-01",
+   "Type": "New sheet",
+   "Sheet or part": "SCE Consolidated Summary",
+   "What was added or changed": "Full inventory total: EPA Summary gross figures plus SCE supplemental lines",
+   "Why (EPA calculator gap)": "EPA Summary does not include supplemental sources and nets offsets",
+   "Method and source": "Links to EPA Summary G40, G50, G59, G72 to G75, G80, G81 and Offsets",
+   "Inputs": null,
+   "Outputs feed into": "Public web page and inventory v3",
+   "GHG Protocol note": "Gross reporting; offsets shown separately and never deducted",
+   "Status": "Done"
+  },
+  {
+   "Mod ID": "M08",
+   "Date": "2026-12-01",
+   "Type": "Convention",
+   "Sheet or part": "EPA Summary sheet",
+   "What was added or changed": "EPA Net columns (I40, I50, I59, I72 to I75, H65, H66) are not used for reporting. EPA sheet itself not modified",
+   "Why (EPA calculator gap)": "EPA tool deducts offsets from gross",
+   "Method and source": "GHG Protocol Corporate Standard",
+   "Inputs": null,
+   "Outputs feed into": null,
+   "GHG Protocol note": "Offsets reported separately from the inventory",
+   "Status": "Done"
+  },
+  {
+   "Mod ID": "M09",
+   "Date": "2026-12-01",
+   "Type": "Sheet structure",
+   "Sheet or part": "All SCE input sheets",
+   "What was added or changed": "v2: Status column (Placeholder, Agreed, Revised, Calculated) and Data quality column on every input row; data center PUE added (Activity Data B16); row references shifted accordingly",
+   "Why (EPA calculator gap)": "EPA tool has no input status or data quality tracking",
+   "Method and source": "Practice adapted from inventory management tools; joint accounting sessions in planning_v3.md",
+   "Inputs": null,
+   "Outputs feed into": "SCE Consolidated Summary C18 and C19",
+   "GHG Protocol note": "Transparency and accuracy principles",
+   "Status": "Done"
+  },
+  {
+   "Mod ID": "M10",
+   "Date": "2026-12-01",
+   "Type": "Check",
+   "Sheet or part": "SCE Consolidated Summary",
+   "What was added or changed": "Launch gate: count of placeholders in reported lines (C18) and inventory status (C19)",
+   "Why (EPA calculator gap)": "Prevent publishing proof of concept values",
+   "Method and source": "COUNTIF over Status columns",
+   "Inputs": "Status columns",
+   "Outputs feed into": "Launch decision (December 14)",
+   "GHG Protocol note": null,
+   "Status": "Done"
+  },
+  {
+   "Mod ID": "M11",
+   "Date": "2026-12-01",
+   "Type": "New sheet",
+   "Sheet or part": "SCE Entities",
+   "What was added or changed": "Group structure: holding plus North_Pole_1 to North_Pole_8 LLC, ownership, partners, control, inclusion % under equity share, financial control and operational control; selected approach in B4",
+   "Why (EPA calculator gap)": "EPA tool has no consolidation features",
+   "Method and source": "GHG Protocol Corporate Standard, Chapter 3",
+   "Inputs": "Ownership and control",
+   "Outputs feed into": "Consolidation and web page comparison (Session 2.10)",
+   "GHG Protocol note": "Operational control selected; equity share shown as comparison",
+   "Status": "Done"
+  },
+  {
+   "Mod ID": "M12",
+   "Date": "2026-12-01",
+   "Type": "New sheet",
+   "Sheet or part": "SCE EEIO Factors",
+   "What was added or changed": "Full EPA Supply Chain GHG Emission Factors v1.3 CO2e table (1,016 rows) plus CPI-U deflator",
+   "Why (EPA calculator gap)": "EPA calculator has no spend based factors",
+   "Method and source": "US EPA v1.3, DOI 10.23719/1531143; BLS CPI-U",
+   "Inputs": "emission_factor_V1 CSV",
+   "Outputs feed into": "SCE AP Ledger",
+   "GHG Protocol note": "Spend based method, Scope 3 Technical Guidance",
+   "Status": "Done"
+  },
+  {
+   "Mod ID": "M13",
+   "Date": "2026-12-01",
+   "Type": "New sheet",
+   "Sheet or part": "SCE AP Ledger",
+   "What was added or changed": "FICTIONAL 2026 accounts payable ledger of North_Pole_5 LLC (Polar Procurement): invoices, fictional suppliers, amounts, FX, NAICS mapping, Scope 3 category, emissions",
+   "Why (EPA calculator gap)": "Spend based Scope 3 needs purchase records",
+   "Method and source": "Spend x deflator x EPA factor with margins; materials mapped to material NAICS codes, never toy manufacturing",
+   "Inputs": "Invoice lines",
+   "Outputs feed into": "SCE Scope 3 Supplement categories 1 to 6",
+   "GHG Protocol note": "All values placeholders until Session 2.8",
+   "Status": "Done; placeholders"
+  },
+  {
+   "Mod ID": "M14",
+   "Date": "2026-12-01",
+   "Type": "Sheet change",
+   "Sheet or part": "SCE Scope 3 Supplement and SCE Consolidated Summary",
+   "What was added or changed": "Categories 1 to 6 now summed from the ledger; per gift placeholders removed; category 14 row added; ledger placeholder check added",
+   "Why (EPA calculator gap)": null,
+   "Method and source": null,
+   "Inputs": null,
+   "Outputs feed into": null,
+   "GHG Protocol note": null,
+   "Status": "Done"
+  },
+  {
+   "Mod ID": "M15",
+   "Date": "2026-12-01",
+   "Type": "Data entry",
+   "Sheet or part": "EPA Boundary Questions E17 to E43",
+   "What was added or changed": "13 answers (Y or N) entered in the EPA validation cells; no formula, validation or format changed",
+   "Why (EPA calculator gap)": "Session 2.1 boundary decisions",
+   "Method and source": "EPA calculator workflow, step 1 (Define)",
+   "Inputs": null,
+   "Outputs feed into": "Determines which EPA sheets are used",
+   "GHG Protocol note": "Operational boundary per GHG Protocol Corporate Standard, Chapter 4",
+   "Status": "Done"
+  },
+  {
+   "Mod ID": "M16",
+   "Date": "2026-12-01",
+   "Type": "New sheet",
+   "Sheet or part": "SCE Boundary",
+   "What was added or changed": "Reasons for each EPA boundary answer and the screening of all 15 Scope 3 categories",
+   "Why (EPA calculator gap)": "EPA sheet has no field for reasons or Scope 3 screening",
+   "Method and source": "GHG Protocol Scope 3 Standard, Chapter 6",
+   "Inputs": null,
+   "Outputs feed into": "Inventory v3 and web page",
+   "GHG Protocol note": "Exclusions justified",
+   "Status": "Done"
+  },
+  {
+   "Mod ID": "M17",
+   "Date": "2026-12-01",
+   "Type": "Sheet change",
+   "Sheet or part": "SCE Activity Data",
+   "What was added or changed": "v5: Session 2.2 values agreed; workshop electricity per kg of product with gift mass rows (product, packaging, wrapping); coal split into power station (B31) and boilers (B32); CO2e coal factor (B33); plant average emission rate (B34); gift mass total (B35); references in other SCE sheets updated",
+   "Why (EPA calculator gap)": "Session 2.2 decisions",
+   "Method and source": null,
+   "Inputs": null,
+   "Outputs feed into": "EPA Stationary Combustion, SCE Coal Mine Methane, SCE Scope 3 Supplement",
+   "GHG Protocol note": null,
+   "Status": "Done"
+  },
+  {
+   "Mod ID": "M18",
+   "Date": "2026-12-01",
+   "Type": "Data entry",
+   "Sheet or part": "EPA Stationary Combustion F16 and F17 (Table 1)",
+   "What was added or changed": "Two sources entered: NP2-PS coal power station and NP1-BLR coal heating boilers, bituminous coal in MMBtu, quantities linked by formula to SCE Activity Data B31 and B32; no EPA formula, validation or format changed",
+   "Why (EPA calculator gap)": "Coal combustion is Scope 1 stationary combustion",
+   "Method and source": "EPA calculator",
+   "Inputs": "SCE Activity Data",
+   "Outputs feed into": "EPA Summary G32 and G40",
+   "GHG Protocol note": null,
+   "Status": "Done"
+  },
+  {
+   "Mod ID": "M19",
+   "Date": "2026-12-01",
+   "Type": "Sheet change",
+   "Sheet or part": "SCE Activity Data rows 27 to 30; SCE Scope 3 Supplement rows 11, 13, 14",
+   "What was added or changed": "v6: stocking coal removed (Santa gives no coal); coal mass balance (mined = burned + stockpile change + coal sold or given); category 11 and 12 rows set to Reported; standing rule row for coal distributed as a planned gift (zero in 2026)",
+   "Why (EPA calculator gap)": "Session 2.3 decisions",
+   "Method and source": "GHG Protocol Scope 3 Standard: use phase of distributed fuels in category 11 minimum boundary",
+   "Inputs": null,
+   "Outputs feed into": "SCE Coal Mine Methane, SCE Consolidated Summary",
+   "GHG Protocol note": "Self produced fuel: upstream emissions are Scope 1, not category 3",
+   "Status": "Done"
+  },
+  {
+   "Mod ID": "M20",
+   "Date": "2026-12-01",
+   "Type": "Note",
+   "Sheet or part": "EPA Business Travel, Upstream Trans and Dist, Waste: cell A4",
+   "What was added or changed": "Visible note that these sheets are intentionally empty: categories 4, 5 and 6 are calculated spend based in the SCE AP Ledger; no EPA formula, validation or format changed",
+   "Why (EPA calculator gap)": "Avoid double counting while Boundary Questions answer Yes for these sources",
+   "Method and source": "Spend based method (agreed default); switch to EPA sheets when activity data (tonne miles, distances, waste tonnage) become available, recorded as a methodology change",
+   "Inputs": null,
+   "Outputs feed into": "EPA Summary G72 to G75 remain zero",
+   "GHG Protocol note": "Completeness and transparency",
+   "Status": "Done"
+  },
+  {
+   "Mod ID": "M21",
+   "Date": "2026-12-01",
+   "Type": "Sheet change",
+   "Sheet or part": "SCE Activity Data rows 36 to 41 and B21",
+   "What was added or changed": "v8: separate warehouse heating line (packaged gift volume, rack height, usable floor share, floor area, heat intensity, heat demand) added to heat demand; EPA source NP1-BLR description now includes warehouses",
+   "Why (EPA calculator gap)": "Warehouse heating agreed as a separate line",
+   "Method and source": "Floor area from stored volume; heat intensity from heat loss and degree days",
+   "Inputs": null,
+   "Outputs feed into": "SCE Activity Data B21, B32; EPA Stationary Combustion F17",
+   "GHG Protocol note": null,
+   "Status": "Done"
+  },
+  {
+   "Mod ID": "M22",
+   "Date": "2026-12-01",
+   "Type": "Data entry",
+   "Sheet or part": "EPA Summary E15, E17, E20, F21, H21, E23, E24, E25",
+   "What was added or changed": "Organization information entered (name, address, reporting period, preparer, contact, date prepared marked draft)",
+   "Why (EPA calculator gap)": "Required EPA input cells",
+   "Method and source": "EPA calculator, Summary sheet",
+   "Inputs": "Register EPA-01 to EPA-08",
+   "Outputs feed into": null,
+   "GHG Protocol note": null,
+   "Status": "Done"
+  },
+  {
+   "Mod ID": "M23",
+   "Date": "2026-12-01",
+   "Type": "Build process",
+   "Sheet or part": "Whole workbook; new sheet SCE EPA Coverage",
+   "What was added or changed": "v9: all decisions read from written registers (inputs, EPA input cells, EPA sheet coverage); the build stops if a register line cannot be applied or an input has no register line; coverage sheet shows the status of every EPA data entry sheet",
+   "Why (EPA calculator gap)": "Make every update traceable to a written decision and visible when pending",
+   "Method and source": "registers/*.csv",
+   "Inputs": "Registers",
+   "Outputs feed into": "All SCE sheets and EPA input cells",
+   "GHG Protocol note": "Documentation and quality management",
+   "Status": "Done"
+  },
+  {
+   "Mod ID": "M24",
+   "Date": "2026-12-01",
+   "Type": "New sheet",
+   "Sheet or part": "SCE Fleet",
+   "What was added or changed": "Fleet fuel from freight demand: freight (gift materials, scrap, elf food, diesel, supplies), air and sea split, distances, fuel intensities, densities, fuel volumes in gallons",
+   "Why (EPA calculator gap)": "EPA Mobile Sources needs fuel volumes; Santa's fleet fuel is derived from freight",
+   "Method and source": "Freight x distance x fuel intensity",
+   "Inputs": "Register inputs (SCE Fleet)",
+   "Outputs feed into": "EPA Mobile Sources F23 to F26",
+   "GHG Protocol note": "Scope 1 mobile combustion",
+   "Status": "Done"
+  },
+  {
+   "Mod ID": "M25",
+   "Date": "2026-12-01",
+   "Type": "Data entry",
+   "Sheet or part": "EPA Mobile Sources rows 23 to 26 (Table 1)",
+   "What was added or changed": "NP6-ICE (Ships and Boats - Diesel), NP6-AIR (Aircraft - Jet Fuel), NP3-MIN (Construction/Mining Equipment - Diesel Equipment), NP1-SNW (Industrial/Commercial Equipment - Diesel); fuel usage linked to SCE Fleet; no EPA formula, validation or format changed",
+   "Why (EPA calculator gap)": "Session 2.4",
+   "Method and source": "EPA calculator",
+   "Inputs": "SCE Fleet",
+   "Outputs feed into": "EPA Summary G33 and G40",
+   "GHG Protocol note": null,
+   "Status": "Done"
+  },
+  {
+   "Mod ID": "M26",
+   "Date": "2026-12-01",
+   "Type": "Sheet change",
+   "Sheet or part": "SCE Reindeer",
+   "What was added or changed": "v11: herd of eight named reindeer; Finland reindeer enteric factor; deer manure CH4 factor; manure N2O (IPCC, solid storage); footprint per reindeer table and herd check; Consolidated Summary now links to B18",
+   "Why (EPA calculator gap)": "Session 2.5",
+   "Method and source": "IPCC 2006 Volume 4 Chapter 10; IPCC Emission Factor Database (Finland national inventory)",
+   "Inputs": "Register inputs (SCE Reindeer)",
+   "Outputs feed into": "SCE Consolidated Summary C7",
+   "GHG Protocol note": "Scope 1 owned livestock",
+   "Status": "Done"
+  },
+  {
+   "Mod ID": "M27",
+   "Date": "2026-12-02",
+   "Type": "New sheet and data entry",
+   "Sheet or part": "SCE Fire and SF6; EPA Fire Suppression E48, E52, A63; EPA Stationary Combustion row 18; SCE Activity Data rows 42 to 46",
+   "What was added or changed": "Fire suppression (HFC-227ea in the data center, CO2 in the mine and power station) entered with EPA Option 2 (recharge); SF6 from switchgear as a supplemental line; wood fireplaces as EPA source NP1-WOOD; no EPA formula, validation or format changed",
+   "Why (EPA calculator gap)": "Session 2.6 (delegated decisions D-2.6-01 to D-2.6-04)",
+   "Method and source": "EPA calculator Option 2; IEC 62271-1 leak rate; NFPA 2001 design quantity",
+   "Inputs": "Register inputs",
+   "Outputs feed into": "EPA Summary G32, G35, G40, G80; SCE Consolidated Summary C8",
+   "GHG Protocol note": "Scope 1 fugitive and stationary; biogenic CO2 outside the scopes",
+   "Status": "Done"
+  },
+  {
+   "Mod ID": "M28",
+   "Date": "2026-12-02",
+   "Type": "New sheet and rebuild",
+   "Sheet or part": "SCE Procurement; SCE AP Ledger",
+   "What was added or changed": "Ledger rebuilt from physical requirements (gift materials by agreed material mix, elf food, uniforms, reindeer feed, firewood, gases, fuels reconciled to SCE Fleet, servers, freight, waste) at decided prices, all invoices in USD; procurement key in column T; reconciliation table with a zero tolerance check",
+   "Why (EPA calculator gap)": "Session 2.8: replace the 97 placeholder lines",
+   "Method and source": "Spend based (EPA USEEIO v1.3 with margins, CPI-U deflator)",
+   "Inputs": "Register inputs (SCE Procurement)",
+   "Outputs feed into": "SCE Scope 3 Supplement categories 1 to 6",
+   "GHG Protocol note": "Scope 3 Standard, spend based method",
+   "Status": "Done"
+  },
+  {
+   "Mod ID": "M29",
+   "Date": "2026-12-02",
+   "Type": "New sheets",
+   "Sheet or part": "SCE Countries; SCE Franchises; SCE Scope 3 Supplement rows 11 to 13",
+   "What was added or changed": "Category 11 (lifetime electricity of powered gifts x country grid) and category 12 (gift, packaging and wrapping mass x country treatment mix x EPA WARM based factors) for 236 countries with gap fill rules; category 14 average data for licensed mall Santas",
+   "Why (EPA calculator gap)": "Session 2.9",
+   "Method and source": "UN WPP 2024, Ember via OWID, World Bank What a Waste, EPA Emission Factors rows 303 to 339",
+   "Inputs": "Country data files (SHA-256 in country_data_V1.md)",
+   "Outputs feed into": "SCE Scope 3 Supplement I11 to I13",
+   "GHG Protocol note": "Scope 3 categories 11, 12 and 14",
+   "Status": "Done"
+  },
+  {
+   "Mod ID": "M30",
+   "Date": "2026-12-02",
+   "Type": "Sheet change",
+   "Sheet or part": "SCE Consolidated Summary",
+   "What was added or changed": "SF6 line in Scope 1; checks for reconciliation and internal checks; count of delegated inputs; equity share comparison (rows 26 to 37)",
+   "Why (EPA calculator gap)": "Session 2.10",
+   "Method and source": "GHG Protocol Corporate Standard, Chapter 3",
+   "Inputs": null,
+   "Outputs feed into": "Inventory v3 and web page",
+   "GHG Protocol note": "Operational control reported; equity share shown for comparison",
+   "Status": "Done"
+  },
+  {
+   "Mod ID": "M31",
+   "Date": "2026-12-02",
+   "Type": "Convention",
+   "Sheet or part": "EPA Fire Suppression Table 3",
+   "What was added or changed": "Table 3 (screening) not used: F115 adds SUM(F69:F104), which is in lb, to kg values before dividing by 1,000, overstating results by a factor of 2.2. Option 2 used instead. EPA sheet not modified",
+   "Why (EPA calculator gap)": "EPA tool unit issue found in Session 2.6",
+   "Method and source": null,
+   "Inputs": null,
+   "Outputs feed into": null,
+   "GHG Protocol note": "Accuracy principle",
+   "Status": "Done"
+  }
+ ],
+ "epa_coverage": [
+  {
+   "sheet": "Summary",
+   "status": "Filled",
+   "session": "2.1",
+   "note": "Organization information (EPA-01 to EPA-08); totals are EPA formulas",
+   "cells": 8
+  },
+  {
+   "sheet": "Boundary Questions",
+   "status": "Filled",
+   "session": "2.1",
+   "note": "13 answers",
+   "cells": 13
+  },
+  {
+   "sheet": "Stationary Combustion",
+   "status": "Filled",
+   "session": "2.2",
+   "note": "NP2-PS and NP1-BLR (coal), NP1-WOOD (fireplaces), linked to SCE Activity Data",
+   "cells": 15
+  },
+  {
+   "sheet": "Mobile Sources",
+   "status": "Filled",
+   "session": "2.4",
+   "note": "NP6-ICE, NP6-AIR, NP3-MIN, NP1-SNW, linked to SCE Fleet",
+   "cells": 20
+  },
+  {
+   "sheet": "Refrigeration and AC",
+   "status": "Not applicable",
+   "session": "2.1",
+   "note": "Answer N",
+   "cells": 0
+  },
+  {
+   "sheet": "Fire Suppression",
+   "status": "Filled",
+   "session": "2.6",
+   "note": "Option 2 simplified material balance (recharge of HFC-227ea and CO2), linked to SCE Fire and SF6; note in A63",
+   "cells": 3
+  },
+  {
+   "sheet": "Purchased Gases",
+   "status": "Not applicable",
+   "session": "2.1",
+   "note": "Answer N",
+   "cells": 0
+  },
+  {
+   "sheet": "Electricity",
+   "status": "Not applicable",
+   "session": "2.1",
+   "note": "Self generated, Scope 1; no purchased electricity",
+   "cells": 0
+  },
+  {
+   "sheet": "Steam",
+   "status": "Not applicable",
+   "session": "2.1",
+   "note": "Answer N",
+   "cells": 0
+  },
+  {
+   "sheet": "Business Travel",
+   "status": "Intentionally empty",
+   "session": "2.1",
+   "note": "Spend based in SCE AP Ledger (note in A4)",
+   "cells": 1
+  },
+  {
+   "sheet": "Commuting",
+   "status": "Not applicable",
+   "session": "2.1",
+   "note": "Answer N",
+   "cells": 0
+  },
+  {
+   "sheet": "Upstream Trans and Dist",
+   "status": "Intentionally empty",
+   "session": "2.1",
+   "note": "Spend based in SCE AP Ledger (note in A4)",
+   "cells": 1
+  },
+  {
+   "sheet": "Waste",
+   "status": "Intentionally empty",
+   "session": "2.1",
+   "note": "Spend based in SCE AP Ledger (note in A4)",
+   "cells": 1
+  },
+  {
+   "sheet": "Offsets",
+   "status": "Not applicable",
+   "session": "2.1",
+   "note": "Answer N",
+   "cells": 0
+  }
+ ],
+ "boundary_questions": [
+  {
+   "cell": "Boundary Questions E17",
+   "question": "Stationary combustion",
+   "answer": "Y",
+   "reason": "Coal power station (North_Pole_2), coal boilers and bakery ovens (North_Pole_1), wood fireplaces"
+  },
+  {
+   "cell": "Boundary Questions E19",
+   "question": "Mobile sources",
+   "answer": "Y",
+   "reason": "Icebreakers and leased cargo aircraft operated by Santa (North_Pole_6), snowmobiles, plows, mining equipment"
+  },
+  {
+   "cell": "Boundary Questions E21",
+   "question": "Refrigeration and air conditioning",
+   "answer": "N",
+   "reason": "The Pole is the freezer; data center cooled by outside air"
+  },
+  {
+   "cell": "Boundary Questions E23",
+   "question": "Fire suppression",
+   "answer": "Y",
+   "reason": "Gas fire suppression systems in the data center and the mine"
+  },
+  {
+   "cell": "Boundary Questions E25",
+   "question": "Purchased gases",
+   "answer": "N",
+   "reason": "No industrial gases purchased"
+  },
+  {
+   "cell": "Boundary Questions E27",
+   "question": "Electricity",
+   "answer": "Y",
+   "reason": "Facilities use electricity, all self generated by the coal station (Scope 1); no purchased electricity, so the Electricity sheet stays at zero"
+  },
+  {
+   "cell": "Boundary Questions E29",
+   "question": "Steam",
+   "answer": "N",
+   "reason": "No purchased steam"
+  },
+  {
+   "cell": "Boundary Questions E31",
+   "question": "Market based instruments (RECs, PPAs, supplier factors)",
+   "answer": "N",
+   "reason": "No purchased electricity"
+  },
+  {
+   "cell": "Boundary Questions E35",
+   "question": "Business travel",
+   "answer": "Y",
+   "reason": "Elves fly commercial to visit suppliers (ledger category 6)"
+  },
+  {
+   "cell": "Boundary Questions E37",
+   "question": "Employee commuting",
+   "answer": "N",
+   "reason": "Elves live on site"
+  },
+  {
+   "cell": "Boundary Questions E39",
+   "question": "Upstream transportation and distribution",
+   "answer": "Y",
+   "reason": "Ocean and truck freight and port handling from suppliers to the Arctic drop off port (ledger category 4); last leg by Santa's own fleet (Scope 1)"
+  },
+  {
+   "cell": "Boundary Questions E41",
+   "question": "Waste generated in operations",
+   "answer": "Y",
+   "reason": "Waste shipped back and landfilled at the drop off port (ledger category 5)"
+  },
+  {
+   "cell": "Boundary Questions E43",
+   "question": "Offsets",
+   "answer": "N",
+   "reason": "No offsets purchased"
+  }
+ ],
+ "consolidated": [
+  {
+   "scope": "Scope 1",
+   "line": "EPA calculator, Scope 1 gross",
+   "value": 14177734.1885369,
+   "note": "EPA Summary G40: stationary (coal, wood), mobile, fire suppression"
+  },
+  {
+   "scope": "Scope 1",
+   "line": "Coal mine methane",
+   "value": 1877823.81587342,
+   "note": "SCE Coal Mine Methane B14"
+  },
+  {
+   "scope": "Scope 1",
+   "line": "Reindeer",
+   "value": 4.64671671428571,
+   "note": "SCE Reindeer B18 (eight named reindeer)"
+  },
+  {
+   "scope": "Scope 1",
+   "line": "SF6 from electrical switchgear",
+   "value": 1410,
+   "note": "SCE Fire and SF6 B29"
+  },
+  {
+   "scope": "Scope 1",
+   "line": "Total Scope 1",
+   "value": 16056972.651127,
+   "note": "Operational control (SCE Entities B4)"
+  },
+  {
+   "scope": "Scope 2",
+   "line": "Location based (EPA)",
+   "value": 0,
+   "note": "EPA Summary G50. Zero: no purchased energy under operational control"
+  },
+  {
+   "scope": "Scope 2",
+   "line": "Market based (EPA)",
+   "value": 0,
+   "note": "EPA Summary G59. Zero"
+  },
+  {
+   "scope": "Scope 3",
+   "line": "EPA calculator categories (travel, commuting, upstream transport, waste)",
+   "value": 0,
+   "note": "Zero by design; Scope 3 is calculated in the SCE sheets"
+  },
+  {
+   "scope": "Scope 3",
+   "line": "SCE supplement, reported",
+   "value": 31372197.5353882,
+   "note": "Categories 1 to 6, 11, 12, 14"
+  },
+  {
+   "scope": "Scope 3",
+   "line": "Total Scope 3",
+   "value": 31372197.5353882,
+   "note": null
+  },
+  {
+   "scope": "Total",
+   "line": "Gross total (Scope 1 + Scope 2 location based + Scope 3)",
+   "value": 47429170.1865152,
+   "note": "Gross. Offsets are never netted"
+  },
+  {
+   "scope": "Memo",
+   "line": "Biogenic CO2 (wood fireplaces)",
+   "value": 85075,
+   "note": "Reported separately, outside the scopes"
+  },
+  {
+   "scope": "Memo",
+   "line": "Disclosed only (outside the total)",
+   "value": 0,
+   "note": "None in 2026"
+  },
+  {
+   "scope": "Memo",
+   "line": "Purchased offsets",
+   "value": 0,
+   "note": "Shown for transparency only; not deducted"
+  },
+  {
+   "scope": "Check",
+   "line": "Placeholders remaining in reported input rows",
+   "value": 0,
+   "note": "Must be 0 before launch"
+  },
+  {
+   "scope": "Check",
+   "line": "Ledger lines still placeholder",
+   "value": 0,
+   "note": "Must be 0 before launch"
+  },
+  {
+   "scope": "Check",
+   "line": "Procurement lines not reconciled to the ledger",
+   "value": 0,
+   "note": "Must be 0 before launch"
+  },
+  {
+   "scope": "Check",
+   "line": "Failed internal checks (fire, material mix, gifts, gift mass, herd)",
+   "value": 0,
+   "note": "Must be 0 before launch"
+  },
+  {
+   "scope": "Memo",
+   "line": "Inputs decided by Claude under delegation (for Robin's review)",
+   "value": 74,
+   "note": "Status Delegated; see registers/SCE_MSI_Register_DecisionLog_v1.csv"
+  },
+  {
+   "scope": "Check",
+   "line": "Inventory status",
+   "value": "Complete: no placeholders, all checks pass",
+   "note": "Launch gate"
+  }
+ ],
+ "equity_lines": [
+  {
+   "scope": "Entity",
+   "line": "North_Pole_2 Scope 1 (power station, CO2 fire system, SF6)",
+   "value": 9037515.70688601,
+   "note": "t CO2e"
+  },
+  {
+   "scope": "Entity",
+   "line": "North_Pole_3 Scope 1 (mine methane, mining diesel, CO2 fire system)",
+   "value": 1945250.09417531,
+   "note": "t CO2e. Mining diesel: CO2 only (CH4 and N2O under 1%)"
+  },
+  {
+   "scope": "Entity",
+   "line": "North_Pole_4 Scope 1 (HFC-227ea, SF6)",
+   "value": 81703.2267884323,
+   "note": "t CO2e"
+  },
+  {
+   "scope": "Entity",
+   "line": "Workshop electricity (North_Pole_1)",
+   "value": 9960000,
+   "note": "MWh from North_Pole_2"
+  },
+  {
+   "scope": "Entity",
+   "line": "Data center electricity (North_Pole_4)",
+   "value": 4565000,
+   "note": "MWh from North_Pole_2"
+  },
+  {
+   "scope": "Scope 1",
+   "line": "Scope 1, equity share",
+   "value": 11409037.206949,
+   "note": "Operational control total less partners' shares of North_Pole_2 (40%), North_Pole_3 (51%), North_Pole_4 (50%)"
+  },
+  {
+   "scope": "Scope 2",
+   "line": "Scope 2, equity share",
+   "value": 3046537.48803586,
+   "note": "Electricity bought from North_Pole_2 for the 40% of the plant outside the group, at the plant average rate"
+  },
+  {
+   "scope": "Scope 3",
+   "line": "Scope 3, equity share",
+   "value": 31372197.5353882,
+   "note": "Kept equal to operational control (simplification)"
+  },
+  {
+   "scope": "Total",
+   "line": "Gross total, equity share",
+   "value": 45827772.2303731,
+   "note": null
+  },
+  {
+   "scope": "Total",
+   "line": "Difference, equity share minus operational control",
+   "value": -1601397.95614217,
+   "note": null
   }
  ]
 }

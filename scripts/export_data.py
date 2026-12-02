@@ -96,6 +96,26 @@ inv = {
     "checks": checks,
     "countries": countries,
 }
+def table7(sheet, first, last):
+    out = []
+    for r in rows(sheet, "A%d:F%d" % (first, last)):
+        if r[0] is None:
+            continue
+        out.append({"parameter": r[0], "value": r[1], "unit": r[2] or "", "status": r[3] or "", "data_quality": r[4] or "", "note": r[5] or ""})
+    return out
+inv["sheets"] = {
+    "SCE Activity Data": table7("SCE Activity Data", 5, 46), "SCE Coal Mine Methane": table7("SCE Coal Mine Methane", 5, 14),
+    "SCE Fleet": table7("SCE Fleet", 5, 29), "SCE Fire and SF6": table7("SCE Fire and SF6", 5, 31), "SCE Reindeer": table7("SCE Reindeer", 5, 18),
+    "SCE Procurement": table7("SCE Procurement", 5, 66), "SCE Countries": table7("SCE Countries", 5, 15), "SCE Franchises": table7("SCE Franchises", 5, 14)}
+inv["procurement"] = [{"key": r[0], "description": r[1], "naics": r[2], "category": r[3], "entity": r[4], "unit": r[5], "required_quantity": r[6], "price_usd": r[7],
+                       "required_spend_usd": r[8], "ledger_quantity": r[9], "ledger_usd": r[10], "difference": r[11], "check": r[12]} for r in rows("SCE Procurement", "A70:M112")]
+inv["materials"] = [{"material": r[0], "kg_per_gift": r[1], "epa_material": r[2], "recycled": r[3], "landfilled": r[4], "combusted": r[5]} for r in rows("SCE Countries", "A18:F26")]
+hdr = [c for c in rows("SCE Mod Log", "A4:K4")[0]]
+inv["mod_log"] = [dict(zip(hdr, r)) for r in wb["SCE Mod Log"].iter_rows(min_row=5, max_col=11, values_only=True) if r[0]]
+inv["epa_coverage"] = [{"sheet": r[0], "status": r[1], "session": r[2], "note": r[3], "cells": r[4]} for r in rows("SCE EPA Coverage", "A5:E18") if r[0]]
+inv["boundary_questions"] = [{"cell": r[0], "question": r[1], "answer": r[2], "reason": r[3]} for r in rows("SCE Boundary", "A5:D17") if r[0]]
+inv["consolidated"] = [{"scope": r[0], "line": r[1], "value": r[2], "note": r[3]} for r in rows(CS, "A5:D24") if r[1]]
+inv["equity_lines"] = [{"scope": r[0], "line": r[1], "value": r[2], "note": r[3]} for r in rows(CS, "A28:D37") if r[1]]
 json.dump(inv, open(os.path.join(OUT, "inventory.json"), "w", encoding="utf-8"), indent=1, default=str)
 def wcsv(name, recs):
     with open(os.path.join(OUT, name), "w", newline="", encoding="utf-8") as f:

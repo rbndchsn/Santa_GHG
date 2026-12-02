@@ -1,0 +1,615 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Santa Claus Enterprises Greenhouse Gas Inventory | Santa Claus Enterprises GHG Inventory 2026</title><link rel="stylesheet" href="assets/site.css"></head><body>
+<div class="lights" id="lights"><svg viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true" id="bulbs"><path d="M0 8 Q 50 30 100 8 T 200 8 T 300 8 T 400 8 T 500 8 T 600 8 T 700 8 T 800 8 T 900 8 T 1000 8 T 1100 8 T 1200 8" fill="none" stroke="#0b2a19" stroke-width="2"/></svg><button class="toggle" id="lt" aria-pressed="true">Lights: on</button></div><nav class="topnav" aria-label="Site"><div class="wrap"><a href="index.html">Overview</a><a href="scope1.html">Scope 1</a><a href="scope3.html">Scope 3</a><a href="countries.html">Countries</a><a href="methods.html">Methods</a><a href="decisions.html">Decisions and checks</a><a href="reports.html" aria-current="page">Reports</a><a href="https://github.com/rbndchsn/Santa_GHG" class="gh">GitHub</a></div></nav>
+<header class="band"><div class="snow"></div><div class="wrap"><span class="badge">Fictional company. Real accounting.</span><h1>Santa Claus Enterprises Greenhouse Gas Inventory</h1><p>Base year 2026, corporate inventory (Scope 1, 2 and 3)</p></div></header>
+<main class="wrap sub"><section><div class="report"><p class="note">version 3.0 | date 2026-12-02 | status complete; decisions of 2026-12-02 pending inventory lead review</p><h1>Read this first</h1>
+<p>Santa Claus Enterprises is fictional. The accounting is not. Every rule applied here comes from the GHG Protocol Corporate Standard (1), the Scope 2 Guidance (2), the Scope 3 Standard and its Technical Guidance (3, 4), and every number is calculated in the US EPA Simplified GHG Emissions Calculator (5), extended with documented sheets for the sources the calculator does not cover. The activity data are invented but internally consistent: every coal ton, gallon, invoice and gift traces back to a written decision in the registers and reconciles with the rest of the model.</p>
+<p>All figures are metric tons of CO₂ equivalent (t CO₂e), gross, with IPCC AR5 100 year global warming potentials (6). Mt means million tonnes.</p>
+<h1>Headline results</h1>
+<table>
+<thead>
+<tr>
+<th>Scope</th>
+<th>t CO₂e</th>
+<th>Share of gross total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scope 1</td>
+<td>16,056,973</td>
+<td>33.9%</td>
+</tr>
+<tr>
+<td>Scope 2, location based</td>
+<td>0</td>
+<td>0.0%</td>
+</tr>
+<tr>
+<td>Scope 2, market based</td>
+<td>0</td>
+<td>0.0%</td>
+</tr>
+<tr>
+<td>Scope 3 (reported categories)</td>
+<td>31,372,198</td>
+<td>66.1%</td>
+</tr>
+<tr>
+<td><strong>Gross total (Scope 1 + 2 + 3)</strong></td>
+<td><strong>47,429,170</strong></td>
+<td><strong>100%</strong></td>
+</tr>
+<tr>
+<td>Memo: biogenic CO₂ (wood fireplaces)</td>
+<td>85,075</td>
+<td>Outside the scopes</td>
+</tr>
+<tr>
+<td>Memo: offsets purchased</td>
+<td>0</td>
+<td>Never deducted</td>
+</tr>
+</tbody>
+</table>
+<p>Santa delivered 8.3 billion gifts in 2026, one per human. The group's footprint is about 5.7 kg CO₂e per gift, of which 1.9 kg is Scope 1 at the Pole and 3.8 kg is the value chain.</p>
+<h1>Organization and boundaries</h1>
+<h2>Organizational boundary</h2>
+<p>The group consolidates on <strong>operational control</strong> (1). Equity share is shown for comparison in section 8.</p>
+<table>
+<thead>
+<tr>
+<th>Entity</th>
+<th>Activity</th>
+<th>Santa ownership</th>
+<th>Partner</th>
+<th>Operational control</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Santa Claus Enterprises</td>
+<td>Holding company</td>
+<td>100%</td>
+<td></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>North_Pole_1 LLC</td>
+<td>Workshop, elf village, warehouses</td>
+<td>100%</td>
+<td></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>North_Pole_2 LLC</td>
+<td>Coal power station and geothermal plant</td>
+<td>60%</td>
+<td>Mrs. Claus Family Trust (40%)</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>North_Pole_3 LLC</td>
+<td>Underground coal mine (secret location)</td>
+<td>49%</td>
+<td>Krampus Holdings (51%)</td>
+<td>Yes, operating agreement</td>
+</tr>
+<tr>
+<td>North_Pole_4 LLC</td>
+<td>Naughty or Nice data center</td>
+<td>50%</td>
+<td>Tooth Fairy Ventures (50%)</td>
+<td>Yes, Santa staffs and powers it</td>
+</tr>
+<tr>
+<td>North_Pole_5 LLC</td>
+<td>Polar Procurement (purchasing)</td>
+<td>100%</td>
+<td></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>North_Pole_6 LLC</td>
+<td>Fleet: icebreakers, leased cargo aircraft, sleigh</td>
+<td>100%</td>
+<td></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>North_Pole_7 LLC</td>
+<td>Reindeer ranch</td>
+<td>100%</td>
+<td></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>North_Pole_8 LLC</td>
+<td>Brand licensing to mall Santas</td>
+<td>100%</td>
+<td></td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<h2>Operational boundary</h2>
+<ul>
+<li><strong>Scope 1:</strong> coal power station and boilers, wood fireplaces, fleet fuels, coal mine methane, fire suppression gases, SF₆ in switchgear, reindeer.</li>
+<li><strong>Scope 2:</strong> none. Every kWh and every unit of heat used by the group is generated inside the boundary (coal and geothermal at North_Pole_2, boilers at North_Pole_1), so it is already Scope 1 (2).</li>
+<li><strong>Scope 3:</strong> categories 1 to 6, 11, 12 and 14 reported. Categories 7 to 10, 13 and 15 are zero, not applicable or not relevant (table in section 5).</li>
+<li><strong>Outside the boundary:</strong> gifts that people buy for each other; children's letters (they are not purchase orders); cookies, milk and carrots left out by households (not purchased by the group).</li>
+</ul>
+<h1>Scope 1: direct emissions</h1>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Entity</th>
+<th>Method</th>
+<th>t CO₂e</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Coal combustion, power station and heating boilers</td>
+<td>North_Pole_2, North_Pole_1</td>
+<td>EPA Stationary Combustion, bituminous coal, 134.2 million mmBtu (5.38 million short tons)</td>
+<td>12,612,324</td>
+</tr>
+<tr>
+<td>Coal mine methane, mining and post mining</td>
+<td>North_Pole_3</td>
+<td>IPCC Tier 1 underground (7)</td>
+<td>1,877,824</td>
+</tr>
+<tr>
+<td>Mobile combustion: icebreakers, leased cargo aircraft, mining equipment, snowplows</td>
+<td>North_Pole_6, North_Pole_3, North_Pole_1</td>
+<td>EPA Mobile Sources; fuel derived from freight demand</td>
+<td>1,482,891</td>
+</tr>
+<tr>
+<td>Fire suppression (HFC-227ea in the data halls, CO₂ in the mine and power station)</td>
+<td>North_Pole_4, North_Pole_3, North_Pole_2</td>
+<td>EPA Fire Suppression, Option 2 (recharge)</td>
+<td>81,471</td>
+</tr>
+<tr>
+<td>SF₆ from gas insulated switchgear</td>
+<td>North_Pole_2, North_Pole_4</td>
+<td>Nameplate x 1% leak x GWP 23,500</td>
+<td>1,410</td>
+</tr>
+<tr>
+<td>Wood fireplaces (CH₄ and N₂O)</td>
+<td>North_Pole_1</td>
+<td>EPA Stationary Combustion, wood and wood residuals</td>
+<td>1,049</td>
+</tr>
+<tr>
+<td>Reindeer (enteric CH₄, manure CH₄ and N₂O)</td>
+<td>North_Pole_7</td>
+<td>IPCC Tier 1, reindeer specific enteric factor (8, 9)</td>
+<td>4.65</td>
+</tr>
+<tr>
+<td><strong>Total Scope 1</strong></td>
+<td></td>
+<td></td>
+<td><strong>16,056,973</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Key drivers:</p>
+<ul>
+<li><strong>Energy demand.</strong> Workshop electricity of 9.96 TWh (1.5 kWh per kg of product), data center electricity of 4.57 TWh (0.25 kWh of IT energy per person per check, two checks, PUE 1.1) and heat of 13.94 TWh (3 MWh per elf plus 1.49 TWh for 14.9 km² of warehouses at +5°C). Geothermal covers 36% of fuel energy; coal covers the rest at 33% (power) and 80% (heat) efficiency.</li>
+<li><strong>Mass balance.</strong> All 5.38 million short tons of coal mined in 2026 were burned in group operations. Santa gives no coal: coal leaves the group only as a planned gift, which would be reported in category 11. None in 2026.</li>
+<li><strong>Fleet.</strong> 12.05 Mt of freight move from the Arctic drop off port to the Pole: 11.39 Mt by icebreaker (1,500 km) and 0.66 Mt of electronics and batteries by leased cargo aircraft (1,300 km). The sleigh burns no fuel.</li>
+<li><strong>The herd.</strong> Dasher, Dancer, Prancer, Vixen, Comet, Cupid, Donder and Blitzen each emit 0.58 t CO₂e a year.</li>
+</ul>
+<h1>Scope 2: purchased energy</h1>
+<p>Zero under both methods. There is no grid at 90° North, and the group buys no electricity, heat, steam or cooling anywhere, including at the drop off port, where cargo moves directly from ship to icebreaker. Internal supply from North_Pole_2 is valued at the plant average mix (about 64% coal, 36% geothermal; 0.622 t CO₂e per MWh delivered) with no allocation of geothermal attributes and no certificates (2). Scope 2 appears only in the equity share comparison (section 8).</p>
+<h1>Scope 3: value chain emissions</h1>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>t CO₂e</th>
+<th>Method</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 Purchased goods and services</td>
+<td>15,086,839</td>
+<td>Spend based, EPA USEEIO v1.3 with margins (10), CPI-U deflated (11)</td>
+<td>Reported</td>
+</tr>
+<tr>
+<td>2 Capital goods</td>
+<td>660,494</td>
+<td>Spend based</td>
+<td>Reported</td>
+</tr>
+<tr>
+<td>3 Fuel and energy related activities</td>
+<td>105,957</td>
+<td>Spend based, upstream of purchased fuels</td>
+<td>Reported</td>
+</tr>
+<tr>
+<td>4 Upstream transportation and distribution</td>
+<td>1,013,835</td>
+<td>Spend based: ocean freight, trucking, port handling</td>
+<td>Reported</td>
+</tr>
+<tr>
+<td>5 Waste generated in operations</td>
+<td>74,823</td>
+<td>Spend based: production scrap and elf village waste</td>
+<td>Reported</td>
+</tr>
+<tr>
+<td>6 Business travel</td>
+<td>5,041</td>
+<td>Spend based</td>
+<td>Reported</td>
+</tr>
+<tr>
+<td>7 Employee commuting</td>
+<td>0</td>
+<td>Elves live on site</td>
+<td>Zero</td>
+</tr>
+<tr>
+<td>8 Upstream leased assets</td>
+<td></td>
+<td>Leased aircraft are operated by the group (Scope 1)</td>
+<td>Not applicable</td>
+</tr>
+<tr>
+<td>9 Downstream transportation</td>
+<td></td>
+<td>Delivery by the group's own sleigh (Scope 1)</td>
+<td>Not applicable</td>
+</tr>
+<tr>
+<td>10 Processing of sold products</td>
+<td></td>
+<td>Gifts are finished products</td>
+<td>Not applicable</td>
+</tr>
+<tr>
+<td>11 Use of products</td>
+<td>9,363,740</td>
+<td>Average data by country: lifetime electricity of powered gifts x grid</td>
+<td>Reported</td>
+</tr>
+<tr>
+<td>12 End of life treatment</td>
+<td>5,032,054</td>
+<td>Average data by country: material mass x treatment mix x EPA WARM based factors</td>
+<td>Reported</td>
+</tr>
+<tr>
+<td>13 Downstream leased assets</td>
+<td></td>
+<td>None</td>
+<td>Not applicable</td>
+</tr>
+<tr>
+<td>14 Franchises</td>
+<td>29,414</td>
+<td>Average data: energy per mall Santa grotto</td>
+<td>Reported</td>
+</tr>
+<tr>
+<td>15 Investments</td>
+<td></td>
+<td>All entities consolidated</td>
+<td>Not relevant</td>
+</tr>
+<tr>
+<td><strong>Total Scope 3</strong></td>
+<td><strong>31,372,198</strong></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Santa does not sell the gifts, yet categories 11 and 12 are reported: the group is the producer, and the use and disposal of what it makes are part of its value chain (3).</p>
+<h2>Category 1: what Santa buys</h2>
+<table>
+<thead>
+<tr>
+<th>Purchase</th>
+<th>t CO₂e</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Woven fabrics (plush, felt, cotton)</td>
+<td>3,730,437</td>
+</tr>
+<tr>
+<td>Polypropylene and ABS resin</td>
+<td>2,883,363</td>
+</tr>
+<tr>
+<td>Elf food (prepared meals, candy, bakery, milk, vegetables)</td>
+<td>2,005,017</td>
+</tr>
+<tr>
+<td>Folding paperboard gift boxes</td>
+<td>1,652,071</td>
+</tr>
+<tr>
+<td>Electronics (batteries, semiconductors, circuit assemblies)</td>
+<td>2,804,879</td>
+</tr>
+<tr>
+<td>Wrapping paper, ribbon and tags</td>
+<td>657,226</td>
+</tr>
+<tr>
+<td>Paper for books, games and puzzles</td>
+<td>656,597</td>
+</tr>
+<tr>
+<td>Sawn lumber, steel, paints</td>
+<td>543,194</td>
+</tr>
+<tr>
+<td>Services, uniforms, maintenance, firewood, gases, reindeer feed</td>
+<td>154,055</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>15,086,839</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The fictional accounts payable ledger of North_Pole_5 LLC holds 171 invoices in USD. Each invoice is mapped to the NAICS code of the material bought, never to toy manufacturing, so the workshop's own emissions are not counted twice. Quantities follow the agreed activity data (gift mass and material mix with 5% production scrap, 0.4 t of food per elf, fuels from the fleet model, freight and waste tonnages) and are reconciled line by line: all 43 procurement lines match.</p>
+<h2>Categories 11 and 12 by country</h2>
+<p>Gifts follow population (UN World Population Prospects 2024 (12)). Category 11 assumes 20% of gifts use electricity, 4 kWh a year for three years, at each country's lifecycle grid intensity (Ember via Our World in Data (13)). Category 12 applies each country's waste treatment mix (World Bank What a Waste (14)) to 1.15 kg per gift (0.8 kg product, 0.25 kg box, 0.1 kg wrapping), at 0.15 kg CO₂e per gift if recycled, 0.53 kg if landfilled and 1.08 kg if burned.</p>
+<table>
+<thead>
+<tr>
+<th>Country</th>
+<th>Gifts (million)</th>
+<th>Grid (g CO₂e/kWh)</th>
+<th>Category 11 (kt)</th>
+<th>Category 12 (kt)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>India</td>
+<td>1,477</td>
+<td>670</td>
+<td>2,375</td>
+<td>782</td>
+</tr>
+<tr>
+<td>China</td>
+<td>1,413</td>
+<td>525</td>
+<td>1,782</td>
+<td>1,325</td>
+</tr>
+<tr>
+<td>Indonesia</td>
+<td>288</td>
+<td>680</td>
+<td>470</td>
+<td>143</td>
+</tr>
+<tr>
+<td>United States</td>
+<td>349</td>
+<td>384</td>
+<td>322</td>
+<td>175</td>
+</tr>
+<tr>
+<td>Bangladesh</td>
+<td>178</td>
+<td>696</td>
+<td>297</td>
+<td>92</td>
+</tr>
+<tr>
+<td>Nigeria</td>
+<td>242</td>
+<td>456</td>
+<td>265</td>
+<td>147</td>
+</tr>
+<tr>
+<td>Pakistan</td>
+<td>259</td>
+<td>347</td>
+<td>216</td>
+<td>157</td>
+</tr>
+<tr>
+<td>Philippines</td>
+<td>118</td>
+<td>588</td>
+<td>166</td>
+<td>62</td>
+</tr>
+<tr>
+<td>Russia</td>
+<td>143</td>
+<td>450</td>
+<td>155</td>
+<td>74</td>
+</tr>
+<tr>
+<td>Japan</td>
+<td>122</td>
+<td>477</td>
+<td>140</td>
+<td>110</td>
+</tr>
+<tr>
+<td>All 236 countries</td>
+<td>8,300</td>
+<td></td>
+<td>9,364</td>
+<td>5,032</td>
+</tr>
+</tbody>
+</table>
+<p>End of life ranges from 0.37 to 1.06 kg CO₂e per gift depending on how a country treats its waste. Countries that burn more waste score higher, because plastics and synthetic textiles release fossil CO₂ when burned. 144 countries, receiving 91% of the gifts, have an Extended Producer Responsibility scheme; the same country data serve Santa's separate EPR reporting.</p>
+<h1>Equity share comparison</h1>
+<table>
+<thead>
+<tr>
+<th>Line</th>
+<th>Operational control</th>
+<th>Equity share</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scope 1</td>
+<td>16,056,973</td>
+<td>11,409,037</td>
+</tr>
+<tr>
+<td>Scope 2</td>
+<td>0</td>
+<td>3,046,537</td>
+</tr>
+<tr>
+<td>Scope 3</td>
+<td>31,372,198</td>
+<td>31,372,198</td>
+</tr>
+<tr>
+<td><strong>Gross total</strong></td>
+<td><strong>47,429,170</strong></td>
+<td><strong>45,827,772</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Under equity share, the partners keep their shares of the power station (40%), the mine (51%) and the data center (50%). Scope 2 appears because the workshop and the data center then buy electricity from the 40% of the power station that belongs to the Mrs. Claus Family Trust. Scope 3 is kept equal to operational control for simplicity.</p>
+<h1>Base year and recalculation policy</h1>
+<ul>
+<li><strong>Base year:</strong> 2026, fixed; the group's first inventory.</li>
+<li><strong>Threshold:</strong> recalculation when structural changes, methodology changes or errors change base year emissions by 5% or more, individually or cumulatively (1).</li>
+<li><strong>Not a trigger:</strong> organic growth (more humans, more gifts).</li>
+<li><strong>Already in the base year:</strong> the geothermal plant. It cannot be claimed as a future reduction.</li>
+<li><strong>Available as future reductions:</strong> coal mine methane capture (intended when it can be done without revealing the mine's location), combined heat and power, more geothermal, material changes.</li>
+</ul>
+<h1>Data quality and uncertainty</h1>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Data quality</th>
+<th>Indicative uncertainty</th>
+<th>Main driver</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Coal combustion</td>
+<td>Modeled from energy demand; EPA factors</td>
+<td>±15%</td>
+<td>Energy intensities and efficiencies, not metered coal</td>
+</tr>
+<tr>
+<td>Coal mine methane</td>
+<td>IPCC Tier 1 average for unknown depth</td>
+<td>-50% to +40%</td>
+<td>IPCC range 10 to 25 m³ per tonne</td>
+</tr>
+<tr>
+<td>Mobile combustion</td>
+<td>Modeled from freight demand</td>
+<td>±25%</td>
+<td>Fuel intensities in ice</td>
+</tr>
+<tr>
+<td>Fire suppression and SF₆</td>
+<td>Engineering estimates and default leak rates</td>
+<td>±50%</td>
+<td>Installed quantities, actual recharge</td>
+</tr>
+<tr>
+<td>Reindeer</td>
+<td>Country specific enteric factor</td>
+<td>±30%</td>
+<td>Small herd, reindeer specific factor</td>
+</tr>
+<tr>
+<td>Scope 3 categories 1 to 6</td>
+<td>Spend based, US average factors, fictional prices</td>
+<td>±50% or more</td>
+<td>Prices, factor representativeness for non US suppliers</td>
+</tr>
+<tr>
+<td>Category 11</td>
+<td>Average data</td>
+<td>±50%</td>
+<td>Share of powered gifts, use per gift, lifecycle grid factors</td>
+</tr>
+<tr>
+<td>Category 12</td>
+<td>Average data; 11.5% of people in countries without waste data</td>
+<td>±40%</td>
+<td>Treatment mix, material proxies</td>
+</tr>
+<tr>
+<td>Category 14</td>
+<td>Average data</td>
+<td>±50%</td>
+<td>Grotto energy, licensee count</td>
+</tr>
+</tbody>
+</table>
+<p>The uncertainty ranges are qualitative judgments, not statistical results; no Monte Carlo analysis was performed for the base year. The largest improvement opportunities are supplier specific data for fabrics, resin, electronics and gift boxes (together 11.1 Mt), metered coal, and combustion only grid factors for category 11.</p>
+<h1>Quality control</h1>
+<ul>
+<li>Every value enters the workbook from a written register; nothing is typed by hand. The build stops on any missing or unapplied line.</li>
+<li>Every build is fully recalculated and checked: no placeholders, no formula errors, all procurement lines reconciled, fire suppression and material checks passing.</li>
+<li>Independent hand checks matched: stationary combustion (within 0.02%), mine methane, fleet, reindeer, fire suppression, SF₆, the full ledger recomputed from the EPA factor file, categories 12 and 14, and the equity share comparison.</li>
+<li><strong>Finding on the EPA tool.</strong> Table 3 (screening method) of the EPA Fire Suppression sheet sums results in pounds into a total in metric tons without converting pounds to kilograms, which overstates emissions 2.2 times. The inventory uses Option 2 (simplified material balance), which converts correctly. The EPA sheet was not modified.</li>
+</ul>
+<h1>Status of decisions</h1>
+<p>Sessions 2.0 to 2.5 were agreed jointly by the inventory lead. Sessions 2.6 to 2.10 (fugitive gases, Scope 2, the ledger, categories 11, 12 and 14, consolidation) were decided on 2026-12-02 under the lead's delegation and are pending his review: 74 inputs carry the status Delegated, and each decision is listed with its reasoning in the decision log (D-2.6-01 to D-2.10-03).</p>
+<h1>Things only Santa's inventory can teach</h1>
+<ul>
+<li><strong>Letters are not orders.</strong> Children's letters create no purchase obligation, so the gifts people buy each other stay outside the boundary.</li>
+<li><strong>The most efficient data center on Earth runs on coal.</strong> Free polar cooling gives a PUE of 1.1, and every kWh still comes from a 33% efficient coal plant.</li>
+<li><strong>Sprinklers freeze at the Pole.</strong> So the data halls use a fluorinated gas whose leaks (81,000 t) outweigh the entire reindeer herd 17,000 times.</li>
+<li><strong>Five percent of the freight, half the fleet emissions.</strong> Electronics fly; everything else sails.</li>
+<li><strong>Santa's coal never leaves the North Pole.</strong></li>
+<li><strong>Reindeer are the smallest line in Scope 1.</strong> The herd emits 4.65 t a year and eats 14.6 t of feed costing USD 3,650. One check of the Naughty or Nice list for a town of 30,000 people emits more.</li>
+<li><strong>Elves eat 2 Mt CO₂e a year</strong>, and 0.42 Mt of it is candy.</li>
+</ul>
+<h1>References</h1>
+<ol>
+<li>World Resources Institute and WBCSD, The Greenhouse Gas Protocol: A Corporate Accounting and Reporting Standard, revised edition, 2004.</li>
+<li>World Resources Institute and WBCSD, GHG Protocol Scope 2 Guidance, 2015.</li>
+<li>World Resources Institute and WBCSD, Corporate Value Chain (Scope 3) Accounting and Reporting Standard, 2011.</li>
+<li>World Resources Institute and WBCSD, Technical Guidance for Calculating Scope 3 Emissions, 2013.</li>
+<li>US EPA Center for Corporate Climate Leadership, Simplified GHG Emissions Calculator, September 2024.</li>
+<li>IPCC, Fifth Assessment Report (AR5), Working Group I, 2013.</li>
+<li>IPCC, 2006 Guidelines for National Greenhouse Gas Inventories, Volume 2, Chapter 4 (fugitive emissions from coal mining).</li>
+<li>IPCC, 2006 Guidelines for National Greenhouse Gas Inventories, Volume 4, Chapter 10 (livestock).</li>
+<li>IPCC Emission Factor Database, enteric fermentation of reindeer (Finland national inventory).</li>
+<li>US EPA, Supply Chain Greenhouse Gas Emission Factors v1.3 by NAICS-6, 2024. https://doi.org/10.23719/1531143</li>
+<li>US Bureau of Labor Statistics, Consumer Price Index for All Urban Consumers (CPI-U).</li>
+<li>United Nations, World Population Prospects 2024.</li>
+<li>Ember, Yearly Electricity Data, via Our World in Data.</li>
+<li>World Bank, What a Waste 3.0 Global Database, version 4, 2026.</li>
+<li>NFPA 2001, Standard on Clean Agent Fire Extinguishing Systems.</li>
+<li>IEC 62271-1, High-voltage switchgear and controlgear, Part 1: Common specifications.</li>
+</ol></div></section></main><footer><div class="cane"></div><div class="wrap" style="padding-top:20px"><p><b>Santa Claus Enterprises is fictional.</b> No real company, person or brand is represented. Reindeer names come from the 1823 poem A Visit from St. Nicholas; all illustrations are original.</p>
+<p>Prepared by Robin Duchesneau. Every figure on this site is generated from the published data files; <a href="data/inventory.json" download>download all figures (JSON)</a>. Data sources: US EPA (public domain), UN World Population Prospects 2024, Ember via Our World in Data (CC BY 4.0), World Bank What a Waste (CC BY 4.0), IPCC.</p></div></footer>
+<script src="assets/site.js"></script></body></html>
