@@ -69,7 +69,7 @@ The group consolidates on **operational control** (1). Equity share is shown for
 Key drivers:
 
 - **Energy demand.** Workshop electricity of 9.96 TWh (1.5 kWh per kg of product), data center electricity of 4.57 TWh (0.25 kWh of IT energy per person per check, two checks, PUE 1.1) and heat of 13.94 TWh (3 MWh per elf plus 1.49 TWh for 14.9 km² of warehouses at +5°C). Geothermal covers 36% of fuel energy; coal covers the rest at 33% (power) and 80% (heat) efficiency.
-- **Mass balance.** All 5.38 million short tons of coal mined in 2026 were burned in group operations. Coal never leaves the group: it is never sold and never a gift.
+- **Mass balance.** All 5.38 million short tons of coal mined in 2026 were burned in group operations. No coal leaves the group.
 - **Fleet.** 12.05 Mt of freight move from the Arctic drop off port to the Pole: 11.39 Mt by icebreaker (1,500 km) and 0.66 Mt of electronics and batteries by leased cargo aircraft (1,300 km). The sleigh burns no fuel.
 - **The herd.** Dasher, Dancer, Prancer, Vixen, Comet, Cupid, Donder and Blitzen each emit 0.58 t CO₂e a year.
 

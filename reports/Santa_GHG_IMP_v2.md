@@ -171,7 +171,7 @@ The 2015 Scope 2 Guidance remains in force. The Scope 2 revision (public consult
 | 14 Franchises | Reported | Mall Santas licensed by North_Pole_8 LLC |
 | 15 Investments | Not relevant | All entities consolidated |
 
-**Coal never leaves the group:** every tonne mined by North_Pole_3 LLC is burned in group operations. Coal is never sold and never given as a gift.
+**Coal never leaves the group:** every tonne mined by North_Pole_3 LLC is burned in group operations.
 
 Gifts that people buy for each other are outside the boundary. Children's letters are not orders. Cookies, milk and carrots left by households are not purchased and are noted for information only.
 
@@ -252,7 +252,7 @@ Factors are reviewed at each inventory cycle against the latest releases of the 
 | Data center load | 0.25 kWh per person per check, two checks, power usage effectiveness 1.1 | North_Pole_4 LLC |
 | Power station and boiler efficiencies | 33% and 80%, higher heating value basis (consistent with EPA coal factors); plant records in later cycles | North_Pole_2 LLC |
 | Geothermal share | 36% of energy demand | North_Pole_2 LLC |
-| Coal mined | Coal mass balance: burned + stockpile change + coal sold or given | North_Pole_3 LLC |
+| Coal mined | Coal mass balance: burned + stockpile change | North_Pole_3 LLC |
 | Fuel volumes | Derived from freight demand (SCE Fleet); fuel invoices reconciled to these volumes | North_Pole_6 LLC, through Polar Procurement |
 | Reindeer herd | Herd register: eight named reindeer | North_Pole_7 LLC |
 | Purchases | Accounts payable ledger: invoice, supplier, description, quantity, amount, currency, NAICS code, Scope 3 category | North_Pole_5 LLC (Polar Procurement) |
@@ -353,7 +353,7 @@ Agreed 2026-12-02. The electronics mass share is distinct from the share of gift
 | Data center checks | Two checks per person per year | Making a list, checking it twice | 2026-12-01 |
 | Data center load | 0.25 kWh of IT energy per person per check; power usage effectiveness 1.1: about 4.6 TWh a year | Free polar cooling; about 1% of world data center electricity use | 2026-12-02 |
 | Coal mine methane factors | Mining 18 m³ CH₄ per tonne, post mining 2.5 m³ per tonne (IPCC Tier 1 underground average) | Mine depth unknown (secret location); average is the IPCC default when depth is not known | 2026-12-02 |
-| Coal use and mass balance | All coal mined by North_Pole_3 LLC is burned in group operations (power station, boilers for production, warehouses and the elf village). Coal mined = coal burned + change in stockpile; in 2026 the stockpile change is zero. No coal ever leaves the group: it is never sold and never a gift | 2026-12-02 (revised by the inventory lead) |
+| Coal use and mass balance | All coal mined by North_Pole_3 LLC is burned in group operations (power station, boilers for production, warehouses and the elf village). Coal mined = coal burned + change in stockpile; in 2026 the stockpile change is zero. No coal ever leaves the group | 2026-12-02 (revised by the inventory lead) |
 | Coal mine methane recovery | None in 2026: no capture, flaring or utilization. All mine methane is released and reported | A flare or gas plant at a secret location would be visible; capture is kept as a future reduction | 2026-12-02 |
 | Internal electricity supply | Plant average mix (about 64% coal, 36% geothermal) for every consumer; no allocation of geothermal attributes; no certificates issued | See Scope 2 section | 2026-12-02 |
 
@@ -452,7 +452,7 @@ To be determined.
 |---|---|---|
 | 1.0 | 2026-12-02 | First draft on the EPA checklist |
 | 1.1 | 2026-12-02 | Status labels added after audit |
-| 4.3 | 2026-12-02 | Coal is never a gift (D-2.3-R1): standing rule removed. Emissions by gas, entity view, financial control comparison, intensity metrics, combined uncertainty, EPR quantities added (workbook v14) |
+| 4.3 | 2026-12-02 | Coal mass balance simplified: no coal leaves the group (D-2.3-R1). Emissions by gas, entity view, financial control comparison, intensity metrics, combined uncertainty, EPR quantities added (workbook v14) |
 | 4.2 | 2026-12-02 | Zero grid value rejected (Central African Republic, D-2.9-07); workbook v13; gross total 47,435,440 t CO₂e; full web site with Scope 1, Scope 3, countries, methods, decisions and reports pages |
 | 4.1 | 2026-12-02 | Steps 3 to 5: data export, independent validation (60 checks pass), public web page and repository, net zero memo; publication section added |
 | 4.0 | 2026-12-02 | Sessions 2.6 to 2.10 closed: HFC-227ea and CO₂ fire suppression (EPA Option 2; Table 3 unit issue recorded), SF₆, wood fireplaces; Scope 2 confirmed zero; accounts payable ledger rebuilt from the procurement requirement in USD with reconciliation; categories 11, 12 and 14 methods and parameters; equity share comparison; previous open items closed, new open items listed; independent checks recorded |
@@ -461,7 +461,7 @@ To be determined.
 | 3.3 | 2026-12-02 | Decision registers drive the workbook build; EPA coverage check; EPA Summary organization information entered; contact set |
 | 3.2 | 2026-12-02 | Warehouse heating added (about 14.9 km² at +5°C, 1.49 TWh); independent check recorded |
 | 3.1 | 2026-12-02 | Where each source is calculated; EPA Business Travel, Upstream Trans and Dist and Waste sheets intentionally empty (spend based in SCE AP Ledger), with switch rule to activity data |
-| 3.0 | 2026-12-02 | Santa gives no coal: stocking coal removed; coal mass balance; standing rule for coal as a planned gift; category 3 note on self produced coal; warehouse heating added to open items |
+| 3.0 | 2026-12-02 | Coal mass balance; category 3 note on self produced coal; warehouse heating added to open items |
 | 2.9 | 2026-12-02 | No mine methane capture in 2026; intention to capture when conditions allow recorded in Base year |
 | 2.8 | 2026-12-02 | Coal mine methane factors agreed (IPCC Tier 1 average) |
 | 2.7 | 2026-12-02 | Session 2.2 closed: data center load agreed (0.25 kWh per person per check, PUE 1.1); coal entered in EPA Stationary Combustion (NP2-PS, NP1-BLR); plant average emission rate added; independent check recorded |

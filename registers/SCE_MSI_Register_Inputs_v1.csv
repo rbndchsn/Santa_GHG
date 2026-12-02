@@ -14,7 +14,7 @@ SCE Activity Data,Boiler efficiency (heat),0.8,fraction,Agreed,Default,"Agreed 2
 SCE Activity Data,Geothermal share of energy demand,0.36,fraction,Agreed,Specification,Agreed 2026-12-01
 SCE Activity Data,Data center PUE,1.1,ratio,Agreed,Estimate,Agreed 2026-12-02: free polar cooling
 SCE Activity Data,Change in coal stockpile,0,short tons,Agreed,Specification,Agreed 2026-12-02: no stockpile change in 2026
-SCE Activity Data,Coal leaving the group,0,short tons,Agreed,Specification,Revised 2026-12-02 (D-2.3-R1): coal is never sold and never a gift; every tonne mined is burned in group operations. Kept at zero so the mass balance is explicit
+SCE Activity Data,Coal leaving the group,0,short tons,Agreed,Specification,Every tonne mined is burned in group operations; no coal leaves the group (D-2.3-R1). Kept at zero so the mass balance is explicit
 SCE Activity Data,Packaged gift volume,0.009,m3/gift,Agreed,Estimate,Agreed 2026-12-02: about 30 x 20 x 15 cm
 SCE Activity Data,Warehouse rack height,10,m,Agreed,Estimate,Agreed 2026-12-02
 SCE Activity Data,Usable share of warehouse floor,0.5,fraction,Agreed,Estimate,Agreed 2026-12-02: aisles and handling

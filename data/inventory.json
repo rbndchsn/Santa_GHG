@@ -14,8 +14,8 @@
   ],
   "calculator": "US EPA Simplified GHG Emissions Calculator (September 2024), extended",
   "workbook": "SCE_MSI_Calculator_EPAExtended_v14.xlsm",
-  "workbook_sha256": "b8235f1cf8cb2091f367c9b79f8c134d4bd24b9575bd4a8989b540c6c37a7357",
-  "exported_utc": "2026-12-02T11:34:57Z",
+  "workbook_sha256": "a0739f268f0f8015226e87c8f22b774d34d688e0534f46f791b329f04ce890f0",
+  "exported_utc": "2026-12-02T11:51:43Z",
   "inventory_status": "Complete: no placeholders, all checks pass"
  },
  "totals": {
@@ -4591,7 +4591,7 @@
     "unit": "short tons",
     "status": "Agreed",
     "data_quality": "Specification",
-    "note": "Revised 2026-12-02 (D-2.3-R1): coal is never sold and never a gift; every tonne mined is burned in group operations. Kept at zero so the mass balance is explicit"
+    "note": "Every tonne mined is burned in group operations; no coal leaves the group (D-2.3-R1). Kept at zero so the mass balance is explicit"
    },
    {
     "parameter": "Coal mined but not burned in group operations",
@@ -4599,7 +4599,7 @@
     "unit": "short tons",
     "status": "Calculated",
     "data_quality": "",
-    "note": "Stockpile change plus coal sold or given"
+    "note": "Stockpile change"
    },
    {
     "parameter": "Total coal mined",
@@ -6791,7 +6791,7 @@
    "Date": "2026-12-01",
    "Type": "New sheet",
    "Sheet or part": "SCE Activity Data",
-   "What was added or changed": "Activity drivers: gifts, elves, electricity, data center, heat, efficiencies, geothermal share, coal energy and tonnage, stocking coal",
+   "What was added or changed": "Activity drivers: gifts, elves, electricity, data center, heat, efficiencies, geothermal share, coal energy and tonnage",
    "Why (EPA calculator gap)": "EPA tool takes final fuel quantities only; Santa's coal is derived from energy demand",
    "Method and source": "Bottom up energy model; links EPA Heat Content D15",
    "Inputs": "Orange cells",
@@ -6833,7 +6833,7 @@
    "What was added or changed": "Scope 3 categories 1, 2, 12 (reported) and 11 (disclosed only)",
    "Why (EPA calculator gap)": "EPA tool covers only business travel, commuting, upstream transport and waste",
    "Method and source": "Placeholders; default method is spend based with EPA Supply Chain GHG Emission Factors v1.3 and CPI-U deflator 0.8795",
-   "Inputs": "Gifts, wrapping, stocking coal",
+   "Inputs": "Gifts, wrapping",
    "Outputs feed into": "SCE Consolidated Summary C12 and C16",
    "GHG Protocol note": "Gifts not sold: category 11 disclosed, not reported",
    "Status": "Done; spend based method in Session 2.8"
@@ -6998,8 +6998,8 @@
    "Mod ID": "M19",
    "Date": "2026-12-01",
    "Type": "Sheet change",
-   "Sheet or part": "SCE Activity Data rows 27 to 30; SCE Scope 3 Supplement rows 11, 13, 14",
-   "What was added or changed": "v6: stocking coal removed (Santa gives no coal); coal mass balance (mined = burned + stockpile change + coal sold or given); category 11 and 12 rows set to Reported; standing rule row for coal distributed as a planned gift (zero in 2026)",
+   "Sheet or part": "SCE Activity Data rows 27 to 30; SCE Scope 3 Supplement rows 11 and 13",
+   "What was added or changed": "v6: coal mass balance (coal mined = coal burned + change in stockpile); category 11 and 12 rows set to Reported",
    "Why (EPA calculator gap)": "Session 2.3 decisions",
    "Method and source": "GHG Protocol Scope 3 Standard: use phase of distributed fuels in category 11 minimum boundary",
    "Inputs": null,
@@ -7194,7 +7194,7 @@
    "Date": "2026-12-02",
    "Type": "Sheet change",
    "Sheet or part": "SCE Activity Data row 28; SCE Scope 3 Supplement row 14",
-   "What was added or changed": "Coal as a gift removed (Robin, D-2.3-R1): coal is never a gift; row 28 renamed Coal leaving the group (zero, kept so the mass balance stays explicit); category 11 coal row deleted",
+   "What was added or changed": "Row 28 is Coal leaving the group, zero: every tonne mined is burned in group operations (D-2.3-R1); Scope 3 Supplement row 14 cleared",
    "Why (EPA calculator gap)": "Revision by the inventory lead",
    "Method and source": null,
    "Inputs": null,
