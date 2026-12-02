@@ -5,7 +5,7 @@ author: Robin Duchesneau
 date: 2026-12-02
 version: 1.0 (supersedes SCE_MSI_Inventory_BaseYear2026_v3.md, version 3.2)
 status: complete; decisions of 2026-12-02 pending inventory lead review
-source_files: ghg_estimation_tool/SCE_MSI_Calculator_EPAExtended_v15.xlsm, Santa_GHG_IMP_v3.md (version 5.1), registers/SCE_MSI_Register_DecisionLog_v1.csv, country_data_V2
+source_files: ghg_estimation_tool/SCE_MSI_Calculator_EPAExtended_v15.xlsm, Santa_GHG_IMP_v3.md (version 5.2), registers/SCE_MSI_Register_DecisionLog_v1.csv, country_data_V2
 ---
 
 # Read this first

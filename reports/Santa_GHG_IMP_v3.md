@@ -3,7 +3,7 @@ title: Santa Claus Enterprises Greenhouse Gas Inventory Management Plan
 subtitle: Corporate GHG inventory, base year 2025
 author: Robin Duchesneau
 date: 2026-12-02
-version: 5.1
+version: 5.2
 status: draft for the 2025 base year cycle
 source_files: Santa_GHG_IMP_v2.md, brainstorming.md, planning_v4.md, SCE_MSI_Calculator_EPAExtended_v15.xlsm, registers/, country_data_V2/
 ---
@@ -12,7 +12,7 @@ source_files: Santa_GHG_IMP_v2.md, brainstorming.md, planning_v4.md, SCE_MSI_Cal
 
 | Item | Value |
 |---|---|
-| IMP version | 5.1 |
+| IMP version | 5.2 |
 | Date | 2026-12-02 |
 | Scope of this plan | Corporate GHG inventory of Santa Claus Enterprises and its subsidiaries North_Pole_1 LLC to North_Pole_8 LLC |
 | Structure | US EPA Inventory Management Plan guidance and checklist (1, 2) |
@@ -445,20 +445,13 @@ To be determined.
 | CA01 | Use phase and end of life of gifts treated inconsistently | Both reported, as producer of the gifts | Closed |
 | CA02 | Plant and boiler efficiencies not on the same energy basis as the EPA coal factors | Set to 33% and 80% on a higher heating value basis | Closed |
 
-# Open items for the next iteration
-
-1. Inventory lead review of the decisions taken on 2026-12-02 and marked "pending lead review" (fugitive gases, fireplaces, procurement, categories 11, 12 and 14, Scope 2 confirmation).
-2. Supplier specific data for the largest suppliers (fabrics, resin, electronics, gift boxes) to replace spend based factors.
-3. Combustion only grid factors by country for category 11.
-4. Intensity metrics, training, retention period, independent reviewer, assurance provider and standard.
-5. Net zero decision (memo SCE_MSI_Memo_NetZero_v2.md): commitment conditional on a coal exit plan; SBTi validation is paused for companies involved in fossil fuel mining.
-
 # Change log
 
 | Version | Date | Change |
 |---|---|---|
 | 1.0 | 2026-12-02 | First draft on the EPA checklist |
 | 1.1 | 2026-12-02 | Status labels added after audit |
+| 5.2 | 2026-12-02 | Open items list moved to the inventory lead's internal working notes |
 | 5.1 | 2026-12-02 | Methods: Scope 3 categories 1 to 6 each documented separately (purchase lines, NAICS codes, factors, activity basis), under the common spend based method. Marketing dates removed from the inventory materials |
 | 5.0 | 2026-12-02 | Reporting year and base year changed from 2026 to calendar year 2025 (D-BY-01): 2026 is not complete at publication. Gifts follow the mid 2025 population, 8.23 billion (D-BY-02; country populations in country_data_V2); spend based factors deflated with the 2025 CPI-U, 0.9090 (D-BY-03). Workbook v15: Scope 1 15,923,649, Scope 3 31,699,490, gross 47,623,139 t CO₂e; 62 validation checks pass |
 | 4.3 | 2026-12-02 | Coal mass balance simplified: no coal leaves the group (D-2.3-R1). Emissions by gas, entity view, financial control comparison, intensity metrics, combined uncertainty, EPR quantities added (workbook v14) |

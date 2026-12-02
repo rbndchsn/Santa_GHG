@@ -619,10 +619,6 @@ caught = [("Checks and build", "EPA Fire Suppression screening table", "It adds 
  ("Robin's review", "Scope 3 screening", "Robin asked for a solid written reason for each of the six categories not counted; the weak ones (commuting, investments) were rewritten.")]
 body += section("What the checks and the review caught", table(["Caught by", "Issue", "What happened"], [[E(a), f"<b>{E(b)}</b>", E(c)] for a, b, c in caught]) + '<p class="note">Showing what went wrong is part of the method: a check that never fails proves little.</p>', "caught")
 body += section(f"The {len(ddel)} decisions delegated to Claude", '<p class="lead">Decided under Robin\'s delegation on 2026-12-02 and open for his review. The other inputs and decisions were agreed with him.</p>' + table(["ID", "Question", "Decision", "Value"], [[E(d["id"]), E(d["question"]), E(d["decision"]), E(" ".join(x for x in [d["value"], d["unit"]] if x))] for d in ddel], tid="tdd", filt="Search delegated decisions"), "delegated")
-body += section("What is still open", f"""<ul><li><b>Review of delegated values:</b> {ndel} inputs and {len(ddel)} decisions are marked Delegated until Robin reviews them.</li>
-<li><b>No external assurance:</b> the inventory has not been verified by a third party. The independent checks test the arithmetic and the method, not whether a fictional company's inputs are true.</li>
-<li><b>Judgment calls:</b> {len(jc)} calls where the standards leave room are written down on <a href="judgment.html">Judgment calls</a>, with the rule applied and the reason.</li>
-<li><b>Your input:</b> the repository is public. Challenges to any value, method or call are welcome as issues on <a href="{REPO}">GitHub</a>.</li></ul>""", "open")
 open(os.path.join(DOCS, "built.html"), "w", encoding="utf-8").write(page("built.html", "Who built it and how", "An expert and an AI built this inventory together. Here is who brought what, who decided what, how every number is made and checked, and what the checks caught.", body))
 
 # ------------------------------------------------------------------ reports
