@@ -65,11 +65,13 @@ select{font:15px "Trebuchet MS",sans-serif;padding:8px 10px;border:1px solid #bd
 .mix div{height:100%}
 /* herd */
 .herd{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.deer{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;text-align:center}
+.deer{display:block;text-decoration:none;color:inherit;transition:transform .1s;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;text-align:center}
 .deer svg{width:86px;height:70px}
 .deer h3{margin:4px 0 2px;font-size:18px}
 .deer .t{font:700 20px "Trebuchet MS",sans-serif;color:var(--green-dk)}
 .deer .s{font-size:12px;color:var(--ink2)}
+a.deer:hover{transform:translateY(-2px);box-shadow:0 4px 14px #0000002a;border-color:var(--gold)}
+.deer .go{font:600 12px "Trebuchet MS",sans-serif;color:var(--red-dk);margin-top:8px}
 /* lessons */
 .lessons{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .lesson{background:var(--card);border-left:6px solid var(--red);border-radius:8px;padding:14px 16px;box-shadow:0 1px 4px #00000012}

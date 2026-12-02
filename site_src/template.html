@@ -72,11 +72,13 @@ select{font:15px "Trebuchet MS",sans-serif;padding:8px 10px;border:1px solid #bd
 .mix div{height:100%}
 /* herd */
 .herd{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.deer{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;text-align:center}
+.deer{display:block;text-decoration:none;color:inherit;transition:transform .1s;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;text-align:center}
 .deer svg{width:86px;height:70px}
 .deer h3{margin:4px 0 2px;font-size:18px}
 .deer .t{font:700 20px "Trebuchet MS",sans-serif;color:var(--green-dk)}
 .deer .s{font-size:12px;color:var(--ink2)}
+a.deer:hover{transform:translateY(-2px);box-shadow:0 4px 14px #0000002a;border-color:var(--gold)}
+.deer .go{font:600 12px "Trebuchet MS",sans-serif;color:var(--red-dk);margin-top:8px}
 /* lessons */
 .lessons{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .lesson{background:var(--card);border-left:6px solid var(--red);border-radius:8px;padding:14px 16px;box-shadow:0 1px 4px #00000012}
@@ -300,7 +302,7 @@ function showC(iso){const c=D.countries.find(x=>x.iso3===iso);const pg=c.cat12_t
 sel.onchange=()=>showC(sel.value);sel.value='USA';showC('USA');
 /* herd */
 const deer=`<svg viewBox="0 0 86 70" aria-hidden="true"><path d="M20 30 Q 30 22 52 24 L 62 22 Q 66 14 70 16 Q 70 22 66 26 L 66 34 Q 60 38 54 36 L 54 46 L 50 62 L 46 62 L 47 46 L 30 46 L 28 62 L 24 62 L 24 46 Q 16 42 20 30 Z" fill="#7a5230"/><path d="M64 16 L 60 4 M 62 10 L 56 8 M 68 16 L 72 4 M 70 10 L 78 8" stroke="#5a3a20" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="66" cy="22" r="1.6" fill="#1d1d1f"/><path d="M52 26 Q 56 32 52 36" stroke="#b3122e" stroke-width="4" fill="none"/></svg>`;
-$('herdg').innerHTML=D.herd.map(h=>`<div class="deer">${deer}<h3>${esc(h.name)}</h3><div class="t">${h.tco2e.toFixed(2)} t</div><div class="s">CO₂e a year: ${h.enteric_ch4_kg} kg CH₄ from digestion, ${h.manure_ch4_kg} kg CH₄ and ${h.manure_n2o_kg.toFixed(3)} kg N₂O from manure</div></div>`).join('');
+$('herdg').innerHTML=D.herd.map(h=>`<a class="deer" href="reindeer-${h.name.toLowerCase()}.html">${deer}<h3>${esc(h.name)}</h3><div class="t">${h.tco2e.toFixed(2)} t</div><div class="s">CO₂e a year: ${h.enteric_ch4_kg} kg CH₄ from digestion, ${h.manure_ch4_kg} kg CH₄ and ${h.manure_n2o_kg.toFixed(3)} kg N₂O from manure</div><div class="go">See ${esc(h.name)}'s footprint &rarr;</div></a>`).join('');
 const herdT=D.herd.reduce((a,h)=>a+h.tco2e,0);const town=herdT/D.drivers.naughty_nice_kg_per_person_check*1000;
 $('herdnote').textContent=`The whole herd emits ${herdT.toFixed(2)} t CO₂e a year: less than one check of the Naughty or Nice list for a town of ${Math.round(town/1000)*1000} people. Their hay and pellets are in Scope 3 category 1.`;
 /* lessons */

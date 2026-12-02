@@ -13,7 +13,7 @@
 <button class="toggle" id="lt" aria-pressed="true">Lights: on</button>
 </div>
 
-<nav class="topnav" aria-label="Site"><div class="wrap"><button class="burger" aria-expanded="false" aria-controls="navlinks"><span></span><span></span><span></span><b>Menu</b></button><div class="navlinks" id="navlinks"><a href="index.html" aria-current="page">Overview</a><a href="scope1.html">Scope 1</a><a href="scope2.html">Scope 2</a><a href="scope3.html">Scope 3</a><a href="countries.html">Countries</a><a href="report-imp.html">IMP</a><a href="methods.html">Methods</a><a href="decisions.html">Decisions and checks</a><a href="report-inventory.html">Inventory report</a><a href="report-netzero.html">Net zero</a><a href="https://github.com/rbndchsn/Santa_GHG" class="gh">Source code</a></div></div></nav><header class="hero">
+<nav class="topnav" aria-label="Site"><div class="wrap"><button class="burger" aria-expanded="false" aria-controls="navlinks"><span></span><span></span><span></span><b>Menu</b></button><div class="navlinks" id="navlinks"><a href="index.html" aria-current="page">Overview</a><a href="scope1.html">Scope 1</a><a href="scope2.html">Scope 2</a><a href="scope3.html">Scope 3</a><a href="countries.html">Countries</a><a href="herd.html">The herd</a><a href="report-imp.html">IMP</a><a href="methods.html">Methods</a><a href="decisions.html">Decisions and checks</a><a href="report-inventory.html">Inventory report</a><a href="report-netzero.html">Net zero</a><a href="https://github.com/rbndchsn/Santa_GHG" class="gh">Source code</a></div></div></nav><header class="hero">
 <div class="snow"></div>
 <div class="wrap grid">
 <div>
@@ -214,7 +214,7 @@ function showC(iso){const c=D.countries.find(x=>x.iso3===iso);const pg=c.cat12_t
 sel.onchange=()=>showC(sel.value);sel.value='USA';showC('USA');
 /* herd */
 const deer=`<svg viewBox="0 0 86 70" aria-hidden="true"><path d="M20 30 Q 30 22 52 24 L 62 22 Q 66 14 70 16 Q 70 22 66 26 L 66 34 Q 60 38 54 36 L 54 46 L 50 62 L 46 62 L 47 46 L 30 46 L 28 62 L 24 62 L 24 46 Q 16 42 20 30 Z" fill="#7a5230"/><path d="M64 16 L 60 4 M 62 10 L 56 8 M 68 16 L 72 4 M 70 10 L 78 8" stroke="#5a3a20" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="66" cy="22" r="1.6" fill="#1d1d1f"/><path d="M52 26 Q 56 32 52 36" stroke="#b3122e" stroke-width="4" fill="none"/></svg>`;
-$('herdg').innerHTML=D.herd.map(h=>`<div class="deer">${deer}<h3>${esc(h.name)}</h3><div class="t">${h.tco2e.toFixed(2)} t</div><div class="s">CO₂e a year: ${h.enteric_ch4_kg} kg CH₄ from digestion, ${h.manure_ch4_kg} kg CH₄ and ${h.manure_n2o_kg.toFixed(3)} kg N₂O from manure</div></div>`).join('');
+$('herdg').innerHTML=D.herd.map(h=>`<a class="deer" href="reindeer-${h.name.toLowerCase()}.html">${deer}<h3>${esc(h.name)}</h3><div class="t">${h.tco2e.toFixed(2)} t</div><div class="s">CO₂e a year: ${h.enteric_ch4_kg} kg CH₄ from digestion, ${h.manure_ch4_kg} kg CH₄ and ${h.manure_n2o_kg.toFixed(3)} kg N₂O from manure</div><div class="go">See ${esc(h.name)}'s footprint &rarr;</div></a>`).join('');
 const herdT=D.herd.reduce((a,h)=>a+h.tco2e,0);const town=herdT/D.drivers.naughty_nice_kg_per_person_check*1000;
 $('herdnote').textContent=`The whole herd emits ${herdT.toFixed(2)} t CO₂e a year: less than one check of the Naughty or Nice list for a town of ${Math.round(town/1000)*1000} people. Their hay and pellets are in Scope 3 category 1.`;
 /* lessons */

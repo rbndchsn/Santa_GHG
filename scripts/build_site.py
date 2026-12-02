@@ -71,7 +71,7 @@ def sv(sheet, param):
             return r["value"]
     raise KeyError(param)
 
-NAV = [("index.html", "Overview"), ("scope1.html", "Scope 1"), ("scope2.html", "Scope 2"), ("scope3.html", "Scope 3"), ("countries.html", "Countries"),
+NAV = [("index.html", "Overview"), ("scope1.html", "Scope 1"), ("scope2.html", "Scope 2"), ("scope3.html", "Scope 3"), ("countries.html", "Countries"), ("herd.html", "The herd"),
        ("report-imp.html", "IMP"), ("methods.html", "Methods"), ("decisions.html", "Decisions and checks"), ("report-inventory.html", "Inventory report"), ("report-netzero.html", "Net zero")]
 def nav(active):
     return '<nav class="topnav" aria-label="Site"><div class="wrap"><button class="burger" aria-expanded="false" aria-controls="navlinks"><span></span><span></span><span></span><b>Menu</b></button><div class="navlinks" id="navlinks">' + "".join(
@@ -215,11 +215,62 @@ body += section("4. Fire suppression and SF₆", f'''<p class="lead">Sprinklers 
 body += section("5. Wood fireplaces", f'''<p class="lead">Yule logs in the elf cottages: CH₄ and N₂O count in Scope 1; the CO₂ is biogenic and reported separately, outside the scopes.</p>
 <div class="chain"><b>{num(sv(AD,"Elf dwellings"))}</b> dwellings x {num(sv(AD,"Firewood per dwelling"))} short ton = <b>{num(sv(AD,"Firewood burned"))} short tons</b>: <b>{num(S1["wood"]["tco2e"],0)} t CO₂e</b> in Scope 1, <b>{num(T["biogenic_co2_memo"],0)} t</b> biogenic CO₂ (memo).</div>''', "wood")
 RD = "SCE Reindeer"
-herd = table(["Reindeer", "t CO₂e a year", "Enteric CH₄ (kg)", "Manure CH₄ (kg)", "Manure N₂O (kg)"], [[E(h["name"]), num(h["tco2e"]), num(h["enteric_ch4_kg"]), num(h["manure_ch4_kg"]), num(h["manure_n2o_kg"])] for h in inv["herd"]], numeric={1, 2, 3, 4})
+herd = table(["Reindeer (click for details)", "t CO₂e a year", "Enteric CH₄ (kg)", "Manure CH₄ (kg)", "Manure N₂O (kg)"], [[f'<a href="reindeer-{h["name"].lower()}.html">{E(h["name"])}</a>', num(h["tco2e"]), num(h["enteric_ch4_kg"]), num(h["manure_ch4_kg"]), num(h["manure_n2o_kg"])] for h in inv["herd"]], numeric={1, 2, 3, 4})
 body += section("6. Reindeer", f'''<p class="lead">Eight reindeer from A Visit from St. Nicholas (1823), no breeding stock. Enteric methane uses Finland's national inventory factor for reindeer; manure follows IPCC methods for stabled animals. Their feed (14.6 t of hay and pellets) is in Scope 3 category 1.</p>{herd}<h3>SCE Reindeer</h3>{sheet_table(RD)}''', "reindeer")
 body += section("7. Scope 1 by entity", table(["Line", "Value", "Unit or note"], [[E(r["line"]), num(r["value"]), E(r["note"] or "")] for r in inv["equity_lines"]], numeric={1}) +
   '<p class="note">Entity lines feed the equity share comparison: partners keep 40% of North_Pole_2, 51% of North_Pole_3 and 50% of North_Pole_4.</p>', "entities")
 open(os.path.join(DOCS, "scope1.html"), "w", encoding="utf-8").write(page("scope1.html", "Scope 1: source by source", f"Direct emissions of {num(T['scope1'],0)} t CO₂e in 2026: every input, every formula result and the chain from activity to emissions.", body))
+
+# ------------------------------------------------------------------ the herd
+RDs = "SCE Reindeer"
+gwp_ch4, gwp_n2o = sv(RDs, "GWP CH4"), sv(RDs, "GWP N2O")
+ent_f, man_f = sv(RDs, "Enteric fermentation emission factor"), sv(RDs, "Manure management CH4 emission factor")
+lw, nex, efn = sv(RDs, "Average live weight"), sv(RDs, "Nitrogen excretion rate"), sv(RDs, "Direct N2O emission factor, solid storage")
+nkg = sv(RDs, "Nitrogen excreted per reindeer")
+herd_n = len(inv["herd"])
+feed_kg_day = sv("SCE Procurement", "Reindeer feed per head per day"); feed_price = sv("SCE Procurement", "Price: reindeer hay and feed")
+feed_t = feed_kg_day * 365 / 1000
+feed_co2e = next(p_["tco2e"] for p_ in inv["purchases"] if p_["key"] == "L18") / herd_n
+nn = dr["naughty_nice_kg_per_person_check"]
+fire_t = S1["fire"]["tco2e"]
+POEM = {"Dasher": 1, "Dancer": 2, "Prancer": 3, "Vixen": 4, "Comet": 5, "Cupid": 6, "Donder": 7, "Blitzen": 8}
+DEER = """<svg viewBox="0 0 86 70" aria-hidden="true" style="width:160px;height:130px"><path d="M20 30 Q 30 22 52 24 L 62 22 Q 66 14 70 16 Q 70 22 66 26 L 66 34 Q 60 38 54 36 L 54 46 L 50 62 L 46 62 L 47 46 L 30 46 L 28 62 L 24 62 L 24 46 Q 16 42 20 30 Z" fill="#7a5230"/><path d="M64 16 L 60 4 M 62 10 L 56 8 M 68 16 L 72 4 M 70 10 L 78 8" stroke="#5a3a20" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="66" cy="22" r="1.6" fill="#1d1d1f"/><path d="M52 26 Q 56 32 52 36" stroke="#b3122e" stroke-width="4" fill="none"/></svg>"""
+for k, h in enumerate(inv["herd"]):
+    nm = h["name"]; slug = f"reindeer-{nm.lower()}.html"
+    ent_t = ent_f / 1000 * gwp_ch4; man_t = man_f / 1000 * gwp_ch4; n2o_t = h["manure_n2o_kg"] / 1000 * gwp_n2o
+    prev_ = inv["herd"][k - 1]["name"]; next_ = inv["herd"][(k + 1) % herd_n]["name"]
+    parts = table(["Source", "Gas", "Calculation", "kg of gas", "t CO₂e", "Share"], [
+        ["Enteric fermentation (digestion)", "CH₄", f"{num(ent_f)} kg per head per year (Finland national inventory factor for reindeer)", num(h["enteric_ch4_kg"]), num(ent_t), f"{100*ent_t/h['tco2e']:.1f}%"],
+        ["Manure management", "CH₄", f"{num(man_f)} kg per head per year (IPCC default for deer; no reindeer default exists)", num(h["manure_ch4_kg"]), num(man_t), f"{100*man_t/h['tco2e']:.1f}%"],
+        ["Manure management", "N₂O", f"{num(lw)} kg x {num(nex)} kg N per 1,000 kg per day x 365 = {num(nkg)} kg N; x {num(efn)} kg N₂O-N per kg N x 44/28", num(h["manure_n2o_kg"]), num(n2o_t), f"{100*n2o_t/h['tco2e']:.1f}%"],
+        ["<b>Total</b>", "", f"CH₄ x GWP {num(gwp_ch4)}, N₂O x GWP {num(gwp_n2o)} (IPCC AR5)", "", f"<b>{num(h['tco2e'])}</b>", "100%"]], numeric={3, 4, 5})
+    body = section(f"{nm} at a glance", f'''<div style="display:grid;grid-template-columns:180px 1fr;gap:20px;align-items:center">{DEER}<div class="cgrid">
+<div class="cstat"><b>{h["tco2e"]:.3f} t</b><span>CO₂e a year, Scope 1 (North_Pole_7 LLC)</span></div>
+<div class="cstat"><b>{100*h["tco2e"]/sum(x["tco2e"] for x in inv["herd"]):.1f}%</b><span>of the herd's {num(sum(x["tco2e"] for x in inv["herd"]))} t</span></div>
+<div class="cstat"><b>{100*h["tco2e"]/T["scope1"]*1e6:.2f}</b><span>parts per million of Santa's Scope 1</span></div>
+<div class="cstat"><b>No. {POEM.get(nm, k+1)}</b><span>in the 1823 roll call of A Visit from St. Nicholas</span></div></div></div>''')
+    body += section("How the footprint is calculated", parts + f'<p class="note">Method: IPCC 2006 Guidelines, Volume 4, Chapter 10, Tier 1, with a reindeer specific enteric factor from the IPCC Emission Factor Database. The herd is stabled at the Pole, so manure is in solid storage. Inputs: <a href="scope1.html#reindeer">SCE Reindeer sheet</a>.</p>')
+    body += section(f"What {nm} eats (Scope 3)", f'''<div class="cgrid">
+<div class="cstat"><b>{feed_kg_day:g} kg</b><span>of hay and feed pellets a day; lichen grazing is free</span></div>
+<div class="cstat"><b>{num(feed_t)} t</b><span>of feed a year</span></div>
+<div class="cstat"><b>USD {num(feed_t*feed_price,0)}</b><span>feed bill a year (USD {num(feed_price,0)} per t)</span></div>
+<div class="cstat"><b>{num(feed_co2e)} t</b><span>CO₂e a year from growing the feed (spend based, category 1)</span></div></div>
+<p class="note">The feed is bought by Polar Procurement from Icicle Hay Farm (fictional): one invoice for the whole herd in the <a href="scope3.html#ledger">ledger</a>, key L18.</p>''')
+    body += section("Putting it in perspective", f'''<ul>
+<li>{nm}'s year equals the Naughty or Nice list checking about <b>{num(h["tco2e"]*1000/nn,0)}</b> people once ({nn*1000:.0f} g CO₂e per person per check).</li>
+<li>The data hall fire suppression gas emits as much as <b>{num(fire_t/h["tco2e"],0)}</b> reindeer.</li>
+<li>Delivery night adds nothing: the sleigh burns no fuel, and magic has no emission factor.</li>
+<li>All eight reindeer show the same footprint because Tier 1 uses herd averages. Individual weights and feed records would separate them: that is a Tier 2 improvement for a later inventory.</li></ul>
+<p><a href="reindeer-{prev_.lower()}.html">&larr; {E(prev_)}</a> &nbsp;|&nbsp; <a href="herd.html">The whole herd</a> &nbsp;|&nbsp; <a href="reindeer-{next_.lower()}.html">{E(next_)} &rarr;</a></p>''')
+    open(os.path.join(DOCS, slug), "w", encoding="utf-8").write(page("herd.html", f"{nm}", f"The carbon footprint of {E(nm)}, one of Santa's eight reindeer, base year 2026.", body))
+cards = "".join(f'<a class="deer" href="reindeer-{h["name"].lower()}.html">{DEER.replace("width:160px;height:130px","width:86px;height:70px")}<h3>{E(h["name"])}</h3><div class="t">{h["tco2e"]:.2f} t</div><div class="s">CO₂e a year</div><div class="go">Details &rarr;</div></a>' for h in inv["herd"])
+herd_t = sum(x["tco2e"] for x in inv["herd"])
+body = section("Eight reindeer", f'<p class="lead">Dasher, Dancer, Prancer, Vixen, Comet, Cupid, Donder and Blitzen, named in A Visit from St. Nicholas (1823). Owned livestock of North_Pole_7 LLC, so their methane and nitrous oxide are Scope 1. No breeding stock in the base year; the famous ninth reindeer is not on the payroll.</p><div class="herd">{cards}</div>')
+body += section("The herd in numbers", f'''<div class="cgrid"><div class="cstat"><b>{num(herd_t)} t</b><span>CO₂e a year, the smallest line in Scope 1</span></div>
+<div class="cstat"><b>{num(feed_t*herd_n)} t</b><span>of hay and pellets a year (USD {num(feed_t*herd_n*feed_price,0)})</span></div>
+<div class="cstat"><b>{num(herd_t*1000/nn,0)}</b><span>people checked once on the Naughty or Nice list emit as much as the whole herd</span></div>
+<div class="cstat"><b>{num(fire_t/herd_t,0)}x</b><span>the herd: the data center fire suppression gas</span></div></div>''' + herd)
+open(os.path.join(DOCS, "herd.html"), "w", encoding="utf-8").write(page("herd.html", "The herd", f"Santa's eight reindeer emit {num(herd_t)} t CO₂e a year. Click a reindeer for its footprint.", body))
 
 # ------------------------------------------------------------------ scope 2
 imp_txt = open(P("reports", "Santa_GHG_IMP_v2.md"), encoding="utf-8").read()
