@@ -14,8 +14,8 @@
   ],
   "calculator": "US EPA Simplified GHG Emissions Calculator (September 2024), extended",
   "workbook": "SCE_MSI_Calculator_EPAExtended_v14.xlsm",
-  "workbook_sha256": "a0739f268f0f8015226e87c8f22b774d34d688e0534f46f791b329f04ce890f0",
-  "exported_utc": "2026-12-02T11:51:43Z",
+  "workbook_sha256": "db8b56041e66bdef2672f75007f61e4f8764602b59077e62994b01e25279a5a3",
+  "exported_utc": "2026-12-02T12:15:38Z",
   "inventory_status": "Complete: no placeholders, all checks pass"
  },
  "totals": {
@@ -206,7 +206,7 @@
    "category": 7,
    "name": "Employee commuting",
    "status": "Zero",
-   "basis": "Elves live on site",
+   "basis": "Elves live in the elf village beside the workshop and walk to work; there are no private cars or public transit at the Pole; snowmobiles and plows are company vehicles, in Scope 1",
    "tco2e": 0.0,
    "method": "",
    "lines": []
@@ -215,7 +215,7 @@
    "category": 8,
    "name": "Upstream leased assets",
    "status": "Not applicable",
-   "basis": "Leased aircraft are operated by Santa, so Scope 1 under operational control",
+   "basis": "The only leased assets, the cargo aircraft, are operated by North_Pole_6, so their fuel is Scope 1 under operational control (Corporate Standard, appendix F)",
    "tco2e": 0.0,
    "method": "",
    "lines": []
@@ -224,7 +224,7 @@
    "category": 9,
    "name": "Downstream transportation and distribution",
    "status": "Not applicable",
-   "basis": "Delivery by Santa's owned sleigh: reindeer methane in Scope 1, feed in category 1",
+   "basis": "Gifts go straight from the Pole to homes in Santa's own sleigh; no carrier, warehouse or retailer outside the group handles them after they leave",
    "tco2e": 0.0,
    "method": "",
    "lines": []
@@ -233,7 +233,7 @@
    "category": 10,
    "name": "Processing of sold products",
    "status": "Not applicable",
-   "basis": "Gifts are finished products",
+   "basis": "Gifts leave the workshop finished and wrapped; nobody processes them further",
    "tco2e": 0.0,
    "method": "",
    "lines": []
@@ -276,7 +276,7 @@
    "category": 13,
    "name": "Downstream leased assets",
    "status": "Not applicable",
-   "basis": "No assets leased out",
+   "basis": "The group leases no assets to others; brand licences to mall Santas are franchises (category 14)",
    "tco2e": 0.0,
    "method": "",
    "lines": []
@@ -302,7 +302,7 @@
    "category": 15,
    "name": "Investments",
    "status": "Not relevant",
-   "basis": "All group companies consolidated under operational control; the elf pension fund belongs to the elves",
+   "basis": "The group holds no investments outside its own companies; partly owned companies are consolidated under operational control and shown in the equity share and financial control comparisons",
    "tco2e": 0.0,
    "method": "",
    "lines": []
@@ -7362,7 +7362,7 @@
    "cell": "Boundary Questions E37",
    "question": "Employee commuting",
    "answer": "N",
-   "reason": "Elves live on site"
+   "reason": "Elves walk to work from the elf village beside the workshop; company vehicles are Scope 1"
   },
   {
    "cell": "Boundary Questions E39",

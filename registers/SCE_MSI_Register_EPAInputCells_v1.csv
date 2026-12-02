@@ -16,7 +16,7 @@ EPA-14,Boundary Questions,E27,text,Y,Electricity,"Facilities use electricity, al
 EPA-15,Boundary Questions,E29,text,N,Steam,No purchased steam,2026-12-01,M15
 EPA-16,Boundary Questions,E31,text,N,"Market based instruments (RECs, PPAs, supplier factors)",No purchased electricity,2026-12-01,M15
 EPA-17,Boundary Questions,E35,text,Y,Business travel,Elves fly commercial to visit suppliers (ledger category 6),2026-12-01,M15
-EPA-18,Boundary Questions,E37,text,N,Employee commuting,Elves live on site,2026-12-01,M15
+EPA-18,Boundary Questions,E37,text,N,Employee commuting,Elves walk to work from the elf village beside the workshop; company vehicles are Scope 1,2026-12-01,M15
 EPA-19,Boundary Questions,E39,text,Y,Upstream transportation and distribution,Ocean and truck freight and port handling from suppliers to the Arctic drop off port (ledger category 4); last leg by Santa's own fleet (Scope 1),2026-12-01,M15
 EPA-20,Boundary Questions,E41,text,Y,Waste generated in operations,Waste shipped back and landfilled at the drop off port (ledger category 5),2026-12-01,M15
 EPA-21,Boundary Questions,E43,text,N,Offsets,No offsets purchased,2026-12-01,M15

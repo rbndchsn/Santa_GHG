@@ -88,7 +88,7 @@ Sources are identified each cycle with the EPA Boundary Questions for Scope 1 an
 | Steam | No | None purchased |
 | Market based instruments | No | No purchased electricity |
 | Business travel | Yes | Elves fly commercial to visit suppliers |
-| Employee commuting | No | Elves live on site |
+| Employee commuting | No | Elves walk to work from the elf village beside the workshop; company vehicles are Scope 1 |
 | Upstream transportation | Yes | Ocean freight, trucking and port handling from suppliers to the Arctic drop off port |
 | Waste | Yes | Production scrap and elf village waste, shipped back and recycled or landfilled at the drop off port |
 | Offsets | No | None purchased |
@@ -161,15 +161,15 @@ The 2015 Scope 2 Guidance remains in force. The Scope 2 revision (public consult
 | 4 Upstream transportation | Reported | Ocean freight, trucking and port handling from suppliers to the drop off port. Air transport happens only on the last leg to the Pole, in the group's leased aircraft (Scope 1) |
 | 5 Waste in operations | Reported | Production scrap (half recycled, half landfilled) and elf village waste (landfilled), shipped back on returning icebreakers to the drop off port |
 | 6 Business travel | Reported | Elf supplier visits |
-| 7 Employee commuting | Zero | Elves live on site |
-| 8 Upstream leased assets | Not applicable | Leased aircraft are in Scope 1 |
-| 9 Downstream transportation | Not applicable | Delivery uses the group's own sleigh: reindeer emissions in Scope 1, feed in category 1 |
-| 10 Processing of sold products | Not applicable | Gifts are finished products |
+| 7 Employee commuting | Zero | Elves live in the elf village beside the workshop and walk to work; there are no private cars or public transit at the Pole; snowmobiles and plows are company vehicles, in Scope 1 |
+| 8 Upstream leased assets | Not applicable | The only leased assets, the cargo aircraft, are operated by North_Pole_6, so their fuel is Scope 1 under operational control (Corporate Standard, appendix F) |
+| 9 Downstream transportation | Not applicable | Gifts go straight from the Pole to homes in Santa's own sleigh; no carrier, warehouse or retailer outside the group handles them after they leave |
+| 10 Processing of sold products | Not applicable | Gifts leave the workshop finished and wrapped; nobody processes them further |
 | 11 Use of products | Reported | As producer of the gifts, the group reports the use phase of gifts that use power, by country |
 | 12 End of life of products | Reported | Gifts, packaging and wrapping, by country |
-| 13 Downstream leased assets | Not applicable | None |
+| 13 Downstream leased assets | Not applicable | The group leases no assets to others; brand licences to mall Santas are franchises (category 14) |
 | 14 Franchises | Reported | Mall Santas licensed by North_Pole_8 LLC |
-| 15 Investments | Not relevant | All entities consolidated |
+| 15 Investments | Not relevant | The group holds no investments outside its own companies; partly owned companies are consolidated under operational control and shown in the equity share and financial control comparisons |
 
 **Coal never leaves the group:** every tonne mined by North_Pole_3 LLC is burned in group operations.
 

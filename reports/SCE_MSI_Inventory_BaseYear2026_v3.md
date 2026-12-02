@@ -101,15 +101,15 @@ Zero under both methods. There is no grid at 90° North, and the group buys no e
 | 4 Upstream transportation and distribution | 1,013,835 | Spend based: ocean freight, trucking, port handling | Reported |
 | 5 Waste generated in operations | 74,823 | Spend based: production scrap and elf village waste | Reported |
 | 6 Business travel | 5,041 | Spend based | Reported |
-| 7 Employee commuting | 0 | Elves live on site | Zero |
-| 8 Upstream leased assets | | Leased aircraft are operated by the group (Scope 1) | Not applicable |
-| 9 Downstream transportation | | Delivery by the group's own sleigh (Scope 1) | Not applicable |
-| 10 Processing of sold products | | Gifts are finished products | Not applicable |
+| 7 Employee commuting | 0 | Elves live in the elf village beside the workshop and walk to work; there are no private cars or public transit at the Pole; snowmobiles and plows are company vehicles, in Scope 1 | Zero |
+| 8 Upstream leased assets | | The only leased assets, the cargo aircraft, are operated by North_Pole_6, so their fuel is Scope 1 under operational control (Corporate Standard, appendix F) | Not applicable |
+| 9 Downstream transportation | | Gifts go straight from the Pole to homes in Santa's own sleigh; no carrier, warehouse or retailer outside the group handles them after they leave | Not applicable |
+| 10 Processing of sold products | | Gifts leave the workshop finished and wrapped; nobody processes them further | Not applicable |
 | 11 Use of products | 9,370,010 | Average data by country: lifetime electricity of powered gifts x grid | Reported |
 | 12 End of life treatment | 5,032,054 | Average data by country: material mass x treatment mix x EPA WARM based factors | Reported |
-| 13 Downstream leased assets | | None | Not applicable |
+| 13 Downstream leased assets | | The group leases no assets to others; brand licences to mall Santas are franchises (category 14) | Not applicable |
 | 14 Franchises | 29,414 | Average data: energy per mall Santa grotto | Reported |
-| 15 Investments | | All entities consolidated | Not relevant |
+| 15 Investments | | The group holds no investments outside its own companies; partly owned companies are consolidated under operational control and shown in the equity share and financial control comparisons | Not relevant |
 | **Total Scope 3** | **31,378,467** | | |
 
 Santa does not sell the gifts, yet categories 11 and 12 are reported: the group is the producer, and the use and disposal of what it makes are part of its value chain (3).
