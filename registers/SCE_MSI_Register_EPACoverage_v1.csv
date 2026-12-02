@@ -1,0 +1,15 @@
+epa_sheet,status,session,note
+Summary,Filled,2.1,Organization information (EPA-01 to EPA-08); totals are EPA formulas
+Boundary Questions,Filled,2.1,13 answers
+Stationary Combustion,Filled,2.2,"NP2-PS and NP1-BLR (coal), NP1-WOOD (fireplaces), linked to SCE Activity Data"
+Mobile Sources,Filled,2.4,"NP6-ICE, NP6-AIR, NP3-MIN, NP1-SNW, linked to SCE Fleet"
+Refrigeration and AC,Not applicable,2.1,Answer N
+Fire Suppression,Filled,2.6,"Option 2 simplified material balance (recharge of HFC-227ea and CO2), linked to SCE Fire and SF6; note in A63"
+Purchased Gases,Not applicable,2.1,Answer N
+Electricity,Not applicable,2.1,"Self generated, Scope 1; no purchased electricity"
+Steam,Not applicable,2.1,Answer N
+Business Travel,Intentionally empty,2.1,Spend based in SCE AP Ledger (note in A4)
+Commuting,Not applicable,2.1,Answer N
+Upstream Trans and Dist,Intentionally empty,2.1,Spend based in SCE AP Ledger (note in A4)
+Waste,Intentionally empty,2.1,Spend based in SCE AP Ledger (note in A4)
+Offsets,Not applicable,2.1,Answer N

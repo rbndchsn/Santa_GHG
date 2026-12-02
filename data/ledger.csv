@@ -1,0 +1,172 @@
+invoice,date,entity,supplier,country,description,quantity,unit,amount_usd,naics,category,factor_kg_per_2022usd,tco2e,key
+NP5-2026-0001,2026-03-31,North_Pole_1 LLC,Jingle Resins GmbH,Germany,Polypropylene and ABS resin,174300,t,261450000,325211,1,1.045,240280.221381048,L01
+NP5-2026-0002,2026-06-30,North_Pole_1 LLC,Jingle Resins GmbH,Germany,Polypropylene and ABS resin,174300,t,261450000,325211,1,1.045,240280.221381048,L01
+NP5-2026-0003,2026-09-30,North_Pole_1 LLC,Jingle Resins GmbH,Germany,Polypropylene and ABS resin,174300,t,261450000,325211,1,1.045,240280.221381048,L01
+NP5-2026-0004,2026-12-15,North_Pole_1 LLC,Jingle Resins GmbH,Germany,Polypropylene and ABS resin,174300,t,261450000,325211,1,1.045,240280.221381048,L01
+NP5-2026-0005,2026-03-31,North_Pole_1 LLC,Frostline Polymers Inc.,USA,Polypropylene and ABS resin,174300,t,261450000,325211,1,1.045,240280.221381048,L01
+NP5-2026-0006,2026-06-30,North_Pole_1 LLC,Frostline Polymers Inc.,USA,Polypropylene and ABS resin,174300,t,261450000,325211,1,1.045,240280.221381048,L01
+NP5-2026-0007,2026-09-30,North_Pole_1 LLC,Frostline Polymers Inc.,USA,Polypropylene and ABS resin,174300,t,261450000,325211,1,1.045,240280.221381048,L01
+NP5-2026-0008,2026-12-15,North_Pole_1 LLC,Frostline Polymers Inc.,USA,Polypropylene and ABS resin,174300,t,261450000,325211,1,1.045,240280.221381048,L01
+NP5-2026-0009,2026-03-31,North_Pole_1 LLC,Snowdrift Plastics Ltd.,Canada,Polypropylene and ABS resin,174300,t,261450000,325211,1,1.045,240280.221381048,L01
+NP5-2026-0010,2026-06-30,North_Pole_1 LLC,Snowdrift Plastics Ltd.,Canada,Polypropylene and ABS resin,174300,t,261450000,325211,1,1.045,240280.221381048,L01
+NP5-2026-0011,2026-09-30,North_Pole_1 LLC,Snowdrift Plastics Ltd.,Canada,Polypropylene and ABS resin,174300,t,261450000,325211,1,1.045,240280.221381048,L01
+NP5-2026-0012,2026-12-15,North_Pole_1 LLC,Snowdrift Plastics Ltd.,Canada,Polypropylene and ABS resin,174300,t,261450000,325211,1,1.045,240280.221381048,L01
+NP5-2026-0013,2026-03-31,North_Pole_1 LLC,Pinecone Lumber Co-op,Canada,"Sawn lumber (birch, pine)",116200,t,104580000,321113,1,0.264,24280.948686927,L02
+NP5-2026-0014,2026-06-30,North_Pole_1 LLC,Pinecone Lumber Co-op,Canada,"Sawn lumber (birch, pine)",116200,t,104580000,321113,1,0.264,24280.948686927,L02
+NP5-2026-0015,2026-09-30,North_Pole_1 LLC,Pinecone Lumber Co-op,Canada,"Sawn lumber (birch, pine)",116200,t,104580000,321113,1,0.264,24280.948686927,L02
+NP5-2026-0016,2026-12-15,North_Pole_1 LLC,Pinecone Lumber Co-op,Canada,"Sawn lumber (birch, pine)",116200,t,104580000,321113,1,0.264,24280.948686927,L02
+NP5-2026-0017,2026-03-31,North_Pole_1 LLC,Nordic Needle Sawmills AB,Sweden,"Sawn lumber (birch, pine)",116200,t,104580000,321113,1,0.264,24280.948686927,L02
+NP5-2026-0018,2026-06-30,North_Pole_1 LLC,Nordic Needle Sawmills AB,Sweden,"Sawn lumber (birch, pine)",116200,t,104580000,321113,1,0.264,24280.948686927,L02
+NP5-2026-0019,2026-09-30,North_Pole_1 LLC,Nordic Needle Sawmills AB,Sweden,"Sawn lumber (birch, pine)",116200,t,104580000,321113,1,0.264,24280.948686927,L02
+NP5-2026-0020,2026-12-15,North_Pole_1 LLC,Nordic Needle Sawmills AB,Sweden,"Sawn lumber (birch, pine)",116200,t,104580000,321113,1,0.264,24280.948686927,L02
+NP5-2026-0021,2026-03-31,North_Pole_1 LLC,Timberline Toyworks Supply,USA,"Sawn lumber (birch, pine)",116200,t,104580000,321113,1,0.264,24280.948686927,L02
+NP5-2026-0022,2026-06-30,North_Pole_1 LLC,Timberline Toyworks Supply,USA,"Sawn lumber (birch, pine)",116200,t,104580000,321113,1,0.264,24280.948686927,L02
+NP5-2026-0023,2026-09-30,North_Pole_1 LLC,Timberline Toyworks Supply,USA,"Sawn lumber (birch, pine)",116200,t,104580000,321113,1,0.264,24280.948686927,L02
+NP5-2026-0024,2026-12-15,North_Pole_1 LLC,Timberline Toyworks Supply,USA,"Sawn lumber (birch, pine)",116200,t,104580000,321113,1,0.264,24280.948686927,L02
+NP5-2026-0025,2026-03-31,North_Pole_1 LLC,Sugarplum Textiles S.p.A.,Italy,"Woven fabrics (plush, felt, cotton)",174300,t,1045800000,313210,1,0.507,466304.582737575,L03
+NP5-2026-0026,2026-06-30,North_Pole_1 LLC,Sugarplum Textiles S.p.A.,Italy,"Woven fabrics (plush, felt, cotton)",174300,t,1045800000,313210,1,0.507,466304.582737575,L03
+NP5-2026-0027,2026-09-30,North_Pole_1 LLC,Sugarplum Textiles S.p.A.,Italy,"Woven fabrics (plush, felt, cotton)",174300,t,1045800000,313210,1,0.507,466304.582737575,L03
+NP5-2026-0028,2026-12-15,North_Pole_1 LLC,Sugarplum Textiles S.p.A.,Italy,"Woven fabrics (plush, felt, cotton)",174300,t,1045800000,313210,1,0.507,466304.582737575,L03
+NP5-2026-0029,2026-03-31,North_Pole_1 LLC,Velveteen Mills Inc.,USA,"Woven fabrics (plush, felt, cotton)",174300,t,1045800000,313210,1,0.507,466304.582737575,L03
+NP5-2026-0030,2026-06-30,North_Pole_1 LLC,Velveteen Mills Inc.,USA,"Woven fabrics (plush, felt, cotton)",174300,t,1045800000,313210,1,0.507,466304.582737575,L03
+NP5-2026-0031,2026-09-30,North_Pole_1 LLC,Velveteen Mills Inc.,USA,"Woven fabrics (plush, felt, cotton)",174300,t,1045800000,313210,1,0.507,466304.582737575,L03
+NP5-2026-0032,2026-12-15,North_Pole_1 LLC,Velveteen Mills Inc.,USA,"Woven fabrics (plush, felt, cotton)",174300,t,1045800000,313210,1,0.507,466304.582737575,L03
+NP5-2026-0033,2026-03-31,North_Pole_1 LLC,Glacier Paper Oy,Finland,"Paper for books, games and puzzles",130725,t,143797500,322121,1,0.649,82074.6650927896,L04
+NP5-2026-0034,2026-06-30,North_Pole_1 LLC,Glacier Paper Oy,Finland,"Paper for books, games and puzzles",130725,t,143797500,322121,1,0.649,82074.6650927896,L04
+NP5-2026-0035,2026-09-30,North_Pole_1 LLC,Glacier Paper Oy,Finland,"Paper for books, games and puzzles",130725,t,143797500,322121,1,0.649,82074.6650927896,L04
+NP5-2026-0036,2026-12-15,North_Pole_1 LLC,Glacier Paper Oy,Finland,"Paper for books, games and puzzles",130725,t,143797500,322121,1,0.649,82074.6650927896,L04
+NP5-2026-0037,2026-03-31,North_Pole_1 LLC,Quill and Holly Paper Mills Inc.,USA,"Paper for books, games and puzzles",130725,t,143797500,322121,1,0.649,82074.6650927896,L04
+NP5-2026-0038,2026-06-30,North_Pole_1 LLC,Quill and Holly Paper Mills Inc.,USA,"Paper for books, games and puzzles",130725,t,143797500,322121,1,0.649,82074.6650927896,L04
+NP5-2026-0039,2026-09-30,North_Pole_1 LLC,Quill and Holly Paper Mills Inc.,USA,"Paper for books, games and puzzles",130725,t,143797500,322121,1,0.649,82074.6650927896,L04
+NP5-2026-0040,2026-12-15,North_Pole_1 LLC,Quill and Holly Paper Mills Inc.,USA,"Paper for books, games and puzzles",130725,t,143797500,322121,1,0.649,82074.6650927896,L04
+NP5-2026-0041,2026-03-31,North_Pole_1 LLC,Sparkplug Cells Inc.,USA,Rechargeable batteries,34860,t,522900000,335911,1,0.337,154974.994460121,L05
+NP5-2026-0042,2026-06-30,North_Pole_1 LLC,Sparkplug Cells Inc.,USA,Rechargeable batteries,34860,t,522900000,335911,1,0.337,154974.994460121,L05
+NP5-2026-0043,2026-09-30,North_Pole_1 LLC,Sparkplug Cells Inc.,USA,Rechargeable batteries,34860,t,522900000,335911,1,0.337,154974.994460121,L05
+NP5-2026-0044,2026-12-15,North_Pole_1 LLC,Sparkplug Cells Inc.,USA,Rechargeable batteries,34860,t,522900000,335911,1,0.337,154974.994460121,L05
+NP5-2026-0045,2026-03-31,North_Pole_1 LLC,Aurora Battery GmbH,Germany,Rechargeable batteries,34860,t,522900000,335911,1,0.337,154974.994460121,L05
+NP5-2026-0046,2026-06-30,North_Pole_1 LLC,Aurora Battery GmbH,Germany,Rechargeable batteries,34860,t,522900000,335911,1,0.337,154974.994460121,L05
+NP5-2026-0047,2026-09-30,North_Pole_1 LLC,Aurora Battery GmbH,Germany,Rechargeable batteries,34860,t,522900000,335911,1,0.337,154974.994460121,L05
+NP5-2026-0048,2026-12-15,North_Pole_1 LLC,Aurora Battery GmbH,Germany,Rechargeable batteries,34860,t,522900000,335911,1,0.337,154974.994460121,L05
+NP5-2026-0049,2026-03-31,North_Pole_1 LLC,Circuit Elf Assembly Inc.,USA,Printed circuit assemblies,43575,t,1089375000,334418,1,0.101,96763.5660266581,L06
+NP5-2026-0050,2026-06-30,North_Pole_1 LLC,Circuit Elf Assembly Inc.,USA,Printed circuit assemblies,43575,t,1089375000,334418,1,0.101,96763.5660266581,L06
+NP5-2026-0051,2026-09-30,North_Pole_1 LLC,Circuit Elf Assembly Inc.,USA,Printed circuit assemblies,43575,t,1089375000,334418,1,0.101,96763.5660266581,L06
+NP5-2026-0052,2026-12-15,North_Pole_1 LLC,Circuit Elf Assembly Inc.,USA,Printed circuit assemblies,43575,t,1089375000,334418,1,0.101,96763.5660266581,L06
+NP5-2026-0053,2026-03-31,North_Pole_1 LLC,Lumen Board Works Ltd.,Canada,Printed circuit assemblies,43575,t,1089375000,334418,1,0.101,96763.5660266581,L06
+NP5-2026-0054,2026-06-30,North_Pole_1 LLC,Lumen Board Works Ltd.,Canada,Printed circuit assemblies,43575,t,1089375000,334418,1,0.101,96763.5660266581,L06
+NP5-2026-0055,2026-09-30,North_Pole_1 LLC,Lumen Board Works Ltd.,Canada,Printed circuit assemblies,43575,t,1089375000,334418,1,0.101,96763.5660266581,L06
+NP5-2026-0056,2026-12-15,North_Pole_1 LLC,Lumen Board Works Ltd.,Canada,Printed circuit assemblies,43575,t,1089375000,334418,1,0.101,96763.5660266581,L06
+NP5-2026-0057,2026-03-31,North_Pole_1 LLC,Gumdrop Semiconductors Inc.,USA,Semiconductors for electronic toys,8715,t,522900000,334413,1,0.215,98871.2872668428,L07
+NP5-2026-0058,2026-06-30,North_Pole_1 LLC,Gumdrop Semiconductors Inc.,USA,Semiconductors for electronic toys,8715,t,522900000,334413,1,0.215,98871.2872668428,L07
+NP5-2026-0059,2026-09-30,North_Pole_1 LLC,Gumdrop Semiconductors Inc.,USA,Semiconductors for electronic toys,8715,t,522900000,334413,1,0.215,98871.2872668428,L07
+NP5-2026-0060,2026-12-15,North_Pole_1 LLC,Gumdrop Semiconductors Inc.,USA,Semiconductors for electronic toys,8715,t,522900000,334413,1,0.215,98871.2872668428,L07
+NP5-2026-0061,2026-03-31,North_Pole_1 LLC,Twinkle Chips GmbH,Germany,Semiconductors for electronic toys,8715,t,522900000,334413,1,0.215,98871.2872668428,L07
+NP5-2026-0062,2026-06-30,North_Pole_1 LLC,Twinkle Chips GmbH,Germany,Semiconductors for electronic toys,8715,t,522900000,334413,1,0.215,98871.2872668428,L07
+NP5-2026-0063,2026-09-30,North_Pole_1 LLC,Twinkle Chips GmbH,Germany,Semiconductors for electronic toys,8715,t,522900000,334413,1,0.215,98871.2872668428,L07
+NP5-2026-0064,2026-12-15,North_Pole_1 LLC,Twinkle Chips GmbH,Germany,Semiconductors for electronic toys,8715,t,522900000,334413,1,0.215,98871.2872668428,L07
+NP5-2026-0065,2026-03-31,North_Pole_1 LLC,Sleigh Runner Steel Corp.,USA,"Steel (axles, springs, fasteners)",52290,t,52290000,331110,1,0.787,36191.4898041885,L08
+NP5-2026-0066,2026-06-30,North_Pole_1 LLC,Sleigh Runner Steel Corp.,USA,"Steel (axles, springs, fasteners)",52290,t,52290000,331110,1,0.787,36191.4898041885,L08
+NP5-2026-0067,2026-09-30,North_Pole_1 LLC,Sleigh Runner Steel Corp.,USA,"Steel (axles, springs, fasteners)",52290,t,52290000,331110,1,0.787,36191.4898041885,L08
+NP5-2026-0068,2026-12-15,North_Pole_1 LLC,Sleigh Runner Steel Corp.,USA,"Steel (axles, springs, fasteners)",52290,t,52290000,331110,1,0.787,36191.4898041885,L08
+NP5-2026-0069,2026-05-15,North_Pole_1 LLC,Holly Paints Inc.,USA,Paints and coatings (non toxic),34860,t,104580000,325510,1,0.291,26764.2275299081,L09
+NP5-2026-0070,2026-11-15,North_Pole_1 LLC,Holly Paints Inc.,USA,Paints and coatings (non toxic),34860,t,104580000,325510,1,0.291,26764.2275299081,L09
+NP5-2026-0071,2026-05-15,North_Pole_1 LLC,Ribbon Coatings Ltd.,Canada,Paints and coatings (non toxic),34860,t,104580000,325510,1,0.291,26764.2275299081,L09
+NP5-2026-0072,2026-11-15,North_Pole_1 LLC,Ribbon Coatings Ltd.,Canada,Paints and coatings (non toxic),34860,t,104580000,325510,1,0.291,26764.2275299081,L09
+NP5-2026-0073,2026-03-31,North_Pole_1 LLC,Tinsel Board Mills Inc.,USA,Folding paperboard gift boxes,272343.8,t,490218840,322212,1,0.479,206508.816695894,L10
+NP5-2026-0074,2026-06-30,North_Pole_1 LLC,Tinsel Board Mills Inc.,USA,Folding paperboard gift boxes,272343.8,t,490218840,322212,1,0.479,206508.816695894,L10
+NP5-2026-0075,2026-09-30,North_Pole_1 LLC,Tinsel Board Mills Inc.,USA,Folding paperboard gift boxes,272343.8,t,490218840,322212,1,0.479,206508.816695894,L10
+NP5-2026-0076,2026-12-15,North_Pole_1 LLC,Tinsel Board Mills Inc.,USA,Folding paperboard gift boxes,272343.8,t,490218840,322212,1,0.479,206508.816695894,L10
+NP5-2026-0077,2026-03-31,North_Pole_1 LLC,Glacier Carton Oy,Finland,Folding paperboard gift boxes,272343.8,t,490218840,322212,1,0.479,206508.816695894,L10
+NP5-2026-0078,2026-06-30,North_Pole_1 LLC,Glacier Carton Oy,Finland,Folding paperboard gift boxes,272343.8,t,490218840,322212,1,0.479,206508.816695894,L10
+NP5-2026-0079,2026-09-30,North_Pole_1 LLC,Glacier Carton Oy,Finland,Folding paperboard gift boxes,272343.8,t,490218840,322212,1,0.479,206508.816695894,L10
+NP5-2026-0080,2026-12-15,North_Pole_1 LLC,Glacier Carton Oy,Finland,Folding paperboard gift boxes,272343.8,t,490218840,322212,1,0.479,206508.816695894,L10
+NP5-2026-0081,2026-03-31,North_Pole_1 LLC,Bow and Ribbon Converters Inc.,USA,"Wrapping paper, ribbon and tags",108937.5,t,272343750,322299,1,0.343,82153.2256117419,L11
+NP5-2026-0082,2026-06-30,North_Pole_1 LLC,Bow and Ribbon Converters Inc.,USA,"Wrapping paper, ribbon and tags",108937.5,t,272343750,322299,1,0.343,82153.2256117419,L11
+NP5-2026-0083,2026-09-30,North_Pole_1 LLC,Bow and Ribbon Converters Inc.,USA,"Wrapping paper, ribbon and tags",108937.5,t,272343750,322299,1,0.343,82153.2256117419,L11
+NP5-2026-0084,2026-12-15,North_Pole_1 LLC,Bow and Ribbon Converters Inc.,USA,"Wrapping paper, ribbon and tags",108937.5,t,272343750,322299,1,0.343,82153.2256117419,L11
+NP5-2026-0085,2026-03-31,North_Pole_1 LLC,Mistletoe Paper Co.,Canada,"Wrapping paper, ribbon and tags",108937.5,t,272343750,322299,1,0.343,82153.2256117419,L11
+NP5-2026-0086,2026-06-30,North_Pole_1 LLC,Mistletoe Paper Co.,Canada,"Wrapping paper, ribbon and tags",108937.5,t,272343750,322299,1,0.343,82153.2256117419,L11
+NP5-2026-0087,2026-09-30,North_Pole_1 LLC,Mistletoe Paper Co.,Canada,"Wrapping paper, ribbon and tags",108937.5,t,272343750,322299,1,0.343,82153.2256117419,L11
+NP5-2026-0088,2026-12-15,North_Pole_1 LLC,Mistletoe Paper Co.,Canada,"Wrapping paper, ribbon and tags",108937.5,t,272343750,322299,1,0.343,82153.2256117419,L11
+NP5-2026-0089,2026-03-31,North_Pole_1 LLC,Gingerbread Foods Inc.,USA,Bakery products for elf kitchens,103750,t,415000000,311812,1,0.253,92338.2638557077,L12
+NP5-2026-0090,2026-06-30,North_Pole_1 LLC,Gingerbread Foods Inc.,USA,Bakery products for elf kitchens,103750,t,415000000,311812,1,0.253,92338.2638557077,L12
+NP5-2026-0091,2026-09-30,North_Pole_1 LLC,Gingerbread Foods Inc.,USA,Bakery products for elf kitchens,103750,t,415000000,311812,1,0.253,92338.2638557077,L12
+NP5-2026-0092,2026-12-15,North_Pole_1 LLC,Gingerbread Foods Inc.,USA,Bakery products for elf kitchens,103750,t,415000000,311812,1,0.253,92338.2638557077,L12
+NP5-2026-0093,2026-03-31,North_Pole_1 LLC,Eggnog Dairy Co-op,Canada,Fluid milk for elf kitchens,103750,t,124500000,311511,1,0.803,87922.0860191304,L13
+NP5-2026-0094,2026-06-30,North_Pole_1 LLC,Eggnog Dairy Co-op,Canada,Fluid milk for elf kitchens,103750,t,124500000,311511,1,0.803,87922.0860191304,L13
+NP5-2026-0095,2026-09-30,North_Pole_1 LLC,Eggnog Dairy Co-op,Canada,Fluid milk for elf kitchens,103750,t,124500000,311511,1,0.803,87922.0860191304,L13
+NP5-2026-0096,2026-12-15,North_Pole_1 LLC,Eggnog Dairy Co-op,Canada,Fluid milk for elf kitchens,103750,t,124500000,311511,1,0.803,87922.0860191304,L13
+NP5-2026-0097,2026-03-31,North_Pole_1 LLC,Greenhouse Garland Farms,Canada,Fresh vegetables,83000,t,124500000,111219,1,0.631,69089.4598730651,L14
+NP5-2026-0098,2026-06-30,North_Pole_1 LLC,Greenhouse Garland Farms,Canada,Fresh vegetables,83000,t,124500000,111219,1,0.631,69089.4598730651,L14
+NP5-2026-0099,2026-09-30,North_Pole_1 LLC,Greenhouse Garland Farms,Canada,Fresh vegetables,83000,t,124500000,111219,1,0.631,69089.4598730651,L14
+NP5-2026-0100,2026-12-15,North_Pole_1 LLC,Greenhouse Garland Farms,Canada,Fresh vegetables,83000,t,124500000,111219,1,0.631,69089.4598730651,L14
+NP5-2026-0101,2026-03-31,North_Pole_1 LLC,Hearth and Kettle Foods Inc.,USA,Prepared meals for elf kitchens,83000,t,415000000,311991,1,0.401,146354.323344422,L15
+NP5-2026-0102,2026-06-30,North_Pole_1 LLC,Hearth and Kettle Foods Inc.,USA,Prepared meals for elf kitchens,83000,t,415000000,311991,1,0.401,146354.323344422,L15
+NP5-2026-0103,2026-09-30,North_Pole_1 LLC,Hearth and Kettle Foods Inc.,USA,Prepared meals for elf kitchens,83000,t,415000000,311991,1,0.401,146354.323344422,L15
+NP5-2026-0104,2026-12-15,North_Pole_1 LLC,Hearth and Kettle Foods Inc.,USA,Prepared meals for elf kitchens,83000,t,415000000,311991,1,0.401,146354.323344422,L15
+NP5-2026-0105,2026-03-31,North_Pole_1 LLC,Candycane Confections Inc.,USA,Candy and confectionery,41500,t,249000000,311340,1,0.482,105550.300027947,L16
+NP5-2026-0106,2026-06-30,North_Pole_1 LLC,Candycane Confections Inc.,USA,Candy and confectionery,41500,t,249000000,311340,1,0.482,105550.300027947,L16
+NP5-2026-0107,2026-09-30,North_Pole_1 LLC,Candycane Confections Inc.,USA,Candy and confectionery,41500,t,249000000,311340,1,0.482,105550.300027947,L16
+NP5-2026-0108,2026-12-15,North_Pole_1 LLC,Candycane Confections Inc.,USA,Candy and confectionery,41500,t,249000000,311340,1,0.482,105550.300027947,L16
+NP5-2026-0109,2026-05-15,North_Pole_1 LLC,Stocking Stitch Apparel Inc.,USA,Elf uniforms and red suits,4150000,uniforms,249000000,315210,1,0.12,26278.0829945097,L17
+NP5-2026-0110,2026-11-15,North_Pole_1 LLC,Stocking Stitch Apparel Inc.,USA,Elf uniforms and red suits,4150000,uniforms,249000000,315210,1,0.12,26278.0829945097,L17
+NP5-2026-0111,2026-10-01,North_Pole_7 LLC,Icicle Hay Farm,Canada,Hay and feed pellets for reindeer,14.6,t,3650,111940,1,0.74,2.37540502570852,L18
+NP5-2026-0112,2026-10-01,North_Pole_1 LLC,Birch Bough Firewood Co.,Canada,Firewood (Yule logs),47060.2,t,7059030,113310,1,0.243,1508.56625223488,L19
+NP5-2026-0113,2026-10-01,North_Pole_4 LLC,Snowflake Specialty Gases Inc.,USA,Fire suppression agent (HFC-227ea) and SF6 refills,24378.9,kg,853261.5,325120,1,1.211,908.739446361012,L20
+NP5-2026-0114,2026-10-01,Santa Claus Enterprises,Stocking and Stuff LLP,USA,Legal services (letters are not contracts opinion),,,50000000,541110,1,0.041,1802.88052673176,L21
+NP5-2026-0115,2026-10-01,Santa Claus Enterprises,Candycane Mutual Insurance,USA,"Property and casualty insurance (sleigh, mine)",,,120000000,524126,1,0.033,3482.63750529647,L22
+NP5-2026-0116,2026-10-01,Santa Claus Enterprises,Ledger and Lights CPAs,USA,Accounting services,,,15000000,541211,1,0.054,712.357671537914,L23
+NP5-2026-0117,2026-05-15,North_Pole_4 LLC,Wreath Software Inc.,USA,Naughty or Nice software development,,,100000000,541511,1,0.084,7387.41289002281,L24
+NP5-2026-0118,2026-11-15,North_Pole_4 LLC,Wreath Software Inc.,USA,Naughty or Nice software development,,,100000000,541511,1,0.084,7387.41289002281,L24
+NP5-2026-0119,2026-05-15,North_Pole_4 LLC,Snowglobe Cloud Inc.,USA,Off site backup hosting,,,40000000,518210,1,0.093,3271.56856558153,L25
+NP5-2026-0120,2026-11-15,North_Pole_4 LLC,Snowglobe Cloud Inc.,USA,Off site backup hosting,,,40000000,518210,1,0.093,3271.56856558153,L25
+NP5-2026-0121,2026-05-15,North_Pole_2 LLC,Nutcracker Machinery Inc.,USA,Machinery maintenance and spare parts,,,150000000,811310,1,0.136,17940.8598757697,L26
+NP5-2026-0122,2026-11-15,North_Pole_2 LLC,Nutcracker Machinery Inc.,USA,Machinery maintenance and spare parts,,,150000000,811310,1,0.136,17940.8598757697,L26
+NP5-2026-0123,2026-05-15,North_Pole_2 LLC,Chimney Sweep Turbines GmbH,Germany,Machinery maintenance and spare parts,,,150000000,811310,1,0.136,17940.8598757697,L26
+NP5-2026-0124,2026-11-15,North_Pole_2 LLC,Chimney Sweep Turbines GmbH,Germany,Machinery maintenance and spare parts,,,150000000,811310,1,0.136,17940.8598757697,L26
+NP5-2026-0125,2026-05-15,North_Pole_4 LLC,Gumdrop Computing Inc.,USA,Servers for the Naughty or Nice data center,94749,servers,757992000,334111,2,0.058,38663.9038734978,L27
+NP5-2026-0126,2026-11-15,North_Pole_4 LLC,Gumdrop Computing Inc.,USA,Servers for the Naughty or Nice data center,94749,servers,757992000,334111,2,0.058,38663.9038734978,L27
+NP5-2026-0127,2026-10-01,North_Pole_3 LLC,Nutcracker Machinery Inc.,USA,Mining machinery,,,800000000,333131,2,0.219,154080.325991904,L28
+NP5-2026-0128,2026-05-15,North_Pole_1 LLC,Yule Log Construction Ltd.,Canada,Elf housing renovation,,,500000000,236118,2,0.211,92782.3880830246,L29
+NP5-2026-0129,2026-11-15,North_Pole_1 LLC,Yule Log Construction Ltd.,Canada,Elf housing renovation,,,500000000,236118,2,0.211,92782.3880830246,L29
+NP5-2026-0130,2026-10-01,North_Pole_2 LLC,Chimney Sweep Turbines GmbH,Germany,Turbine generator overhaul,,,500000000,333611,2,0.201,88385.11850563,L30
+NP5-2026-0131,2026-10-01,North_Pole_6 LLC,Sleighbell Shipyards Oy,Finland,New icebreaker (progress payment),,,900000000,336611,2,0.196,155135.670690479,L31
+NP5-2026-0132,2026-03-31,North_Pole_6 LLC,Frostbite Fuels Inc.,USA,Marine gas oil for icebreakers,13262713.5,gallons,42440683.2,324110,3,0.27,10077.6487542768,L32
+NP5-2026-0133,2026-06-30,North_Pole_6 LLC,Frostbite Fuels Inc.,USA,Marine gas oil for icebreakers,13262713.5,gallons,42440683.2,324110,3,0.27,10077.6487542768,L32
+NP5-2026-0134,2026-09-30,North_Pole_6 LLC,Frostbite Fuels Inc.,USA,Marine gas oil for icebreakers,13262713.5,gallons,42440683.2,324110,3,0.27,10077.6487542768,L32
+NP5-2026-0135,2026-12-15,North_Pole_6 LLC,Frostbite Fuels Inc.,USA,Marine gas oil for icebreakers,13262713.5,gallons,42440683.2,324110,3,0.27,10077.6487542768,L32
+NP5-2026-0136,2026-03-31,North_Pole_6 LLC,Frostbite Fuels Inc.,USA,Jet fuel for leased cargo aircraft,17805280.5,gallons,49854785.4,324110,3,0.27,11838.1462808555,L33
+NP5-2026-0137,2026-06-30,North_Pole_6 LLC,Frostbite Fuels Inc.,USA,Jet fuel for leased cargo aircraft,17805280.5,gallons,49854785.4,324110,3,0.27,11838.1462808555,L33
+NP5-2026-0138,2026-09-30,North_Pole_6 LLC,Frostbite Fuels Inc.,USA,Jet fuel for leased cargo aircraft,17805280.5,gallons,49854785.4,324110,3,0.27,11838.1462808555,L33
+NP5-2026-0139,2026-12-15,North_Pole_6 LLC,Frostbite Fuels Inc.,USA,Jet fuel for leased cargo aircraft,17805280.5,gallons,49854785.4,324110,3,0.27,11838.1462808555,L33
+NP5-2026-0140,2026-03-31,North_Pole_3 LLC,Frostbite Fuels Inc.,USA,Diesel for mining equipment,1650943.4,gallons,5778301.9,324110,3,0.27,1372.07256230903,L34
+NP5-2026-0141,2026-06-30,North_Pole_3 LLC,Frostbite Fuels Inc.,USA,Diesel for mining equipment,1650943.4,gallons,5778301.9,324110,3,0.27,1372.07256230903,L34
+NP5-2026-0142,2026-09-30,North_Pole_3 LLC,Frostbite Fuels Inc.,USA,Diesel for mining equipment,1650943.4,gallons,5778301.9,324110,3,0.27,1372.07256230903,L34
+NP5-2026-0143,2026-12-15,North_Pole_3 LLC,Frostbite Fuels Inc.,USA,Diesel for mining equipment,1650943.4,gallons,5778301.9,324110,3,0.27,1372.07256230903,L34
+NP5-2026-0144,2026-03-31,North_Pole_1 LLC,Frostbite Fuels Inc.,USA,Diesel for snowplows and snowmobiles,3852201.3,gallons,13482704.55,324110,3,0.27,3201.50267309055,L35
+NP5-2026-0145,2026-06-30,North_Pole_1 LLC,Frostbite Fuels Inc.,USA,Diesel for snowplows and snowmobiles,3852201.3,gallons,13482704.55,324110,3,0.27,3201.50267309055,L35
+NP5-2026-0146,2026-09-30,North_Pole_1 LLC,Frostbite Fuels Inc.,USA,Diesel for snowplows and snowmobiles,3852201.3,gallons,13482704.55,324110,3,0.27,3201.50267309055,L35
+NP5-2026-0147,2026-12-15,North_Pole_1 LLC,Frostbite Fuels Inc.,USA,Diesel for snowplows and snowmobiles,3852201.3,gallons,13482704.55,324110,3,0.27,3201.50267309055,L35
+NP5-2026-0148,2026-03-31,North_Pole_5 LLC,Polar Bear Freight Lines,Canada,Ocean freight to the Arctic drop off port,1497781.3,t,134800317,483111,4,0.816,96737.3439402533,L36
+NP5-2026-0149,2026-06-30,North_Pole_5 LLC,Polar Bear Freight Lines,Canada,Ocean freight to the Arctic drop off port,1497781.3,t,134800317,483111,4,0.816,96737.3439402533,L36
+NP5-2026-0150,2026-09-30,North_Pole_5 LLC,Polar Bear Freight Lines,Canada,Ocean freight to the Arctic drop off port,1497781.3,t,134800317,483111,4,0.816,96737.3439402533,L36
+NP5-2026-0151,2026-12-15,North_Pole_5 LLC,Polar Bear Freight Lines,Canada,Ocean freight to the Arctic drop off port,1497781.3,t,134800317,483111,4,0.816,96737.3439402533,L36
+NP5-2026-0152,2026-03-31,North_Pole_5 LLC,Sleighbell Shipping Co.,USA,Ocean freight to the Arctic drop off port,1497781.3,t,134800317,483111,4,0.816,96737.3439402533,L36
+NP5-2026-0153,2026-06-30,North_Pole_5 LLC,Sleighbell Shipping Co.,USA,Ocean freight to the Arctic drop off port,1497781.3,t,134800317,483111,4,0.816,96737.3439402533,L36
+NP5-2026-0154,2026-09-30,North_Pole_5 LLC,Sleighbell Shipping Co.,USA,Ocean freight to the Arctic drop off port,1497781.3,t,134800317,483111,4,0.816,96737.3439402533,L36
+NP5-2026-0155,2026-12-15,North_Pole_5 LLC,Sleighbell Shipping Co.,USA,Ocean freight to the Arctic drop off port,1497781.3,t,134800317,483111,4,0.816,96737.3439402533,L36
+NP5-2026-0156,2026-03-31,North_Pole_5 LLC,Reindeer Road Haulage Inc.,USA,Trucking from suppliers to ports of loading,2995562.5,t,104844687.5,484121,4,0.595,54862.6122087272,L37
+NP5-2026-0157,2026-06-30,North_Pole_5 LLC,Reindeer Road Haulage Inc.,USA,Trucking from suppliers to ports of loading,2995562.5,t,104844687.5,484121,4,0.595,54862.6122087272,L37
+NP5-2026-0158,2026-09-30,North_Pole_5 LLC,Reindeer Road Haulage Inc.,USA,Trucking from suppliers to ports of loading,2995562.5,t,104844687.5,484121,4,0.595,54862.6122087272,L37
+NP5-2026-0159,2026-12-15,North_Pole_5 LLC,Reindeer Road Haulage Inc.,USA,Trucking from suppliers to ports of loading,2995562.5,t,104844687.5,484121,4,0.595,54862.6122087272,L37
+NP5-2026-0160,2026-03-31,North_Pole_5 LLC,Drop Off Port Services Ltd.,Not disclosed,Port handling and transshipment at the drop off port,2995562.5,t,35946750,488310,4,0.162,5121.3886258711,L38
+NP5-2026-0161,2026-06-30,North_Pole_5 LLC,Drop Off Port Services Ltd.,Not disclosed,Port handling and transshipment at the drop off port,2995562.5,t,35946750,488310,4,0.162,5121.3886258711,L38
+NP5-2026-0162,2026-09-30,North_Pole_5 LLC,Drop Off Port Services Ltd.,Not disclosed,Port handling and transshipment at the drop off port,2995562.5,t,35946750,488310,4,0.162,5121.3886258711,L38
+NP5-2026-0163,2026-12-15,North_Pole_5 LLC,Drop Off Port Services Ltd.,Not disclosed,Port handling and transshipment at the drop off port,2995562.5,t,35946750,488310,4,0.162,5121.3886258711,L38
+NP5-2026-0164,2026-05-15,North_Pole_5 LLC,Snowplow Waste Services,Canada,Recycling of production scrap,119312.5,t,4772500,562920,5,0.988,4146.8274858836,L39
+NP5-2026-0165,2026-11-15,North_Pole_5 LLC,Snowplow Waste Services,Canada,Recycling of production scrap,119312.5,t,4772500,562920,5,0.988,4146.8274858836,L39
+NP5-2026-0166,2026-05-15,North_Pole_5 LLC,Snowplow Waste Services,Canada,Landfill of production scrap,119312.5,t,7158750,562212,5,0.988,6220.2412288254,L40
+NP5-2026-0167,2026-11-15,North_Pole_5 LLC,Snowplow Waste Services,Canada,Landfill of production scrap,119312.5,t,7158750,562212,5,0.988,6220.2412288254,L40
+NP5-2026-0168,2026-05-15,North_Pole_5 LLC,Snowplow Waste Services,Canada,Landfill of elf village waste,518750,t,31125000,562212,5,0.988,27044.5270818496,L41
+NP5-2026-0169,2026-11-15,North_Pole_5 LLC,Snowplow Waste Services,Canada,Landfill of elf village waste,518750,t,31125000,562212,5,0.988,27044.5270818496,L41
+NP5-2026-0170,2026-10-01,North_Pole_5 LLC,Northern Lights Travel,USA,Commercial airfare (elf supplier visits),,,8000000,481111,6,0.644,4530.94657254732,L42
+NP5-2026-0171,2026-10-01,North_Pole_5 LLC,Northern Lights Travel,USA,Hotels (elf supplier visits),,,4000000,721110,6,0.145,510.083270977765,L43

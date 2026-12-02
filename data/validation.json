@@ -1,0 +1,367 @@
+{
+ "total": 45,
+ "passed": 45,
+ "failed": 0,
+ "checks": [
+  {
+   "pass": true,
+   "check": "Scope 1 coal combustion",
+   "independent": 12614730.649612874,
+   "reported": 12612323.875348477,
+   "tolerance": 0.001,
+   "note": "EPA uses a per short ton coal factor; difference about 0.02%"
+  },
+  {
+   "pass": true,
+   "check": "Scope 1 coal mine methane",
+   "independent": 1877823.815873418,
+   "reported": 1877823.81587342,
+   "tolerance": 0.001,
+   "note": ""
+  },
+  {
+   "pass": true,
+   "check": "Scope 1 mobile combustion (CO2 only vs CO2e)",
+   "independent": 1460803.5879875126,
+   "reported": 1482890.56827498,
+   "tolerance": 0.025,
+   "note": "CH4 and N2O add about 1.5% in the EPA calculator"
+  },
+  {
+   "pass": true,
+   "check": "Scope 1 fire suppression",
+   "independent": 81470.67678843229,
+   "reported": 81470.6767884323,
+   "tolerance": 0.001,
+   "note": ""
+  },
+  {
+   "pass": true,
+   "check": "Scope 1 SF6",
+   "independent": 1410.0,
+   "reported": 1410,
+   "tolerance": 0.0001,
+   "note": ""
+  },
+  {
+   "pass": true,
+   "check": "Scope 1 wood CH4 and N2O",
+   "independent": 1049.068125,
+   "reported": 1049.0681250225753,
+   "tolerance": 0.01,
+   "note": ""
+  },
+  {
+   "pass": true,
+   "check": "Memo biogenic CO2",
+   "independent": 85075.0,
+   "reported": 85075,
+   "tolerance": 0.001,
+   "note": ""
+  },
+  {
+   "pass": true,
+   "check": "Scope 1 reindeer",
+   "independent": 4.646716714285714,
+   "reported": 4.64671671428571,
+   "tolerance": 0.0001,
+   "note": ""
+  },
+  {
+   "pass": true,
+   "check": "Herd list = herd size",
+   "independent": 8,
+   "reported": 8.0,
+   "tolerance": 0,
+   "note": ""
+  },
+  {
+   "pass": true,
+   "check": "Scope 3 category 1 (ledger x EPA factor x CPI deflator)",
+   "independent": 15086838.870976647,
+   "reported": 15086838.8709766,
+   "tolerance": 0.0001,
+   "note": ""
+  },
+  {
+   "pass": true,
+   "check": "Scope 3 category 2 (ledger x EPA factor x CPI deflator)",
+   "independent": 660493.6991010581,
+   "reported": 660493.699101058,
+   "tolerance": 0.0001,
+   "note": ""
+  },
+  {
+   "pass": true,
+   "check": "Scope 3 category 3 (ledger x EPA factor x CPI deflator)",
+   "independent": 105957.48108212721,
+   "reported": 105957.481082127,
+   "tolerance": 0.0001,
+   "note": ""
+  },
+  {
+   "pass": true,
+   "check": "Scope 3 category 4 (ledger x EPA factor x CPI deflator)",
+   "independent": 1013834.7548604198,
+   "reported": 1013834.75486042,
+   "tolerance": 0.0001,
+   "note": ""
+  },
+  {
+   "pass": true,
+   "check": "Scope 3 category 5 (ledger x EPA factor x CPI deflator)",
+   "independent": 74823.19159311714,
+   "reported": 74823.1915931171,
+   "tolerance": 0.0001,
+   "note": ""
+  },
+  {
+   "pass": true,
+   "check": "Scope 3 category 6 (ledger x EPA factor x CPI deflator)",
+   "independent": 5041.029843525088,
+   "reported": 5041.02984352509,
+   "tolerance": 0.0001,
+   "note": ""
+  },
+  {
+   "pass": true,
+   "check": "Ledger quantity L01 = physical requirement",
+   "independent": 2091600.0,
+   "reported": 2091600.0,
+   "tolerance": 0.001,
+   "note": ""
+  },
+  {
+   "pass": true,
+   "check": "Ledger quantity L02 = physical requirement",
+   "independent": 1394400.0,
+   "reported": 1394400.0,
+   "tolerance": 0.001,
+   "note": ""
+  },
+  {
+   "pass": true,
+   "check": "Ledger quantity L03 = physical requirement",
+   "independent": 1394400.0,
+   "reported": 1394400.0,
+   "tolerance": 0.001,
+   "note": ""
+  },
+  {
+   "pass": true,
+   "check": "Ledger quantity L04 = physical requirement",
+   "independent": 1045800.0,
+   "reported": 1045800.0,
+   "tolerance": 0.001,
+   "note": ""
+  },
+  {
+   "pass": true,
+   "check": "Ledger quantity L05 = physical requirement",
+   "independent": 278880.0,
+   "reported": 278880.0,
+   "tolerance": 0.001,
+   "note": ""
+  },
+  {
+   "pass": true,
+   "check": "Ledger quantity L06 = physical requirement",
+   "independent": 348600.0,
+   "reported": 348600.0,
+   "tolerance": 0.001,
+   "note": ""
+  },
+  {
+   "pass": true,
+   "check": "Ledger quantity L07 = physical requirement",
+   "independent": 69720.0,
+   "reported": 69720.0,
+   "tolerance": 0.001,
+   "note": ""
+  },
+  {
+   "pass": true,
+   "check": "Ledger quantity L08 = physical requirement",
+   "independent": 209160.0,
+   "reported": 209160.0,
+   "tolerance": 0.001,
+   "note": ""
+  },
+  {
+   "pass": true,
+   "check": "Ledger quantity L09 = physical requirement",
+   "independent": 139440.0,
+   "reported": 139440.0,
+   "tolerance": 0.001,
+   "note": ""
+  },
+  {
+   "pass": true,
+   "check": "Ledger quantity L10 = physical requirement",
+   "independent": 2178750.0,
+   "reported": 2178750.4,
+   "tolerance": 0.001,
+   "note": ""
+  },
+  {
+   "pass": true,
+   "check": "Ledger quantity L11 = physical requirement",
+   "independent": 871500.0,
+   "reported": 871500.0,
+   "tolerance": 0.001,
+   "note": ""
+  },
+  {
+   "pass": true,
+   "check": "Ledger quantity L32 = physical requirement",
+   "independent": 53050854.03726709,
+   "reported": 53050854.0,
+   "tolerance": 0.001,
+   "note": ""
+  },
+  {
+   "pass": true,
+   "check": "Ledger quantity L33 = physical requirement",
+   "independent": 71221122.11221123,
+   "reported": 71221122.0,
+   "tolerance": 0.001,
+   "note": ""
+  },
+  {
+   "pass": true,
+   "check": "Ledger quantity L34 = physical requirement",
+   "independent": 6603773.58490566,
+   "reported": 6603773.6,
+   "tolerance": 0.001,
+   "note": ""
+  },
+  {
+   "pass": true,
+   "check": "Ledger quantity L35 = physical requirement",
+   "independent": 15408805.031446539,
+   "reported": 15408805.2,
+   "tolerance": 0.001,
+   "note": ""
+  },
+  {
+   "pass": true,
+   "check": "Ledger quantity L36 = physical requirement",
+   "independent": 11982250.000000002,
+   "reported": 11982250.400000002,
+   "tolerance": 0.001,
+   "note": ""
+  },
+  {
+   "pass": true,
+   "check": "Material shares sum to 1",
+   "independent": 1.0,
+   "reported": 1.0,
+   "tolerance": 1e-09,
+   "note": ""
+  },
+  {
+   "pass": true,
+   "check": "Scope 3 category 11 (236 countries)",
+   "independent": 9363739.913545491,
+   "reported": 9363739.91354549,
+   "tolerance": 0.0001,
+   "note": ""
+  },
+  {
+   "pass": true,
+   "check": "Scope 3 category 12 (236 countries)",
+   "independent": 5032054.095755691,
+   "reported": 5032054.09575569,
+   "tolerance": 0.0001,
+   "note": ""
+  },
+  {
+   "pass": true,
+   "check": "Largest country level difference, categories 11 and 12",
+   "independent": 4.6009803396775255e-15,
+   "reported": 0.0,
+   "tolerance": 0.0001,
+   "note": "below 0.01%"
+  },
+  {
+   "pass": true,
+   "check": "Scope 3 category 14",
+   "independent": 29414.498630136986,
+   "reported": 29414.498630137,
+   "tolerance": 0.0001,
+   "note": ""
+  },
+  {
+   "pass": true,
+   "check": "Scope 1 total = sum of lines",
+   "independent": 16056972.651127046,
+   "reported": 16056972.651127,
+   "tolerance": 1e-09,
+   "note": ""
+  },
+  {
+   "pass": true,
+   "check": "Scope 3 total = sum of categories",
+   "independent": 31372197.535388164,
+   "reported": 31372197.5353882,
+   "tolerance": 1e-09,
+   "note": ""
+  },
+  {
+   "pass": true,
+   "check": "Gross = Scope 1 + Scope 2 location + Scope 3",
+   "independent": 47429170.1865152,
+   "reported": 47429170.1865152,
+   "tolerance": 1e-09,
+   "note": ""
+  },
+  {
+   "pass": true,
+   "check": "Scope 2 location based is zero (no purchased energy)",
+   "independent": 0,
+   "reported": 0,
+   "tolerance": 0,
+   "note": ""
+  },
+  {
+   "pass": true,
+   "check": "Offsets not deducted (gross independent of offsets)",
+   "independent": 0,
+   "reported": 0,
+   "tolerance": 0,
+   "note": ""
+  },
+  {
+   "pass": true,
+   "check": "Equity share Scope 1",
+   "independent": 11409037.206948973,
+   "reported": 11409037.206949,
+   "tolerance": 0.001,
+   "note": ""
+  },
+  {
+   "pass": true,
+   "check": "Equity share Scope 2",
+   "independent": 3046537.4880358553,
+   "reported": 3046537.48803586,
+   "tolerance": 0.001,
+   "note": ""
+  },
+  {
+   "pass": true,
+   "check": "No placeholder in the input register",
+   "independent": 0,
+   "reported": 0,
+   "tolerance": 0,
+   "note": ""
+  },
+  {
+   "pass": true,
+   "check": "Workbook launch gate",
+   "independent": 0,
+   "reported": 0,
+   "tolerance": 0,
+   "note": ""
+  }
+ ]
+}

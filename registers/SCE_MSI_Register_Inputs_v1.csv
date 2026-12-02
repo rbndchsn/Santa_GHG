@@ -1,0 +1,123 @@
+sheet,parameter,value,unit,status,data_quality,note
+SCE Activity Data,Gifts per year,8300000000.0,gifts,Agreed,Published statistic,"One gift per human (agreed 2026-12-01). UN World Population Prospects 2024, medium variant, mid 2026"
+SCE Activity Data,Gifts per elf hour,1,gifts/elf hour,Agreed,Specification,Agreed 2026-12-02: handcrafted with coal powered machinery
+SCE Activity Data,Working hours per elf per year,2000,hours,Agreed,Specification,Agreed 2026-12-02
+SCE Activity Data,Product mass per gift,0.8,kg,Agreed,Estimate,Agreed 2026-12-02: all ages gift basket
+SCE Activity Data,Packaging mass per gift,0.25,kg,Agreed,Estimate,Agreed 2026-12-02: mostly paperboard
+SCE Activity Data,Wrapping mass per gift,0.1,kg,Agreed,Estimate,"Agreed 2026-12-02: paper, ribbon, tag"
+SCE Activity Data,Workshop electricity per kg of product,1.5,kWh/kg,Agreed,Estimate,"Agreed 2026-12-02: molding, machining, sewing, assembly, lighting; none on packaging and wrapping"
+SCE Activity Data,Data center IT energy per person per check,0.25,kWh/person/check,Agreed,Estimate,Agreed 2026-12-02
+SCE Activity Data,Checks per year,2,checks,Agreed,Specification,"Making a list, checking it twice"
+SCE Activity Data,Heat demand per elf,3,MWh/elf/year,Agreed,Estimate,Agreed 2026-12-02: 24 MWh per attached 8 elf dwelling plus workshop share
+SCE Activity Data,Power station efficiency,0.33,fraction,Agreed,Default,"Agreed 2026-12-02: older subcritical plant, HHV basis"
+SCE Activity Data,Boiler efficiency (heat),0.8,fraction,Agreed,Default,"Agreed 2026-12-02: older coal boilers, HHV basis"
+SCE Activity Data,Geothermal share of energy demand,0.36,fraction,Agreed,Specification,Agreed 2026-12-01
+SCE Activity Data,Data center PUE,1.1,ratio,Agreed,Estimate,Agreed 2026-12-02: free polar cooling
+SCE Activity Data,Change in coal stockpile,0,short tons,Agreed,Specification,Agreed 2026-12-02: no stockpile change in 2026
+SCE Activity Data,Coal sold or given away,0,short tons,Agreed,Specification,Agreed 2026-12-02: all coal is used in group operations; coal leaves the group only as a planned gift (then Scope 3 categories 11 and 12)
+SCE Activity Data,Packaged gift volume,0.009,m3/gift,Agreed,Estimate,Agreed 2026-12-02: about 30 x 20 x 15 cm
+SCE Activity Data,Warehouse rack height,10,m,Agreed,Estimate,Agreed 2026-12-02
+SCE Activity Data,Usable share of warehouse floor,0.5,fraction,Agreed,Estimate,Agreed 2026-12-02: aisles and handling
+SCE Activity Data,Warehouse heat intensity,100,kWh/m2/year,Agreed,Estimate,"Agreed 2026-12-02: frost protection at +5 C; about 0.5 W per m2 of floor per K x about 8,400 degree days (annual mean about -18 C)"
+SCE Coal Mine Methane,Mining emission factor (underground),18,m3 CH4/t,Agreed,Published default,"Agreed 2026-12-02 (Session 2.3): IPCC 2006 V2 Ch4, Tier 1 underground average (range 10 to 25); depth unknown (secret location)"
+SCE Coal Mine Methane,Post mining emission factor (underground),2.5,m3 CH4/t,Agreed,Published default,"Agreed 2026-12-02 (Session 2.3): IPCC 2006 V2 Ch4, Tier 1 underground average (range 0.9 to 4)"
+SCE Coal Mine Methane,CH4 density,0.00067,t/m3,Agreed,Published default,IPCC conversion factor at 20 C and 1 atm
+SCE Fleet,Production scrap share,0.05,fraction,Agreed,Estimate,Agreed 2026-12-02 (D-2.4-02): offcuts and rejects
+SCE Fleet,Elf food per elf,0.4,t/elf/year,Agreed,Estimate,Agreed 2026-12-02 (D-2.4-02)
+SCE Fleet,Ground diesel freight,70000,t,Agreed,Estimate,"Agreed 2026-12-02 (D-2.4-02, D-2.4-05)"
+SCE Fleet,Other supplies freight,300000,t,Agreed,Estimate,"Agreed 2026-12-02 (D-2.4-02): construction materials, machinery, servers, uniforms, hay"
+SCE Fleet,Electronics and batteries share of product mass,0.1,fraction,Agreed,Estimate,Agreed 2026-12-02 (product material mix); carried by air (D-2.4-04)
+SCE Fleet,Icebreaker route distance,1500,km,Agreed,Estimate,Agreed 2026-12-02 (D-2.4-03)
+SCE Fleet,Air route distance,1300,km,Agreed,Estimate,Agreed 2026-12-02 (D-2.4-03)
+SCE Fleet,Icebreaker fuel intensity,10,g fuel/tonne km,Agreed,Estimate,"Agreed 2026-12-02 (D-2.4-04): ice class cargo, round trip"
+SCE Fleet,Aircraft fuel intensity,0.25,kg fuel/tonne km,Agreed,Estimate,Agreed 2026-12-02 (D-2.4-04): laden leg plus empty return
+SCE Fleet,Marine gas oil density,3.22,kg/gallon,Agreed,Published default,"Typical marine gas oil, about 0.85 kg per liter"
+SCE Fleet,Jet fuel density,3.03,kg/gallon,Agreed,Published default,"Typical kerosene type jet fuel, about 0.80 kg per liter"
+SCE Fleet,Diesel density,3.18,kg/gallon,Agreed,Published default,"Typical diesel, about 0.84 kg per liter"
+SCE Fleet,Mining equipment share of ground diesel,0.3,fraction,Agreed,Estimate,Agreed 2026-12-02 (D-2.4-05)
+SCE Reindeer,Reindeer herd,8,head,Agreed,Specification,"Agreed 2026-12-02 (D-2.5-01): Dasher, Dancer, Prancer, Vixen, Comet, Cupid, Donder, Blitzen (A Visit from St. Nicholas, 1823); no breeding stock in the base year"
+SCE Reindeer,Enteric fermentation emission factor,19.9,kg CH4/head/yr,Agreed,Country specific (reindeer),"Agreed 2026-12-02 (D-2.5-02): Finland national inventory factor for reindeer, IPCC Emission Factor Database"
+SCE Reindeer,Manure management CH4 emission factor,0.22,kg CH4/head/yr,Agreed,Proxy,Agreed 2026-12-02 (D-2.5-03): IPCC 2006 Tier 1 default for deer; no reindeer default
+SCE Reindeer,Average live weight,100,kg,Agreed,Estimate,Agreed 2026-12-02 (D-2.5-04): eight tiny reindeer
+SCE Reindeer,Nitrogen excretion rate,0.23,kg N/1000 kg animal mass/day,Agreed,Published default,"Agreed 2026-12-02 (D-2.5-04): IPCC 2006 Volume 4 Table 10.19, reindeer"
+SCE Reindeer,"Direct N2O emission factor, solid storage",0.005,kg N2O-N/kg N,Agreed,Published default,"Agreed 2026-12-02 (D-2.5-04): IPCC 2006 Volume 4, manure management, solid storage (stabled at the Pole)"
+SCE Activity Data,Elves per dwelling,8,elves/dwelling,Delegated,Specification,"D-2.6-03: attached eight elf dwellings, the basis of heat demand per elf"
+SCE Activity Data,Firewood per dwelling,0.1,short tons/dwelling/year,Delegated,Estimate,"D-2.6-03: Yule logs over the Christmas season; ambiance only, no heat credit taken against coal"
+SCE Activity Data,Elf village waste per elf,0.25,t/elf/year,Delegated,Estimate,"D-2.8-05: household and kitchen waste, shipped back on returning icebreakers and landfilled at the drop off port"
+SCE Fire and SF6,IT power density of data halls,1.5,kW/m2,Delegated,Estimate,D-2.6-01: typical air cooled data hall
+SCE Fire and SF6,Data hall ceiling height,4,m,Delegated,Estimate,D-2.6-01
+SCE Fire and SF6,HFC-227ea design quantity,0.55,kg/m3,Delegated,Published default,D-2.6-01: 7% design concentration at 20 C (NFPA 2001 flooding factor about 0.549 kg/m3). Sprinklers are not used: pipes crossing unheated corridors freeze
+SCE Fire and SF6,Mine CO2 system capacity,50000,kg,Delegated,Estimate,D-2.6-01: total flooding CO2 for underground conveyor drives and substations
+SCE Fire and SF6,Power station CO2 system capacity,20000,kg,Delegated,Estimate,D-2.6-01: total flooding CO2 for turbine enclosures
+SCE Fire and SF6,"SF6 nameplate, power station switchgear",5000,kg,Delegated,Estimate,D-2.6-02: gas insulated switchgear of the coal power station
+SCE Fire and SF6,"SF6 nameplate, data center substation",1000,kg,Delegated,Estimate,D-2.6-02
+SCE Fire and SF6,SF6 annual leak rate,0.01,fraction/year,Delegated,Published default,D-2.6-02: IEC 62271-1 standard relative leakage rate for older equipment (0.5% for new equipment)
+SCE Countries,Share of gifts that use electricity,0.2,fraction,Delegated,Estimate,"D-2.9-01: battery and plug in gifts (toys with rechargeable batteries, lights, gadgets)"
+SCE Countries,Electricity use per powered gift,4,kWh/year,Delegated,Estimate,D-2.9-01: mostly battery charging; no game consoles in the elf product line
+SCE Countries,Powered gift lifetime,3,years,Delegated,Estimate,D-2.9-01
+SCE Franchises,Licensed mall Santas,20000,licensees,Delegated,Specification,D-2.9-04: North_Pole_8 LLC license register
+SCE Franchises,Grotto lighting and display load,5,kW,Delegated,Estimate,"D-2.9-04: lights, animated displays, photo equipment"
+SCE Franchises,Opening hours per day,10,hours,Delegated,Estimate,D-2.9-04
+SCE Franchises,Season length,42,days,Delegated,Estimate,D-2.9-04: mid November to Christmas Eve
+SCE Franchises,Grotto floor area,50,m2,Delegated,Estimate,D-2.9-04
+SCE Franchises,Mall energy intensity,300,kWh/m2/year,Delegated,Estimate,"D-2.9-04: enclosed mall, all energy treated as electricity"
+SCE Procurement,Plastics share of product mass,0.3,fraction,Agreed,Estimate,"Agreed 2026-12-02 (product material mix, IMP assumptions)"
+SCE Procurement,Wood share of product mass,0.2,fraction,Agreed,Estimate,"Agreed 2026-12-02 (product material mix, IMP assumptions)"
+SCE Procurement,Textiles share of product mass,0.2,fraction,Agreed,Estimate,"Agreed 2026-12-02 (product material mix, IMP assumptions)"
+SCE Procurement,Paper share of product mass,0.15,fraction,Agreed,Estimate,"Agreed 2026-12-02 (product material mix, IMP assumptions)"
+SCE Procurement,Metal share of product mass,0.03,fraction,Agreed,Estimate,"Agreed 2026-12-02 (product material mix, IMP assumptions)"
+SCE Procurement,Paint share of product mass,0.02,fraction,Agreed,Estimate,"Agreed 2026-12-02 (product material mix, IMP assumptions)"
+SCE Procurement,Batteries share of electronics mass,0.4,fraction,Delegated,Estimate,D-2.8-01
+SCE Procurement,Printed circuit assemblies share of electronics mass,0.5,fraction,Delegated,Estimate,D-2.8-01
+SCE Procurement,Semiconductors share of electronics mass,0.1,fraction,Delegated,Estimate,D-2.8-01
+SCE Procurement,Bakery share of elf food,0.25,fraction,Delegated,Estimate,D-2.8-02
+SCE Procurement,Dairy share of elf food,0.25,fraction,Delegated,Estimate,D-2.8-02
+SCE Procurement,Vegetables share of elf food,0.2,fraction,Delegated,Estimate,D-2.8-02
+SCE Procurement,Prepared meals share of elf food,0.2,fraction,Delegated,Estimate,D-2.8-02
+SCE Procurement,Confectionery share of elf food,0.1,fraction,Delegated,Estimate,D-2.8-02: elves like candy
+SCE Procurement,Uniforms per elf per year,2,uniforms/elf/year,Delegated,Estimate,D-2.8-02
+SCE Procurement,Reindeer feed per head per day,5,kg/head/day,Delegated,Estimate,D-2.8-02: hay and feed pellets; lichen grazing is free
+SCE Procurement,Server power,0.5,kW/server,Delegated,Estimate,D-2.8-03
+SCE Procurement,Server replacement cycle,5,years,Delegated,Estimate,D-2.8-03
+SCE Procurement,Share of production scrap recycled,0.5,fraction,Delegated,Estimate,D-2.8-05
+SCE Procurement,Price: plastics resin,1500,USD/t,Delegated,Estimate,"D-2.8-04: 2026 delivered price, order of magnitude"
+SCE Procurement,Price: sawn lumber,900,USD/t,Delegated,Estimate,"D-2.8-04: 2026 delivered price, order of magnitude"
+SCE Procurement,Price: woven fabrics,6000,USD/t,Delegated,Estimate,"D-2.8-04: 2026 delivered price, order of magnitude"
+SCE Procurement,Price: paper,1100,USD/t,Delegated,Estimate,"D-2.8-04: 2026 delivered price, order of magnitude"
+SCE Procurement,Price: batteries,15000,USD/t,Delegated,Estimate,"D-2.8-04: 2026 delivered price, order of magnitude"
+SCE Procurement,Price: printed circuit assemblies,25000,USD/t,Delegated,Estimate,"D-2.8-04: 2026 delivered price, order of magnitude"
+SCE Procurement,Price: semiconductors,60000,USD/t,Delegated,Estimate,"D-2.8-04: 2026 delivered price, order of magnitude"
+SCE Procurement,Price: steel,1000,USD/t,Delegated,Estimate,"D-2.8-04: 2026 delivered price, order of magnitude"
+SCE Procurement,Price: paints,3000,USD/t,Delegated,Estimate,"D-2.8-04: 2026 delivered price, order of magnitude"
+SCE Procurement,Price: folding paperboard boxes,1800,USD/t,Delegated,Estimate,"D-2.8-04: 2026 delivered price, order of magnitude"
+SCE Procurement,Price: wrapping paper and ribbon,2500,USD/t,Delegated,Estimate,"D-2.8-04: 2026 delivered price, order of magnitude"
+SCE Procurement,Price: bakery products,4000,USD/t,Delegated,Estimate,"D-2.8-04: 2026 delivered price, order of magnitude"
+SCE Procurement,Price: fluid milk,1200,USD/t,Delegated,Estimate,"D-2.8-04: 2026 delivered price, order of magnitude"
+SCE Procurement,Price: fresh vegetables,1500,USD/t,Delegated,Estimate,"D-2.8-04: 2026 delivered price, order of magnitude"
+SCE Procurement,Price: prepared meals,5000,USD/t,Delegated,Estimate,"D-2.8-04: 2026 delivered price, order of magnitude"
+SCE Procurement,Price: confectionery,6000,USD/t,Delegated,Estimate,"D-2.8-04: 2026 delivered price, order of magnitude"
+SCE Procurement,Price: elf uniform,60,USD/uniform,Delegated,Estimate,"D-2.8-04: 2026 delivered price, order of magnitude"
+SCE Procurement,Price: reindeer hay and feed,250,USD/t,Delegated,Estimate,"D-2.8-04: 2026 delivered price, order of magnitude"
+SCE Procurement,Price: firewood,150,USD/t,Delegated,Estimate,"D-2.8-04: 2026 delivered price, order of magnitude"
+SCE Procurement,Price: fire suppression agent and SF6,35,USD/kg,Delegated,Estimate,"D-2.8-04: 2026 delivered price, order of magnitude"
+SCE Procurement,Price: marine gas oil,3.2,USD/gallon,Delegated,Estimate,"D-2.8-04: 2026 delivered price, order of magnitude"
+SCE Procurement,Price: jet fuel,2.8,USD/gallon,Delegated,Estimate,"D-2.8-04: 2026 delivered price, order of magnitude"
+SCE Procurement,Price: diesel,3.5,USD/gallon,Delegated,Estimate,"D-2.8-04: 2026 delivered price, order of magnitude"
+SCE Procurement,Price: server,8000,USD/server,Delegated,Estimate,"D-2.8-04: 2026 delivered price, order of magnitude"
+SCE Procurement,Price: ocean freight,90,USD/t,Delegated,Estimate,"D-2.8-04: 2026 delivered price, order of magnitude"
+SCE Procurement,Price: trucking to port,35,USD/t,Delegated,Estimate,"D-2.8-04: 2026 delivered price, order of magnitude"
+SCE Procurement,Price: port handling,12,USD/t,Delegated,Estimate,"D-2.8-04: 2026 delivered price, order of magnitude"
+SCE Procurement,Price: materials recovery,40,USD/t,Delegated,Estimate,"D-2.8-04: 2026 delivered price, order of magnitude"
+SCE Procurement,Price: landfill,60,USD/t,Delegated,Estimate,"D-2.8-04: 2026 delivered price, order of magnitude"
+SCE Procurement,Spend: Legal services,50000000,USD,Delegated,Estimate,D-2.8-04
+SCE Procurement,Spend: Property and casualty insurance,120000000,USD,Delegated,Estimate,D-2.8-04
+SCE Procurement,Spend: Accounting services,15000000,USD,Delegated,Estimate,D-2.8-04
+SCE Procurement,Spend: Naughty or Nice software development,200000000,USD,Delegated,Estimate,D-2.8-04
+SCE Procurement,Spend: Off site backup hosting,80000000,USD,Delegated,Estimate,D-2.8-04
+SCE Procurement,Spend: Machinery maintenance and spare parts,600000000,USD,Delegated,Estimate,D-2.8-04
+SCE Procurement,Spend: Mining machinery,800000000,USD,Delegated,Estimate,D-2.8-04
+SCE Procurement,Spend: Elf housing renovation,1000000000,USD,Delegated,Estimate,D-2.8-04
+SCE Procurement,Spend: Turbine generator overhaul,500000000,USD,Delegated,Estimate,D-2.8-04
+SCE Procurement,Spend: New icebreaker progress payment,900000000,USD,Delegated,Estimate,D-2.8-04
+SCE Procurement,Spend: Commercial airfare,8000000,USD,Delegated,Estimate,D-2.8-04
+SCE Procurement,Spend: Hotels,4000000,USD,Delegated,Estimate,D-2.8-04

@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Santa Claus Enterprises: 2026 Greenhouse Gas Inventory</title>
+<meta name="description" content="A fictional company, real carbon accounting: the first corporate GHG inventory of Santa Claus Enterprises, base year 2026, following the GHG Protocol.">
+<style>
+:root{--red:#b3122e;--red-dk:#8a0e23;--green:#1d5c3a;--green-dk:#123d26;--gold:#c8961e;--snow:#fbfaf7;--ink:#1d1d1f;--ink2:#4a4a50;--line:#e3e0d8;--card:#ffffff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--snow);color:var(--ink);font:16px/1.55 "Georgia","Iowan Old Style","Times New Roman",serif}
+h1,h2,h3{font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;line-height:1.2}
+.sans{font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif}
+a{color:var(--red-dk)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+/* lights */
+.lights{position:sticky;top:0;z-index:5;background:var(--green-dk);height:46px;overflow:hidden;border-bottom:6px solid transparent;border-image:repeating-linear-gradient(45deg,var(--red) 0 12px,#fff 12px 24px) 6}
+.lights svg{display:block;width:100%;height:46px}
+.bulb{animation:glow 3s steps(1) infinite}
+@keyframes glow{0%{fill:#e8453c}25%{fill:#f2c230}50%{fill:#3fbf6f}75%{fill:#4a8fe8}}
+.lights.off .bulb,.lights.off .bulb{animation:none;fill:#6b6b60}
+@media (prefers-reduced-motion:reduce){.bulb{animation:none}}
+.toggle{position:absolute;right:12px;top:9px;font:13px "Trebuchet MS",sans-serif;background:#fff;color:var(--green-dk);border:0;border-radius:14px;padding:5px 12px;cursor:pointer}
+.toggle:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+/* hero */
+header.hero{background:radial-gradient(ellipse at 70% 20%,#245f40 0,var(--green-dk) 70%);color:#fff;padding:42px 0 54px;position:relative;overflow:hidden}
+.hero .grid{display:grid;grid-template-columns:1.4fr 1fr;gap:30px;align-items:center}
+.hero h1{font-size:clamp(30px,4.6vw,50px);margin:6px 0 12px}
+.hero p{font-size:18px;color:#eef3ee;max-width:560px}
+.badge{display:inline-block;background:var(--gold);color:#1d1d1f;font:600 12px "Trebuchet MS",sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:3px}
+.snow{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(#fff 1.2px,transparent 1.6px),radial-gradient(#ffffffb0 1px,transparent 1.4px);background-size:90px 90px,53px 53px;background-position:0 0,25px 31px;opacity:.35}
+/* headline */
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin:-34px 0 0;position:relative;z-index:2}
+.kpi{background:var(--card);border-radius:10px;padding:16px 16px 14px;box-shadow:0 2px 10px #0000001a;border-top:5px solid var(--red)}
+.kpi:nth-child(2){border-top-color:var(--green)}.kpi:nth-child(4){border-top-color:var(--gold)}
+.kpi .lab{font:600 12px "Trebuchet MS",sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--ink2)}
+.kpi .val{font:700 clamp(20px,2.6vw,30px) "Trebuchet MS",sans-serif;margin:4px 0 2px;font-variant-numeric:tabular-nums}
+.kpi .sub{font-size:13px;color:var(--ink2)}
+section{padding:46px 0 10px}
+section h2{font-size:28px;margin:0 0 6px;display:flex;align-items:center;gap:12px}
+section h2::before{content:"";width:28px;height:10px;border-radius:5px;background:repeating-linear-gradient(45deg,var(--red) 0 6px,#fff 6px 12px);box-shadow:0 0 0 1px var(--red)}
+.lead{color:var(--ink2);max-width:760px;margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+/* charts */
+.chart{position:relative}
+.chart svg{width:100%;height:auto;display:block;overflow:visible}
+.chart .lbl{font:13px "Trebuchet MS",sans-serif;fill:var(--ink)}
+.chart .val{font:600 13px "Trebuchet MS",sans-serif;fill:var(--ink);font-variant-numeric:tabular-nums}
+.chart .bar{fill:var(--green)}
+.chart .bar:hover,.chart .bar.hl{fill:var(--green-dk)}
+.chart .hit{fill:transparent;cursor:default}
+.tip{position:absolute;pointer-events:none;background:#1d1d1f;color:#fff;font:13px/1.4 "Trebuchet MS",sans-serif;padding:7px 10px;border-radius:6px;max-width:300px;opacity:0;transition:opacity .1s;z-index:3}
+table{width:100%;border-collapse:collapse;font:14px/1.45 "Trebuchet MS",sans-serif}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink2)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+details{margin-top:12px}summary{cursor:pointer;font:600 14px "Trebuchet MS",sans-serif;color:var(--green-dk)}
+/* tree */
+.treebox{display:grid;grid-template-columns:320px 1fr;gap:26px;align-items:center}
+.ornlabel{font:700 13px "Trebuchet MS",sans-serif;fill:#fff}
+.ornsub{font:11px "Trebuchet MS",sans-serif;fill:#fff}
+/* country */
+.ctl{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+select{font:15px "Trebuchet MS",sans-serif;padding:8px 10px;border:1px solid #bdb8ab;border-radius:6px;background:#fff;min-width:260px}
+.cgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.cstat{background:#f4f1ea;border-radius:8px;padding:12px}
+.cstat b{display:block;font:700 22px "Trebuchet MS",sans-serif;font-variant-numeric:tabular-nums}
+.cstat span{font:12px "Trebuchet MS",sans-serif;color:var(--ink2)}
+.mix{display:flex;height:22px;border-radius:5px;overflow:hidden;margin:8px 0 4px;gap:2px;background:#fff}
+.mix div{height:100%}
+/* herd */
+.herd{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.deer{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;text-align:center}
+.deer svg{width:86px;height:70px}
+.deer h3{margin:4px 0 2px;font-size:18px}
+.deer .t{font:700 20px "Trebuchet MS",sans-serif;color:var(--green-dk)}
+.deer .s{font-size:12px;color:var(--ink2)}
+/* lessons */
+.lessons{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.lesson{background:var(--card);border-left:6px solid var(--red);border-radius:8px;padding:14px 16px;box-shadow:0 1px 4px #00000012}
+.lesson:nth-child(3n+2){border-left-color:var(--green)}.lesson:nth-child(3n){border-left-color:var(--gold)}
+.lesson h3{margin:0 0 6px;font-size:17px}
+.lesson p{margin:0;font-size:15px;color:#333}
+.note{font-size:14px;color:var(--ink2)}
+.pill{display:inline-block;font:600 11px "Trebuchet MS",sans-serif;padding:2px 8px;border-radius:10px;background:#e7f1ea;color:var(--green-dk)}
+.pill.no{background:#f3e9e9;color:var(--red-dk)}
+footer{margin-top:50px;background:var(--green-dk);color:#e9efe9;padding:30px 0 40px;font-size:14px}
+footer a{color:#ffe08a}
+.cane{height:12px;background:repeating-linear-gradient(45deg,var(--red) 0 14px,#fff 14px 28px)}
+@media (max-width:860px){.hero .grid,.two,.treebox{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}.cgrid,.herd{grid-template-columns:repeat(2,1fr)}.lessons{grid-template-columns:1fr}}
+@media print{.lights,.snow{display:none}}
+</style>
+</head>
+<body>
+<div class="lights" id="lights" aria-hidden="false">
+<svg viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true" id="bulbs"><path d="M0 8 Q 50 30 100 8 T 200 8 T 300 8 T 400 8 T 500 8 T 600 8 T 700 8 T 800 8 T 900 8 T 1000 8 T 1100 8 T 1200 8" fill="none" stroke="#0b2a19" stroke-width="2"/></svg>
+<button class="toggle" id="lt" aria-pressed="true">Lights: on</button>
+</div>
+
+<header class="hero">
+<div class="snow"></div>
+<div class="wrap grid">
+<div>
+<span class="badge">Fictional company. Real accounting.</span>
+<h1>Santa Claus Enterprises<br>2026 Greenhouse Gas Inventory</h1>
+<p>The first corporate inventory of the North Pole, base year 2026. Built on the GHG Protocol, calculated in the US EPA Simplified GHG Emissions Calculator, and checked line by line. The company is invented; the rules, the methods and the arithmetic are not.</p>
+</div>
+<svg viewBox="0 0 300 300" role="img" aria-label="Illustration of Santa with a sack of gifts" style="max-width:300px;justify-self:center">
+<circle cx="150" cy="160" r="120" fill="#ffffff10"/>
+<path d="M95 290 Q 92 190 150 182 Q 208 190 205 290 Z" fill="#b3122e"/>
+<rect x="95" y="236" width="110" height="16" fill="#2a1a10"/><rect x="138" y="234" width="24" height="20" rx="3" fill="#c8961e"/>
+<path d="M150 182 L150 290" stroke="#fff" stroke-width="10"/>
+<ellipse cx="150" cy="150" rx="40" ry="42" fill="#f3c7a6"/>
+<path d="M108 150 Q 112 222 150 230 Q 188 222 192 150 Q 175 175 150 172 Q 125 175 108 150 Z" fill="#fff"/>
+<path d="M128 170 Q 150 160 172 170 Q 150 178 128 170 Z" fill="#fff" stroke="#e8e2da"/>
+<circle cx="136" cy="142" r="4" fill="#2a1a10"/><circle cx="164" cy="142" r="4" fill="#2a1a10"/>
+<circle cx="150" cy="156" r="7" fill="#e79a86"/>
+<path d="M104 124 Q 118 60 188 82 Q 214 92 222 132 L 200 118 Q 180 106 150 108 Q 122 108 104 124 Z" fill="#b3122e"/>
+<rect x="100" y="114" width="100" height="18" rx="9" fill="#fff"/><circle cx="222" cy="134" r="12" fill="#fff"/>
+<path d="M206 196 Q 270 176 276 250 Q 272 284 220 282 Q 196 262 206 196 Z" fill="#7a5230"/>
+<path d="M214 196 Q 238 188 252 194" stroke="#5a3a20" stroke-width="5" fill="none"/>
+<rect x="232" y="214" width="22" height="18" fill="#1d5c3a"/><rect x="241" y="214" width="4" height="18" fill="#c8961e"/>
+</svg>
+</div>
+</header>
+
+<div class="wrap">
+<div class="kpis" id="kpis"></div>
+
+<section id="tree">
+<h2>The inventory at a glance</h2>
+<p class="lead">Gross emissions in metric tons of CO₂ equivalent (t CO₂e), IPCC AR5 global warming potentials, operational control. No offsets deducted. Hang the totals on the tree:</p>
+<div class="treebox">
+<svg viewBox="0 0 320 380" role="img" aria-labelledby="treeT" id="treesvg"><title id="treeT">Christmas tree with ornaments showing Scope 1, Scope 2 and Scope 3 totals</title></svg>
+<div class="card" id="treetext"></div>
+</div>
+</section>
+
+<section id="scope1">
+<h2>Scope 1: what Santa burns, mines and leaks</h2>
+<p class="lead">Direct emissions from sources the group owns or controls: the coal power station and boilers, the secret coal mine, the fleet, fire suppression gas, switchgear, fireplaces and the reindeer.</p>
+<div class="card"><div class="chart" id="c1"></div>
+<details><summary>Table view and methods</summary><div id="t1"></div></details></div>
+</section>
+
+<section id="scope2">
+<h2>Scope 2: zero, and here is why</h2>
+<div class="two">
+<div class="card"><p>There is no grid at 90° North. Every kWh and every unit of heat the group uses is produced inside the boundary: the coal and geothermal plant of North_Pole_2 and the boilers of North_Pole_1. Their emissions are already in Scope 1, so purchased energy is zero under both the location based and the market based method.</p>
+<p class="note">Internal supply is valued at the plant average mix (about 64% coal, 36% geothermal): <b id="rate"></b> t CO₂e per MWh. No geothermal attributes are allocated and no certificates are issued.</p></div>
+<div class="card"><h3 style="margin-top:0">But ownership changes the answer</h3><p>Under the equity share approach the partners keep their slices: Mrs. Claus Family Trust 40% of the power station, Krampus Holdings 51% of the mine, Tooth Fairy Ventures 50% of the data center. Electricity bought from the Trust's 40% becomes Scope 2.</p><div id="eq"></div></div>
+</div>
+</section>
+
+<section id="scope3">
+<h2>Scope 3: the value chain</h2>
+<p class="lead">Santa sells nothing, but he makes 8.3 billion gifts. As their producer he reports what he buys (categories 1 to 6), the electricity powered gifts will use (category 11), what happens to gifts, boxes and wrapping at end of life (category 12) and the licensed mall Santas (category 14).</p>
+<div class="card"><div class="chart" id="c3"></div>
+<details><summary>All 15 categories, status and method</summary><div id="t3"></div></details></div>
+<div class="card" style="margin-top:20px"><h3 style="margin-top:0">What Santa buys (category 1, top purchases)</h3><div class="chart" id="cp"></div>
+<p class="note">Spend based: invoice amount in USD, deflated to 2022 dollars (CPI-U), times the EPA supply chain factor for the NAICS code of the material bought. Invoices are fictional; quantities reconcile with the gift mass, the material mix and the elf headcount.</p></div>
+</section>
+
+<section id="country">
+<h2>Your country's share of Santa's footprint</h2>
+<p class="lead">Gifts follow population: one per human. Category 11 depends on the country's electricity grid; category 12 on how it treats its waste.</p>
+<div class="card">
+<div class="ctl"><label for="csel" class="sans"><b>Country</b></label><select id="csel"></select></div>
+<div class="cgrid" id="cstats"></div>
+<div style="margin-top:14px" class="sans"><b>Waste treatment mix</b> <span class="note" id="msrc"></span>
+<div class="mix" id="mixbar" role="img"></div>
+<div class="note" id="mixleg"></div></div>
+</div>
+</section>
+
+<section id="herd">
+<h2>Meet the herd</h2>
+<p class="lead">Eight reindeer, named in A Visit from St. Nicholas (1823). Enteric fermentation and manure, IPCC methods with a reindeer specific factor. The sleigh itself burns no fuel: magic has no emission factor.</p>
+<div class="herd" id="herdg"></div>
+<p class="note" id="herdnote"></p>
+</section>
+
+<section id="lessons">
+<h2>Judgment calls only Santa could teach</h2>
+<div class="lessons" id="lessg"></div>
+</section>
+
+<section id="quality">
+<h2>How the numbers were made and checked</h2>
+<div class="two">
+<div class="card"><h3 style="margin-top:0">Method</h3>
+<ul>
+<li>GHG Protocol Corporate Standard, Scope 2 Guidance, Scope 3 Standard and Technical Guidance.</li>
+<li>US EPA Simplified GHG Emissions Calculator (September 2024), extended with documented sheets for sources it does not cover. Every addition is logged; no EPA formula, macro or validation list was changed.</li>
+<li>Every input comes from a written decision register; nothing is typed into the workbook by hand.</li>
+<li>Factors: EPA Emission Factors Hub, EPA Supply Chain GHG Emission Factors v1.3, IPCC 2006 Guidelines, IPCC AR5 GWPs, Ember grid data, World Bank What a Waste, UN World Population Prospects 2024.</li>
+</ul></div>
+<div class="card"><h3 style="margin-top:0">Checks</h3><div id="val"></div>
+<p class="note">A real finding from a fictional inventory: the screening table of the EPA Fire Suppression sheet adds results in pounds to a total in metric tons without converting, overstating emissions 2.2 times. This inventory uses the material balance option, which converts correctly.</p></div>
+</div>
+<div class="card" style="margin-top:20px"><h3 style="margin-top:0">Data quality and uncertainty</h3>
+<p>Every activity value is an invented but internally consistent estimate. The largest uncertainties: spend based factors and fictional prices (±50% or more), category 11 use assumptions (±50%), coal mine methane at the IPCC average for unknown depth (−50% to +40%), coal estimated from energy demand rather than metered (±15%). The ranges are qualitative judgments, not statistical results.</p></div>
+</section>
+
+<section id="files">
+<h2>Open the books</h2>
+<div class="card">
+<ul>
+<li><a href="https://github.com/rbndchsn/Santa_GHG/blob/main/data/inventory.json">inventory.json</a>: every published figure, plus <a href="https://github.com/rbndchsn/Santa_GHG/blob/main/data/scope1.csv">scope1.csv</a>, <a href="https://github.com/rbndchsn/Santa_GHG/blob/main/data/scope3.csv">scope3.csv</a>, <a href="https://github.com/rbndchsn/Santa_GHG/blob/main/data/countries.csv">countries.csv</a>, <a href="https://github.com/rbndchsn/Santa_GHG/blob/main/data/ledger.csv">ledger.csv</a> (171 fictional invoices), <a href="https://github.com/rbndchsn/Santa_GHG/blob/main/data/herd.csv">herd.csv</a></li>
+<li><a href="https://github.com/rbndchsn/Santa_GHG/tree/main/workbook">Inventory workbook</a>: the extended EPA calculator, with the SCE Mod Log</li>
+<li><a href="https://github.com/rbndchsn/Santa_GHG/tree/main/reports">Reports</a>: inventory report, Inventory Management Plan, net zero memo</li>
+<li><a href="https://github.com/rbndchsn/Santa_GHG/tree/main/registers">Decision registers</a> and <a href="https://github.com/rbndchsn/Santa_GHG/tree/main/scripts">scripts</a>: rebuild the workbook, export the data and run the independent validation yourself</li>
+</ul>
+<p class="note" id="meta"></p>
+</div>
+</section>
+</div>
+
+<footer>
+<div class="cane"></div>
+<div class="wrap" style="padding-top:20px">
+<p><b>Santa Claus Enterprises is fictional.</b> No real company, person or brand is represented. Reindeer names come from the 1823 poem A Visit from St. Nicholas; all illustrations are original.</p>
+<p>Prepared by Robin Duchesneau. Data sources: US EPA (public domain), UN World Population Prospects 2024, Ember via Our World in Data (CC BY 4.0), World Bank What a Waste (CC BY 4.0), IPCC.</p>
+</div>
+</footer>
+
+<script type="application/json" id="data">__DATA__</script>
+<script>
+(function(){
+const D=JSON.parse(document.getElementById('data').textContent);
+const T=D.totals;
+const f0=n=>Math.round(n).toLocaleString('en-US');
+const fM=n=>(n/1e6).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const fk=n=>(n/1e3).toLocaleString('en-US',{maximumFractionDigits:0});
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* lights: bulbs along the wire, colors offset so neighbours differ; one color change per bulb per 0.75 s (well under 3 flashes per second) */
+(function(){const s=$('bulbs');let h='';for(let i=0;i<48;i++){const x=12+i*25;const y=8+11*Math.abs(Math.sin((x/100)*Math.PI));h+=`<rect x="${x-1.5}" y="${y-3}" width="3" height="5" fill="#0b2a19"/><ellipse class="bulb" cx="${x}" cy="${y+8}" rx="5" ry="8" style="animation-delay:-${(i%4)*0.75}s"/>`;}s.insertAdjacentHTML('beforeend',h);
+const b=$('lt'),L=$('lights');b.onclick=()=>{const off=L.classList.toggle('off');b.textContent='Lights: '+(off?'off':'on');b.setAttribute('aria-pressed',String(!off));};
+if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){L.classList.add('off');b.textContent='Lights: off';b.setAttribute('aria-pressed','false');}})();
+/* KPIs */
+const perGift=T.gross/T.gifts*1000;
+$('kpis').innerHTML=[['Scope 1',fM(T.scope1)+' Mt','direct, at the Pole'],['Scope 2',f0(T.scope2_location),'no purchased energy'],['Scope 3',fM(T.scope3)+' Mt','value chain'],['Gross total',fM(T.gross)+' Mt','t CO₂e, no offsets'],['Per gift',perGift.toFixed(1)+' kg','8.3 billion gifts']]
+ .map(k=>`<div class="kpi"><div class="lab">${k[0]}</div><div class="val">${k[1]}</div><div class="sub">${k[2]}</div></div>`).join('');
+/* tree */
+(function(){const s=$('treesvg');let h=`<rect x="146" y="330" width="28" height="40" fill="#6b4423"/>
+<path d="M160 20 L 250 140 L 210 140 L 285 240 L 235 240 L 300 335 L 20 335 L 85 240 L 35 240 L 110 140 L 70 140 Z" fill="#1d5c3a"/>
+<path d="M95 150 Q 160 185 228 150 M 70 250 Q 160 292 255 250" stroke="#c8961e" stroke-width="4" fill="none"/>
+<polygon points="160,2 166,18 183,18 169,28 174,44 160,34 146,44 151,28 137,18 154,18" fill="#f2c230"/>`;
+const orn=[[160,108,'Scope 1',fM(T.scope1)+' Mt','#b3122e',38],[110,215,'Scope 2','0','#c8961e',30],[205,220,'Scope 3',fM(T.scope3)+' Mt','#b3122e',46]];
+orn.forEach(o=>{h+=`<line x1="${o[0]}" y1="${o[1]-o[5]-8}" x2="${o[0]}" y2="${o[1]-o[5]}" stroke="#c8961e" stroke-width="2"/><circle cx="${o[0]}" cy="${o[1]}" r="${o[5]}" fill="${o[4]}" stroke="#fff" stroke-width="2"/><text class="ornlabel" x="${o[0]}" y="${o[1]-2}" text-anchor="middle">${o[2]}</text><text class="ornsub" x="${o[0]}" y="${o[1]+14}" text-anchor="middle">${o[3]}</text>`;});
+s.insertAdjacentHTML('beforeend',h);
+const s1=100*T.scope1/T.gross,s3=100*T.scope3/T.gross;
+$('treetext').innerHTML=`<table><tr><th>Line</th><th class="n">t CO₂e</th><th class="n">Share</th></tr>
+<tr><td>Scope 1</td><td class="n">${f0(T.scope1)}</td><td class="n">${s1.toFixed(1)}%</td></tr>
+<tr><td>Scope 2 (location and market based)</td><td class="n">0</td><td class="n">0.0%</td></tr>
+<tr><td>Scope 3</td><td class="n">${f0(T.scope3)}</td><td class="n">${s3.toFixed(1)}%</td></tr>
+<tr><td><b>Gross total</b></td><td class="n"><b>${f0(T.gross)}</b></td><td class="n">100%</td></tr>
+<tr><td>Memo: biogenic CO₂ from wood fireplaces</td><td class="n">${f0(T.biogenic_co2_memo)}</td><td class="n">outside scopes</td></tr>
+<tr><td>Memo: offsets purchased</td><td class="n">${f0(T.offsets_memo)}</td><td class="n">never deducted</td></tr></table>
+<p class="note">Base year 2026, fixed. Recalculated if structural or methodology changes move base year emissions by 5% or more.</p>`;})();
+/* bar chart: single series, one hue, value labels, hover tooltip */
+function bars(el,items,opt){opt=opt||{};const W=760,lw=opt.lw||300,rh=30,gap=8,H=items.length*(rh+gap)+10,max=Math.max(...items.map(d=>d.v));const pw=W-lw-110;
+ let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(opt.aria||'')}">`;
+ items.forEach((d,i)=>{const y=i*(rh+gap)+4,w=Math.max(2,pw*d.v/max);
+  s+=`<text class="lbl" x="${lw-10}" y="${y+rh/2+5}" text-anchor="end">${esc(d.l)}</text>`;
+  s+=w>=8?`<path class="bar" data-i="${i}" d="M${lw} ${y+2}h${w-4}a4 4 0 0 1 4 4v${rh-8}a4 4 0 0 1 -4 4h-${w-4}z"/>`:`<rect class="bar" data-i="${i}" x="${lw}" y="${y+2}" width="${w}" height="${rh-4}" rx="1"/>`;
+  s+=`<text class="val" x="${lw+w+8}" y="${y+rh/2+5}">${opt.fmt?opt.fmt(d.v):f0(d.v)}</text>`;
+  s+=`<rect class="hit" data-i="${i}" x="0" y="${y-gap/2}" width="${W}" height="${rh+gap}"/>`;});
+ s+='</svg><div class="tip"></div>';el.innerHTML=s;const tip=el.querySelector('.tip');const bs=el.querySelectorAll('.bar');
+ el.querySelectorAll('.hit').forEach(r=>{r.addEventListener('mousemove',e=>{const i=+r.dataset.i,d=items[i];bs.forEach(b=>b.classList.toggle('hl',+b.dataset.i===i));tip.innerHTML=`<b>${esc(d.l)}</b><br>${f0(d.v)} t CO₂e`+(d.t?`<br>${esc(d.t)}`:'');tip.style.opacity=1;const bx=el.getBoundingClientRect();tip.style.left=Math.min(e.clientX-bx.left+14,bx.width-300)+'px';tip.style.top=(e.clientY-bx.top+14)+'px';});
+  r.addEventListener('mouseleave',()=>{tip.style.opacity=0;bs.forEach(b=>b.classList.remove('hl'));});});}
+const S1=D.scope1.slice().sort((a,b)=>b.tco2e-a.tco2e);
+bars($('c1'),S1.map(d=>({l:d.source.replace(/\s*\(.*\)/,'').replace(/:.*/,''),v:d.tco2e,t:d.method})),{aria:'Scope 1 emissions by source, bar chart',lw:290});
+$('t1').innerHTML='<table><tr><th>Source</th><th>Entities</th><th>Method</th><th class="n">t CO₂e</th></tr>'+S1.map(d=>`<tr><td>${esc(d.source)}</td><td>${esc(d.entities.join(', '))}</td><td>${esc(d.method)}</td><td class="n">${d.tco2e<10?d.tco2e.toFixed(2):f0(d.tco2e)}</td></tr>`).join('')+`<tr><td><b>Total Scope 1</b></td><td></td><td></td><td class="n"><b>${f0(T.scope1)}</b></td></tr></table>`;
+$('rate').textContent=D.drivers.plant_rate_t_per_mwh.toFixed(3);
+const E=D.equity_share;
+$('eq').innerHTML=`<table><tr><th></th><th class="n">Operational control</th><th class="n">Equity share</th></tr>
+<tr><td>Scope 1</td><td class="n">${f0(T.scope1)}</td><td class="n">${f0(E.scope1)}</td></tr><tr><td>Scope 2</td><td class="n">0</td><td class="n">${f0(E.scope2)}</td></tr>
+<tr><td>Scope 3</td><td class="n">${f0(T.scope3)}</td><td class="n">${f0(E.scope3)}</td></tr><tr><td><b>Gross</b></td><td class="n"><b>${f0(T.gross)}</b></td><td class="n"><b>${f0(E.gross)}</b></td></tr></table>`;
+const S3=D.scope3.filter(c=>c.tco2e>0).sort((a,b)=>b.tco2e-a.tco2e);
+bars($('c3'),S3.map(c=>({l:c.category+'. '+c.name,v:c.tco2e,t:c.method})),{aria:'Scope 3 emissions by category, bar chart',lw:330});
+$('t3').innerHTML='<table><tr><th>Category</th><th>Status</th><th>Basis</th><th class="n">t CO₂e</th></tr>'+D.scope3.map(c=>`<tr><td>${c.category}. ${esc(c.name)}</td><td><span class="pill ${/report/i.test(c.status)?'':'no'}">${esc(c.status)}</span></td><td>${esc(c.basis)}</td><td class="n">${c.tco2e?f0(c.tco2e):'0'}</td></tr>`).join('')+`<tr><td><b>Total Scope 3</b></td><td></td><td></td><td class="n"><b>${f0(T.scope3)}</b></td></tr></table>`;
+const P=D.purchases.filter(p=>p.category===1).slice(0,10);
+bars($('cp'),P.map(p=>({l:p.description.replace(/\s*\(.*\)/,''),v:p.tco2e,t:'USD '+f0(p.amount_usd)+' spent, '+p.invoices+' invoices, NAICS '+p.naics})),{aria:'Top ten purchases by emissions, bar chart',lw:300});
+/* country */
+const C=D.countries.slice().sort((a,b)=>a.country.localeCompare(b.country));
+const sel=$('csel');sel.innerHTML=C.map(c=>`<option value="${c.iso3}">${esc(c.country)}</option>`).join('');
+const MIX=[['share_landfill_other','Landfill, dumps and other','#6b5b4b'],['share_combustion','Burned','#b3122e'],['share_recycling','Recycled','#1d5c3a']];
+function showC(iso){const c=D.countries.find(x=>x.iso3===iso);const pg=c.cat12_tco2e/c.gifts*1000;const tot=c.cat11_tco2e+c.cat12_tco2e;
+ $('cstats').innerHTML=[[ (c.gifts/1e6).toLocaleString('en-US',{maximumFractionDigits:1})+' M','gifts delivered (one per person)'],[f0(c.cat11_tco2e),'t CO₂e, category 11: charging powered gifts over 3 years'],[f0(c.cat12_tco2e),'t CO₂e, category 12: end of life of gifts, boxes and wrapping'],[(tot/c.gifts*1000).toFixed(2)+' kg','CO₂e per gift after delivery']]
+  .map(x=>`<div class="cstat"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')+`<div class="cstat"><b>${Math.round(c.grid_g_per_kwh)}</b><span>g CO₂e per kWh, ${esc(c.grid_source)}</span></div><div class="cstat"><b>${pg.toFixed(2)} kg</b><span>end of life per gift (world range 0.37 to 1.06)</span></div><div class="cstat"><b>${c.epr==='Yes'?'Yes':'No data'}</b><span>Extended Producer Responsibility scheme</span></div><div class="cstat"><b>${(100*c.cat11_tco2e/D.scope3.find(x=>x.category===11).tco2e).toFixed(2)}%</b><span>of Santa's category 11</span></div>`;
+ $('mixbar').innerHTML=MIX.map(m=>`<div style="width:${(100*c[m[0]]).toFixed(1)}%;background:${m[2]}" title="${m[1]}: ${(100*c[m[0]]).toFixed(0)}%"></div>`).join('');
+ $('mixbar').setAttribute('aria-label',MIX.map(m=>m[1]+' '+(100*c[m[0]]).toFixed(0)+'%').join(', '));
+ $('mixleg').innerHTML=MIX.map(m=>`<span style="display:inline-block;width:10px;height:10px;background:${m[2]};border-radius:2px;margin:0 5px 0 12px"></span>${m[1]} ${(100*c[m[0]]).toFixed(0)}%`).join('');
+ $('msrc').textContent=c.waste_data?'(World Bank What a Waste)':'(no national data: world average used)';}
+sel.onchange=()=>showC(sel.value);sel.value='USA';showC('USA');
+/* herd */
+const deer=`<svg viewBox="0 0 86 70" aria-hidden="true"><path d="M20 30 Q 30 22 52 24 L 62 22 Q 66 14 70 16 Q 70 22 66 26 L 66 34 Q 60 38 54 36 L 54 46 L 50 62 L 46 62 L 47 46 L 30 46 L 28 62 L 24 62 L 24 46 Q 16 42 20 30 Z" fill="#7a5230"/><path d="M64 16 L 60 4 M 62 10 L 56 8 M 68 16 L 72 4 M 70 10 L 78 8" stroke="#5a3a20" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="66" cy="22" r="1.6" fill="#1d1d1f"/><path d="M52 26 Q 56 32 52 36" stroke="#b3122e" stroke-width="4" fill="none"/></svg>`;
+$('herdg').innerHTML=D.herd.map(h=>`<div class="deer">${deer}<h3>${esc(h.name)}</h3><div class="t">${h.tco2e.toFixed(2)} t</div><div class="s">CO₂e a year: ${h.enteric_ch4_kg} kg CH₄ from digestion, ${h.manure_ch4_kg} kg CH₄ and ${h.manure_n2o_kg.toFixed(3)} kg N₂O from manure</div></div>`).join('');
+const herdT=D.herd.reduce((a,h)=>a+h.tco2e,0);const town=herdT/D.drivers.naughty_nice_kg_per_person_check*1000;
+$('herdnote').textContent=`The whole herd emits ${herdT.toFixed(2)} t CO₂e a year: less than one check of the Naughty or Nice list for a town of ${Math.round(town/1000)*1000} people. Their hay and pellets are in Scope 3 category 1.`;
+/* lessons */
+const dr=D.drivers;
+const L=[
+['Letters are not orders','Santa\'s lawyers confirmed that children\'s letters create no purchase. Gifts people buy for each other stay outside the boundary; only what Santa makes is his.'],
+['Santa\'s coal never leaves the North Pole','He mines it, burns it and reports every tonne in Scope 1, mine methane included. Because the coal is self produced, its upstream emissions are Scope 1, not Scope 3 category 3.'],
+['The geothermal timing trap','Geothermal already supplies 36% of the energy in 2026. It sits inside the base year, so it can never count as a future reduction. Combined heat and power was left out of 2026 on purpose.'],
+['Sprinklers freeze at the Pole',`So the data halls are flooded with HFC-227ea gas (${fk(dr.hfc227ea_installed_kg)} t installed). Its leaks emit about ${f0(D.scope1.find(s=>s.id==='fire').tco2e)} t CO₂e a year, around 17,000 times the reindeer herd.`],
+['Five percent of the freight, half the fleet',`Electronics and batteries fly the last ${'1,300'} km (${(100*dr.air_freight_t/dr.freight_t).toFixed(1)}% of the tonnes); everything else sails by icebreaker. The cargo aircraft still burn nearly half the fleet's fuel.`],
+['The most efficient data center on Earth runs on coal','Free polar cooling gives a power usage effectiveness of 1.1, but every kWh comes from a 33% efficient coal plant. Each Naughty or Nice check costs '+(dr.naughty_nice_kg_per_person_check*1000).toFixed(0)+' g CO₂e per person.'],
+['Boundary gaming, North Pole style','Santa owns only 49% of the mine. Under financial control its 1.9 Mt of methane would leave Scope 1. He chose operational control and reports all of it.'],
+['Elves eat 2 Mt CO₂e a year','0.4 t of food per elf, 4.15 million elves. The candy alone is 0.42 Mt. Plush fabric (3.7 Mt) beats plastic resin (2.9 Mt) as the largest purchase.'],
+['Your grid changes your gift','A powered gift charged in India (670 g/kWh) emits 1.7 times one charged in the United States (384 g/kWh). Category 11 is reported country by country.']];
+$('lessg').innerHTML=L.map(l=>`<div class="lesson"><h3>${esc(l[0])}</h3><p>${esc(l[1])}</p></div>`).join('');
+/* validation */
+const V=D.validation||{};$('val').innerHTML=`<p><b>${V.passed||0} of ${V.total||0}</b> independent checks pass (scripts/validate_inventory.py): every Scope 1 line, every Scope 3 category and all 236 countries recomputed from the registers and source data without the workbook, plus total, consolidation and launch gate checks.</p><p>Workbook status: <span class="pill">${esc(D.meta.inventory_status)}</span></p>`;
+$('meta').textContent=`Data exported ${D.meta.exported_utc} from ${D.meta.workbook} (SHA-256 ${D.meta.workbook_sha256.slice(0,16)}...).`;
+})();
+</script>
+</body>
+</html>
