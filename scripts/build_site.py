@@ -482,6 +482,7 @@ body += section("Category 12: end of life of gifts, boxes and wrapping", f'''<p 
 {mats}<div class="chain">Per gift: <b>{kg["recycled"]:.3f} kg</b> CO₂e if recycled, <b>{kg["landfilled"]:.3f} kg</b> if landfilled, <b>{kg["combusted"]:.3f} kg</b> if burned. Total: <b>{num(S3[12]["tco2e"],0)} t CO₂e</b>.</div>''', "cat12")
 body += section("Category 14: licensed mall Santas", f'''<p class="lead">North_Pole_8 licenses the brand to mall Santas: franchises. Their Scope 1 and 2 are Santa's category 14, estimated with average data.</p>
 <div class="chain">{num(sv("SCE Franchises","Licensed mall Santas"))} grottos x <b>{num(sv("SCE Franchises","Electricity per grotto"))} kWh</b> x {num(sv("SCE Franchises","Grid intensity, United States"))} g/kWh = <b>{num(S3[14]["tco2e"],0)} t CO₂e</b></div>{sheet_table("SCE Franchises")}''', "cat14")
+body = body + '''<p class="note"><b>Fun fact:</b> the cookies, milk and carrots that families leave out on Christmas Eve are not in this inventory. They are gifts to Santa: he does not order them, choose them or pay for them, so they sit outside his boundary (judgment call J08).</p>'''
 open(os.path.join(DOCS, "scope3.html"), "w", encoding="utf-8").write(page("scope3.html", "Scope 3: the value chain", f"{num(T['scope3'],0)} t CO₂e in 2026: what Santa buys, the electricity his gifts use, what happens to them at end of life, and the mall Santas.", body))
 
 # ------------------------------------------------------------------ countries

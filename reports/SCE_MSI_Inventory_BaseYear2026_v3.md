@@ -51,7 +51,7 @@ The group consolidates on **operational control** (1). Equity share is shown for
 - **Scope 1:** coal power station and boilers, wood fireplaces, fleet fuels, coal mine methane, fire suppression gases, SF₆ in switchgear, reindeer.
 - **Scope 2:** none. Every kWh and every unit of heat used by the group is generated inside the boundary (coal and geothermal at North_Pole_2, boilers at North_Pole_1), so it is already Scope 1 (2).
 - **Scope 3:** categories 1 to 6, 11, 12 and 14 reported. Categories 7 to 10, 13 and 15 are zero, not applicable or not relevant (table in section 5).
-- **Outside the boundary:** gifts that people buy for each other; children's letters (they are not purchase orders); cookies, milk and carrots left out by households (not purchased by the group).
+- **Outside the boundary:** gifts that people buy for each other; children's letters (they are not purchase orders); cookies, milk and carrots left out by households (gifts the group does not order, choose or pay for, and over which it has no control).
 
 # Scope 1: direct emissions
 

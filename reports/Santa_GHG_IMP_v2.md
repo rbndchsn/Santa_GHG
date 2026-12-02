@@ -173,7 +173,7 @@ The 2015 Scope 2 Guidance remains in force. The Scope 2 revision (public consult
 
 **Coal never leaves the group:** every tonne mined by North_Pole_3 LLC is burned in group operations.
 
-Gifts that people buy for each other are outside the boundary. Children's letters are not orders. Cookies, milk and carrots left by households are not purchased and are noted for information only.
+Gifts that people buy for each other are outside the boundary. Children's letters are not orders. Cookies, milk and carrots left by households are gifts: households alone decide whether and what to leave, and Santa does not order, choose or pay for them. With no control or influence over them, the group excludes them from the boundary and discloses them for transparency (judgment call J08).
 
 ### Renewable energy certificates and offsets
 
